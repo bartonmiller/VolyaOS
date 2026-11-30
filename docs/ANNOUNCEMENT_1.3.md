@@ -17,13 +17,17 @@
 - 🛡 **SELinux Enforcing, ZRAM (`zstd`), PipeWire, RPM Fusion і Flathub** — усе налаштовано одразу після першого запуску.
 
 📦 **Файл образу:** `VolyaOS-1.3-GNOME-x86_64.iso` (`3.00 GiB` / `3,220,867,072` байтів)  
+⬇ **Пряме завантаження ISO (Hugging Face):** https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso  
+📄 **Сторінка файлу та датасет HF:** https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso · https://huggingface.co/datasets/bartonmiller/VolyaOS  
 🔐 **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`  
 ```bash
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
 sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 ```
 
 🌐 **Сайт:** https://bartonmiller.github.io/VolyaOS/  
-📦 **GitHub та релізи:** https://github.com/bartonmiller/VolyaOS · https://github.com/bartonmiller/VolyaOS/releases  
+📦 **GitHub та реліз `v1.3`:** https://github.com/bartonmiller/VolyaOS · https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3  
 📡 **RPM-дзеркало:** https://bartonmiller.github.io/VolyaOS/repo/  
 📜 **Ліцензія:** GNU GPL-3.0 (100% вільне програмне забезпечення без прихованої телеметрії)  
 👤 **Автор і розробник:** Нанко Тарас (Barton Miller) · Telegram: `@bartonmiller`
@@ -45,13 +49,17 @@ sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 - 🛡 **Hardened Workstation Base:** **SELinux Enforcing**, **ZRAM (`zstd`)**, **PipeWire + WirePlumber**, **RPM Fusion Free/Nonfree**, **Flathub**, and `Plus Jakarta Sans` + `JetBrains Mono` typography.
 
 📦 **ISO Artifact:** `VolyaOS-1.3-GNOME-x86_64.iso` (`3.00 GiB` / `3,220,867,072` bytes)  
+⬇ **Direct ISO Download (Hugging Face):** https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso  
+📄 **ISO File Page & HF Dataset:** https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso · https://huggingface.co/datasets/bartonmiller/VolyaOS  
 🔐 **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`  
 ```bash
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
 sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 ```
 
 🌐 **Website:** https://bartonmiller.github.io/VolyaOS/  
-📦 **Repository & Releases:** https://github.com/bartonmiller/VolyaOS · https://github.com/bartonmiller/VolyaOS/releases  
+📦 **Repository & Release `v1.3`:** https://github.com/bartonmiller/VolyaOS · https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3  
 📡 **RPM Mirror:** https://bartonmiller.github.io/VolyaOS/repo/  
 📜 **License:** GNU GPL-3.0 (100% FOSS, zero telemetry)  
 👤 **Author & Developer:** Nanko Taras (Barton Miller) · Telegram: [`@bartonmiller`](https://t.me/bartonmiller)

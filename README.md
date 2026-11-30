@@ -7,7 +7,8 @@
 ![License](https://img.shields.io/badge/License-GNU%20GPL--3.0-0ea5e9?style=flat-square)
 
 > **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: [`@bartonmiller`](https://t.me/bartonmiller)  
-> **Сайт проєкту / Website:** [bartonmiller.github.io/VolyaOS](https://bartonmiller.github.io/VolyaOS/) · **Релізи / Releases:** [GitHub Releases](https://github.com/bartonmiller/VolyaOS/releases)  
+> **Сайт проєкту / Website:** [bartonmiller.github.io/VolyaOS](https://bartonmiller.github.io/VolyaOS/) · **Реліз / Release `v1.3`:** [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)  
+> **Завантажити ISO / Download ISO (3.00 GiB):** [Direct ISO Download (Hugging Face)](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso) · [ISO File Page](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso) · [HF Dataset](https://huggingface.co/datasets/bartonmiller/VolyaOS)  
 > **Репозиторій / Source & RPM Mirror:** [github.com/bartonmiller/VolyaOS](https://github.com/bartonmiller/VolyaOS) · [`repo/`](https://bartonmiller.github.io/VolyaOS/repo/)  
 > **Ліцензія / License:** [GNU General Public License v3.0](LICENSE)  
 > **Цільова архітектура / Architecture:** `x86_64` (Hybrid UEFI + BIOS Live ISO)
@@ -40,12 +41,17 @@
 | `![Volya Control Center](docs/screenshots/volya-control-1.3.png)` | `![Volya Updater & Cleaner](docs/screenshots/volya-updater-cleaner-1.3.png)` |
 
 ### Завантаження та перевірка контрольної суми SHA256
+- **Пряме завантаження ISO (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso)
+- **Сторінка файлу ISO (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso на Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso)
+- **Датасет Hugging Face та реліз GitHub:** [bartonmiller/VolyaOS (HF)](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)
 - **Файл образу:** `VolyaOS-1.3-GNOME-x86_64.iso`
 - **Розмір:** `3.00 GiB` (`3,220,867,072` байтів)
 - **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
 
 ```bash
-cd ~/Downloads
+mkdir -p ~/Downloads && cd ~/Downloads
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
 sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 ```
 
@@ -69,6 +75,20 @@ sudo dd if=VolyaOS-1.3-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=
 - **VolyaSoft Native Suite (powered by `volyad` / `org.volyaos.System1`):** `Volya Control Center`, `Volya Updater`, `Volya Cleaner`, `Volya Notes` (`Super+N`), `Volya Snapshots`, `Volya Store`, `Volya Download Manager (VDM)`, `Volya Welcome`, `Volya Quick Panel`, and `Volya Connect` (`GSConnect`).
 - **Turnkey Desktop Stack:** ZRAM (`zstd`, 100% RAM), low-latency **PipeWire + WirePlumber**, **RPM Fusion Free/Nonfree**, **Flathub**, **SELinux Enforcing**, `Plus Jakarta Sans` + `JetBrains Mono` typography, 8-language `volya_i18n` (`uk, en, pl, de, fr, es, it, cs`), and a built-in offline **Volya Prism** Firefox startpage & managed bookmarks.
 
+### Download & SHA256 Verification
+- **Direct ISO Download (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso)
+- **ISO File Page (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso on Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso)
+- **Hugging Face Dataset & GitHub Release:** [bartonmiller/VolyaOS (HF)](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)
+- **Size:** `3.00 GiB` (`3,220,867,072` bytes)
+- **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
+
+```bash
+mkdir -p ~/Downloads && cd ~/Downloads
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
+sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
+```
+
 ### Reproducible Build Instructions (On Fedora 45 Host)
 VolyaOS 1.3 ships a reproducible release engineering CLI that validates Python/GTK4 CSS/JS/Kickstart, rebuilds & GPG-signs the 4 VolyaOS RPM packages, stages a clean privacy-audited overlay, and builds the hybrid UEFI + BIOS Live ISO inside an isolated `mock` chroot while keeping host SELinux `Enforcing`:
 
@@ -82,4 +102,4 @@ sudo /usr/local/sbin/volya-release-pipeline --build-iso --version 1.3
 
 ### Licensing & Credits
 - **License:** [GNU General Public License v3.0 (GPL-3.0)](LICENSE)
-- **Author & Maintainer:** Nanko Taras (Barton Miller) — [Telegram `@bartonmiller`](https://t.me/bartonmiller) · [Website](https://bartonmiller.github.io/VolyaOS/) · [GitHub](https://github.com/bartonmiller/VolyaOS) · [RPM Mirror](https://bartonmiller.github.io/VolyaOS/repo/)
+- **Author & Maintainer:** Nanko Taras (Barton Miller) — [Telegram `@bartonmiller`](https://t.me/bartonmiller) · [Website](https://bartonmiller.github.io/VolyaOS/) · [Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub](https://github.com/bartonmiller/VolyaOS) · [RPM Mirror](https://bartonmiller.github.io/VolyaOS/repo/)
