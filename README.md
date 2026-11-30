@@ -1,51 +1,42 @@
-# VolyaOS 1.3 (GNOME Edition) — Volya Prism
+# VolyaOS 1.3 (GNOME Edition)
 
-![Platform](https://img.shields.io/badge/Base-Fedora%20Workstation%2045-2563eb?style=flat-square)
-![Desktop](https://img.shields.io/badge/Desktop-GNOME%2051.1%20Wayland-38bdf8?style=flat-square)
-![Design](https://img.shields.io/badge/Design-Volya%20Prism%20Liquid%20Glass-6366f1?style=flat-square)
-![Security](https://img.shields.io/badge/SELinux-Enforcing-16a34a?style=flat-square)
-![License](https://img.shields.io/badge/License-GNU%20GPL--3.0-0ea5e9?style=flat-square)
+Настільний дистрибутив Linux на базі **Fedora Workstation 45** та **GNOME Shell 51.1 (Wayland)** для `x86_64` (гібридний UEFI + Legacy BIOS Live ISO).
 
-> **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: [`@bartonmiller`](https://t.me/bartonmiller)  
-> **Сайт проєкту / Website:** [bartonmiller.github.io/VolyaOS](https://bartonmiller.github.io/VolyaOS/) · **Реліз / Release `v1.3`:** [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)  
-> **Завантажити ISO / Download ISO (3.00 GiB):** [Direct ISO Download (Hugging Face)](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso) · [ISO File Page](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso) · [HF Dataset](https://huggingface.co/datasets/bartonmiller/VolyaOS)  
-> **Репозиторій / Source & RPM Mirror:** [github.com/bartonmiller/VolyaOS](https://github.com/bartonmiller/VolyaOS) · [`repo/`](https://bartonmiller.github.io/VolyaOS/repo/)  
-> **Ліцензія / License:** [GNU General Public License v3.0](LICENSE)  
-> **Цільова архітектура / Architecture:** `x86_64` (Hybrid UEFI + BIOS Live ISO)
+- **Сайт:** https://bartonmiller.github.io/VolyaOS/
+- **Репозиторій GitHub:** https://github.com/bartonmiller/VolyaOS
+- **Реліз v1.3:** https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3
+- **RPM-дзеркало:** https://bartonmiller.github.io/VolyaOS/repo/
+- **Датасет Hugging Face:** https://huggingface.co/datasets/bartonmiller/VolyaOS
+- **Сторінка файлу ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso
+- **Пряме завантаження ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+- **Ліцензія:** [GNU GPL-3.0](LICENSE)
+- **Автор і мейнтейнер:** Нанко Тарас (Barton Miller), Telegram: [`@bartonmiller`](https://t.me/bartonmiller)
 
 ---
 
-## 🇺🇦 Українська
+## Огляд (Українська)
 
-**VolyaOS 1.3 (GNOME Edition)** — українська настільна операційна система на базі **Fedora Workstation 45** та **GNOME Shell 51.1 (Wayland)** із фізично достовірним оптичним склом **Volya Prism**, надійною системою відновлення **Btrfs + Snapper + GRUB**, власною нативною GTK4 / libadwaita екосистемою **VolyaSoft** та готовою українською локалізацією (`uk_UA.UTF-8`, шрифти **Plus Jakarta Sans** і **JetBrains Mono**).
+VolyaOS 1.3 (GNOME Edition) збирається з чистого середовища `mock` на базі пакунків Fedora Workstation 45 з українською локаллю за замовчуванням (`uk_UA.UTF-8`), оформленням Volya Prism, системою знімків Btrfs і набором власних утиліт на GTK4 / libadwaita.
 
-### Ключові архітектурні переваги
-- **Тришарове оптичне скло Volya Prism:** живе Dual Kawase розмиття (`Blur my Shell`, `sigma=28`, `brightness=0.88`), розділена щільність бічних панелей (`~0.46`/`0.50`) та робочого простору (`~0.76`/`0.80`), діагональне френелівське підсвічування (`135deg`) та апаратно заокруглені кути `16px` (`Rounded Window Corners Reborn`).
-- **Захист оновлень Btrfs + Snapper + GRUB:** окремі підтоми `@`, `@home`, `@snapshots`, `@var_log` із прозорим стисненням `zstd:1`, автоматичні pre/post знімки при транзакціях `DNF5` та примусовий знімок `volya-pre-upgrade` у **Volya Updater** із появою пунктів відкоту в меню **GRUB**.
-- **Екосистема VolyaSoft (GTK4 / libadwaita + `org.volyaos.System1`):**
-  - **Volya Control Center** (`ua.volyaos.Control`) — телеметрія, студія Volya Prism, SMART-моніторинг, ігровий режим, **Volya Guardian** та швидка перевірка оновлень.
-  - **Volya Updater** (`ua.volyaos.Updater`) — атомарний центр оновлень VolyaOS / Fedora DNF5 / Flatpak із обовʼязковим Btrfs-знімком перед оновленням.
-  - **Volya Cleaner & Btrfs Analyzer** (`ua.volyaos.Cleaner`) — візуалізація простору `@`, `@home`, `@snapshots` і безпечне очищення кешів/знімків.
-  - **Volya Notes** (`ua.volyaos.Notes`, `Super+N`) — скляний Markdown-нотатник із живим переглядом та копіюванням коду.
-  - **Volya Snapshots**, **Volya Store**, **Volya Download Manager (VDM)**, **Volya Welcome**, **Volya Quick Panel** та **Volya Connect (GSConnect)**.
-- **Оптимізована під щоденну роботу база:** `zram-generator` (`zstd`, 100% RAM, `vm.swappiness=180`), **PipeWire + WirePlumber**, **RPM Fusion Free/Nonfree**, **Flathub**, **SELinux Enforcing** і вбудована стартова сторінка Firefox у стилі **Volya Prism** без сторонніх стартових заглушок.
+### Основні компоненти
 
-### Знімки екрана / Screenshots
-<!-- Замініть плейсхолдери актуальними скріншотами після фінального тестування у Wayland-сесії -->
-| Світла тема (Volya Prism Light) | Темна тема (Volya Prism Dark) |
-|---|---|
-| `![VolyaOS 1.3 Light Desktop](docs/screenshots/volyaos-1.3-light.png)` | `![VolyaOS 1.3 Dark Desktop](docs/screenshots/volyaos-1.3-dark.png)` |
-
-| Volya Control Center & Quick Panel | Volya Updater & Cleaner |
-|---|---|
-| `![Volya Control Center](docs/screenshots/volya-control-1.3.png)` | `![Volya Updater & Cleaner](docs/screenshots/volya-updater-cleaner-1.3.png)` |
+- **Оформлення Volya Prism:** налаштування GTK4/libadwaita, GTK3 і GNOME Shell (світлий і темний варіанти на базі WhiteSur, іконки Colloid, курсори Bibata-Modern-Ice, шрифти Plus Jakarta Sans і JetBrains Mono), розширення `Blur my Shell` (`sigma=28`, `brightness=0.88`), `Dash to Dock` та `Rounded Window Corners Reborn` (радіус кутів `16px`).
+- **Схема Btrfs + Snapper + GRUB:** окремі підтоми `@`, `@home`, `@snapshots` та `@var_log` (`compress=zstd:1`), автоматичні pre/post-знімки під час транзакцій `dnf5`, примусовий знімок `volya-pre-upgrade` перед оновленнями та пункти відкату в меню GRUB (`42_volya_snapshots`).
+- **Набір утиліт VolyaSoft (GTK4 / libadwaita, фонова служба `volyad` на D-Bus `org.volyaos.System1`):**
+  - `Volya Control Center` (`ua.volyaos.Control`) — стан системи, налаштування Volya Prism, SMART-стан накопичувачів, профілі живлення та ігрових параметрів.
+  - `Volya Quick Panel` (`volya-quick-panel@volyaos`) — розширення верхньої панелі GNOME Shell з ярликами утиліт, перемикачем світлої/темної теми, індикатором оновлень і статусом Volya Connect.
+  - `Volya Guardian` (`org.volyaos.guardian`) — перегляд зон `firewalld`, відкритих сокетів, автозапуску сесії та стану SELinux (`Enforcing`).
+  - `Volya Updater` (`ua.volyaos.Updater`) — інтерфейс оновлення для репозиторію VolyaOS, Fedora `dnf5` і Flatpak зі створенням знімка `volya-pre-upgrade` та оновленням конфігурації GRUB перед застосуванням змін.
+  - `Volya Cleaner & Btrfs Analyzer` (`ua.volyaos.Cleaner`) — аналіз зайнятого місця на підтомах `@`, `@home`, `@snapshots` і очищення кешів `dnf5`, Flatpak, `systemd-journald`, браузерів та старих знімків (інтерактивно або через `--batch`).
+  - `Volya Notes` (`ua.volyaos.Notes`, `Super+N`) — локальний нотатник у форматі Markdown із попереднім переглядом, пошуком і копіюванням блоків коду.
+  - `VDM` (`ua.volyaos.DownloadManager`) — багатопотоковий менеджер завантажень через HTTP Range із перевіркою хешів SHA256/SHA512.
+  - Допоміжні програми та інтеграція: `Volya Snapshots` (`ua.volyaos.Snapshots`), `Volya Store` (`ua.volyaos.Store`), `Volya Welcome` (`ua.volyaos.Welcome`) та `Volya Connect` (`GSConnect`).
+- **Налаштування браузера та системи:** стартова сторінка Firefox замінена на локальну `/usr/share/volyaos/startpage/index.html`, політики та закладки у `/etc/firefox/policies/policies.json` прибирають `start.fedoraproject.org` і пакунок `fedora-bookmarks`; активовані SELinux (`Enforcing`), ZRAM (`zram-generator`, `zstd`, 100% RAM, `vm.swappiness=180`), `PipeWire + WirePlumber`, репозиторії RPM Fusion Free/Nonfree та Flathub, а також переклад інтерфейсу утиліт `volya_i18n` для 8 мов (`uk, en, pl, de, fr, es, it, cs`).
 
 ### Завантаження та перевірка контрольної суми SHA256
-- **Пряме завантаження ISO (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso)
-- **Сторінка файлу ISO (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso на Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso)
-- **Датасет Hugging Face та реліз GitHub:** [bartonmiller/VolyaOS (HF)](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)
-- **Файл образу:** `VolyaOS-1.3-GNOME-x86_64.iso`
-- **Розмір:** `3.00 GiB` (`3,220,867,072` байтів)
+
+- **Файл:** `VolyaOS-1.3-GNOME-x86_64.iso`
+- **Розмір:** `3,220,867,072` байтів (`3.00 GiB`)
 - **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
 
 ```bash
@@ -55,31 +46,40 @@ curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sh
 sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 ```
 
-### Запис завантажувального Live USB
-1. **Графічний спосіб:** відкрийте **Fedora Media Writer** або **Диски (GNOME Disks)** → *«Відновити образ диска»* → оберіть USB-накопичувач.
-2. **Через термінал (`dd`):**
+### Запис на USB-накопичувач
+
+1. Через графічний інтерфейс: у **Fedora Media Writer** або **GNOME Disks** виберіть *«Відновити образ диска»* і вкажіть цільовий USB-диск.
+2. Через консоль (після перевірки імені пристрою через `lsblk`):
+
 ```bash
 sudo dd if=VolyaOS-1.3-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
-*(Замініть `/dev/sdX` на фактичний пристрій USB-накопичувача з `lsblk`.)*
 
 ---
 
-## 🇬🇧 English
+## Overview (English)
 
-**VolyaOS 1.3 (GNOME Edition)** is a Ukrainian-first, 100% Free & Open-Source desktop operating system built on **Fedora Workstation 45** and **GNOME Shell 51.1 (Wayland)**. It brings true three-layer **Volya Prism** optical Liquid Glass, resilient **Btrfs + Snapper + GRUB** rollback protection, and the native GTK4 / libadwaita **VolyaSoft** application suite under **GNU GPL-3.0**.
+VolyaOS 1.3 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME Shell 51.1 on Wayland (`x86_64`, hybrid UEFI + Legacy BIOS Live ISO), configured for Ukrainian (`uk_UA.UTF-8`) by default with the Volya Prism theme, Btrfs rollback integration, and native GTK4 / libadwaita management utilities.
 
-### Architecture Highlights
-- **Volya Prism Optical Liquid Glass:** Dual Kawase background blur (`sigma=28`, `brightness=0.88`), layered sidebar/content translucency (`~0.46`/`0.50` vs `~0.76`/`0.80`), `135deg` Fresnel specular rim borders, and `16px` rounded window corners on native Mutter/Wayland.
-- **Btrfs + Snapper + GRUB Resilience:** Subvolumes `@`, `@home`, `@snapshots`, and `@var_log` (`compress=zstd:1`), automatic `DNF5` transaction hooks, mandatory `volya-pre-upgrade` snapshots in **Volya Updater**, and bootable GRUB rollback entries (`42_volya_snapshots`).
-- **VolyaSoft Native Suite (powered by `volyad` / `org.volyaos.System1`):** `Volya Control Center`, `Volya Updater`, `Volya Cleaner`, `Volya Notes` (`Super+N`), `Volya Snapshots`, `Volya Store`, `Volya Download Manager (VDM)`, `Volya Welcome`, `Volya Quick Panel`, and `Volya Connect` (`GSConnect`).
-- **Turnkey Desktop Stack:** ZRAM (`zstd`, 100% RAM), low-latency **PipeWire + WirePlumber**, **RPM Fusion Free/Nonfree**, **Flathub**, **SELinux Enforcing**, `Plus Jakarta Sans` + `JetBrains Mono` typography, 8-language `volya_i18n` (`uk, en, pl, de, fr, es, it, cs`), and a built-in offline **Volya Prism** Firefox startpage & managed bookmarks.
+### Included Components
 
-### Download & SHA256 Verification
-- **Direct ISO Download (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso](https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso)
-- **ISO File Page (Hugging Face):** [VolyaOS-1.3-GNOME-x86_64.iso on Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso)
-- **Hugging Face Dataset & GitHub Release:** [bartonmiller/VolyaOS (HF)](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub Release v1.3](https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3)
-- **Size:** `3.00 GiB` (`3,220,867,072` bytes)
+- **Volya Prism Theme:** Custom GTK4/libadwaita, GTK3, and GNOME Shell CSS (WhiteSur Dark/Light variants, Colloid icon theme, Bibata-Modern-Ice cursors, Plus Jakarta Sans and JetBrains Mono fonts), `Blur my Shell` (`sigma=28`, `brightness=0.88`), `Dash to Dock`, and `Rounded Window Corners Reborn` (`16px` radius).
+- **Btrfs + Snapper + GRUB Setup:** Subvolumes `@`, `@home`, `@snapshots`, and `@var_log` (`compress=zstd:1`), automatic `libdnf5` pre/post transaction snapshots, mandatory `volya-pre-upgrade` snapshot creation prior to upgrades, and GRUB recovery menu entries (`42_volya_snapshots`).
+- **VolyaSoft Utilities (GTK4 / libadwaita + `volyad` D-Bus service `org.volyaos.System1`):**
+  - `Volya Control Center` (`ua.volyaos.Control`) — system metrics, Volya Prism configuration, drive SMART status, power profiles, and gaming options.
+  - `Volya Quick Panel` (`volya-quick-panel@volyaos`) — GNOME Shell panel extension providing VolyaSoft shortcuts, Light/Dark mode toggle, update status, and Volya Connect controls.
+  - `Volya Guardian` (`org.volyaos.guardian`) — interface for `firewalld` zones, open listening ports, session autostart entries, and SELinux (`Enforcing`) state.
+  - `Volya Updater` (`ua.volyaos.Updater`) — update manager for the VolyaOS RPM repo, Fedora `dnf5`, and Flatpak that creates a `volya-pre-upgrade` snapshot and refreshes GRUB entries before installing updates.
+  - `Volya Cleaner & Btrfs Analyzer` (`ua.volyaos.Cleaner`) — subvolume disk usage breakdown (`@`, `@home`, `@snapshots`) and cache/snapshot cleanup (`dnf5`, Flatpak, `systemd-journald`, browser caches; GUI and `--batch`).
+  - `Volya Notes` (`ua.volyaos.Notes`, `Super+N`) — Markdown scratchpad with preview, search, and code block copy.
+  - `VDM` (`ua.volyaos.DownloadManager`) — multi-connection HTTP Range download manager with SHA256/SHA512 checksum verification.
+  - Additional desktop tools: `Volya Snapshots` (`ua.volyaos.Snapshots`), `Volya Store` (`ua.volyaos.Store`), `Volya Welcome` (`ua.volyaos.Welcome`), and `Volya Connect` (`GSConnect`).
+- **Browser and Base Defaults:** Firefox defaults to the local `/usr/share/volyaos/startpage/index.html` start page with managed bookmarks in `/etc/firefox/policies/policies.json`, removing `start.fedoraproject.org` and `fedora-bookmarks`; system configuration includes SELinux `Enforcing`, ZRAM (`zram-generator`, `zstd`, 100% RAM, `vm.swappiness=180`), `PipeWire + WirePlumber`, RPM Fusion Free/Nonfree, Flathub, and `volya_i18n` translations for 8 locales (`uk, en, pl, de, fr, es, it, cs`).
+
+### Download and SHA256 Verification
+
+- **ISO Filename:** `VolyaOS-1.3-GNOME-x86_64.iso`
+- **Size:** `3,220,867,072` bytes (`3.00 GiB`)
 - **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
 
 ```bash
@@ -89,17 +89,17 @@ curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sh
 sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 ```
 
-### Reproducible Build Instructions (On Fedora 45 Host)
-VolyaOS 1.3 ships a reproducible release engineering CLI that validates Python/GTK4 CSS/JS/Kickstart, rebuilds & GPG-signs the 4 VolyaOS RPM packages, stages a clean privacy-audited overlay, and builds the hybrid UEFI + BIOS Live ISO inside an isolated `mock` chroot while keeping host SELinux `Enforcing`:
+### Build Pipeline (Fedora 45 Host)
 
 ```bash
-# 1. Verify syntax, GTK4 CSS, responsive 1366x768 UI, Firefox policies & live D-Bus
+# Run syntax, CSS, UI layout, Firefox policy, and live D-Bus checks
 sudo /usr/local/sbin/volya-release-pipeline --verify-only --version 1.3
 
-# 2. Rebuild GPG-signed RPMs, build isolated mock ISO, verify SquashFS & export
+# Rebuild GPG-signed RPM packages, stage overlay, and build mock Live ISO
 sudo /usr/local/sbin/volya-release-pipeline --build-iso --version 1.3
 ```
 
-### Licensing & Credits
+### License and Maintainer
+
 - **License:** [GNU General Public License v3.0 (GPL-3.0)](LICENSE)
-- **Author & Maintainer:** Nanko Taras (Barton Miller) — [Telegram `@bartonmiller`](https://t.me/bartonmiller) · [Website](https://bartonmiller.github.io/VolyaOS/) · [Hugging Face](https://huggingface.co/datasets/bartonmiller/VolyaOS) · [GitHub](https://github.com/bartonmiller/VolyaOS) · [RPM Mirror](https://bartonmiller.github.io/VolyaOS/repo/)
+- **Maintainer:** Nanko Taras (Barton Miller) — Telegram [`@bartonmiller`](https://t.me/bartonmiller)
