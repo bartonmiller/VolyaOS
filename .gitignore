@@ -1,0 +1,22 @@
+# Large disk / ISO images (hosted externally via Hugging Face / GitHub Releases)
+*.iso
+*.iso.zsync
+*.img
+*.raw
+*.qcow2
+*.vmdk
+*.part
+
+# Temporary & editor files
+*~
+*.tmp
+*.bak
+*.swp
+.DS_Store
+__pycache__/
+*.py[cod]
+
+# Secrets & local environment files (public GPG keys in repo/ are allowed)
+.env
+.env.*
+*.pem

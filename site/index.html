@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="uk" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VolyaOS 1.3 (GNOME Edition) — Volya Prism</title>
+  <meta name="description" content="VolyaOS 1.3 (GNOME Edition) — українська вільна операційна система на Fedora Workstation 45 з оптичним склом Volya Prism, Btrfs Snapper + GRUB та нативною екосистемою VolyaSoft.">
+  <link rel="icon" type="image/svg+xml" href="volyaos-emblem.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-default-view="showcase" data-view="showcase">
+  <div class="prism-backdrop" aria-hidden="true"></div>
+  <div class="prism-orb prism-orb-a" aria-hidden="true"></div>
+  <div class="prism-orb prism-orb-b" aria-hidden="true"></div>
+  <div class="prism-orb prism-orb-c" aria-hidden="true"></div>
+
+  <div class="topbar-wrap">
+    <header class="topbar">
+      <a class="brand-link" href="#start-hub">
+        <img src="volyaos-emblem.svg" alt="VolyaOS">
+        <span>VolyaOS</span>
+        <span class="brand-tag">1.3 GNOME</span>
+      </a>
+
+      <nav class="topbar-nav" aria-label="Primary">
+        <a class="nav-link" href="#start-hub" data-i18n="nav.start">Стартова</a>
+        <a class="nav-link" href="#why-volyaos" data-i18n="nav.why">Чому VolyaOS</a>
+        <a class="nav-link" href="#features" data-i18n="nav.features">Екосистема</a>
+        <a class="nav-link" href="#comparison" data-i18n="nav.compare">Порівняння</a>
+        <a class="nav-link" href="#download" data-i18n="nav.download">Завантаження</a>
+      </nav>
+
+      <div class="topbar-controls">
+        <div class="seg-group" role="group" aria-label="View Switcher">
+          <button type="button" class="seg-btn is-active" data-view-btn="start" data-i18n="view.start">Стартова панель</button>
+          <button type="button" class="seg-btn" data-view-btn="showcase" data-i18n="view.showcase">Огляд системи</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Volya Prism Theme">
+          <button type="button" class="seg-btn is-active" data-theme-btn="light" data-i18n="theme.light">Світла</button>
+          <button type="button" class="seg-btn" data-theme-btn="dark" data-i18n="theme.dark">Темна</button>
+        </div>
+
+        <div class="seg-group" role="group" aria-label="Language">
+          <button type="button" class="seg-btn is-active" data-lang-btn="uk">UA</button>
+          <button type="button" class="seg-btn" data-lang-btn="en">EN</button>
+        </div>
+      </div>
+    </header>
+  </div>
+
+  <main class="page-shell">
+    <!-- Start Page Hub -->
+    <section id="start-hub" class="glass-card start-hub" aria-label="Start Hub">
+      <div class="start-header">
+        <div class="greeting-block">
+          <img src="volyaos-emblem.svg" alt="VolyaOS Crest">
+          <div>
+            <h1 class="greeting-title" data-i18n="start.greeting">Вітаємо у VolyaOS 1.3</h1>
+            <p class="greeting-sub" data-i18n="start.sub">Швидкий локальний запуск • Оптичне скло Volya Prism • Wayland GNOME 51.1</p>
+          </div>
+        </div>
+        <div class="clock-block">
+          <div id="live-clock-time" class="clock-time">--:--</div>
+          <div id="live-clock-date" class="clock-date">—</div>
+        </div>
+      </div>
+
+      <form id="volya-search-form" class="search-form" autocomplete="off">
+        <select id="search-engine" class="engine-select" aria-label="Search Engine">
+          <option value="ddg">DuckDuckGo</option>
+          <option value="startpage">Startpage</option>
+          <option value="google">Google</option>
+        </select>
+        <input id="volya-search-input" class="search-input" type="search" data-i18n-placeholder="search.placeholder" placeholder="Пошук у мережі або введіть URL… (натисніть /)" autofocus>
+        <button type="submit" class="btn-primary" data-i18n="search.btn">Знайти</button>
+      </form>
+
+      <div class="tiles-grid">
+        <a class="tile-card" href="#why-volyaos">
+          <span class="tile-icon">UA</span>
+          <span class="tile-title" data-i18n="tile.why.title">Чому VolyaOS</span>
+          <span class="tile-sub" data-i18n="tile.why.sub">Філософія, Btrfs і відмінності</span>
+        </a>
+        <a class="tile-card" href="#features">
+          <span class="tile-icon">◈</span>
+          <span class="tile-title" data-i18n="tile.features.title">Можливості 1.3</span>
+          <span class="tile-sub" data-i18n="tile.features.sub">8 застосунків VolyaSoft + Prism</span>
+        </a>
+        <a class="tile-card" href="#download">
+          <span class="tile-icon">⬇</span>
+          <span class="tile-title" data-i18n="tile.download.title">ISO та SHA256</span>
+          <span class="tile-sub" data-i18n="tile.download.sub">Завантаження та перевірка образу</span>
+        </a>
+        <a class="tile-card" href="https://flathub.org/uk" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon">⊞</span>
+          <span class="tile-title" data-i18n="tile.flathub.title">Flathub</span>
+          <span class="tile-sub" data-i18n="tile.flathub.sub">Каталог програм Flatpak</span>
+        </a>
+        <a class="tile-card" href="https://github.com/bartonmiller/VolyaOS" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon">&lt;/&gt;</span>
+          <span class="tile-title" data-i18n="tile.github.title">GitHub</span>
+          <span class="tile-sub" data-i18n="tile.github.sub">Відкритий код та релізи</span>
+        </a>
+        <a class="tile-card" href="https://dou.ua/" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon">D</span>
+          <span class="tile-title" data-i18n="tile.dou.title">DOU.ua</span>
+          <span class="tile-sub" data-i18n="tile.dou.sub">Українська ІТ-спільнота</span>
+        </a>
+        <a class="tile-card" href="https://itc.ua/ua/" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon">I</span>
+          <span class="tile-title" data-i18n="tile.itc.title">ITC.ua</span>
+          <span class="tile-sub" data-i18n="tile.itc.sub">Технологічні новини України</span>
+        </a>
+        <a class="tile-card" href="https://t.me/bartonmiller" target="_blank" rel="noopener noreferrer">
+          <span class="tile-icon">✈</span>
+          <span class="tile-title" data-i18n="tile.tg.title">Telegram розробника</span>
+          <span class="tile-sub" data-i18n="tile.tg.sub">Зворотний звʼязок @bartonmiller</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Hero Section -->
+    <section id="hero-section" class="glass-card hero-card">
+      <div>
+        <div class="glass-pill hero-kicker" data-i18n="hero.kicker">Fedora Workstation 45 · GNOME Shell 51.1 · Wayland</div>
+        <h2 class="hero-title" data-i18n="hero.title">Українська настільна ОС із живим оптичним склом Volya Prism</h2>
+        <p class="hero-lead" data-i18n="hero.lead">VolyaOS 1.3 (GNOME Edition) поєднує інженерну базу Fedora 45, тришарову оптику Liquid Glass, захист оновлень на рівні Btrfs + Snapper + GRUB і власну GTK4-екосистему VolyaSoft під вільною ліцензією GNU GPL-3.0.</p>
+        <div class="hero-actions">
+          <a class="btn-primary" href="#download" data-i18n="hero.cta.download">Отримати VolyaOS 1.3 ISO</a>
+          <a class="btn-secondary glass-pill" href="#why-volyaos" data-i18n="hero.cta.why">Дізнатися переваги</a>
+        </div>
+        <div class="hero-specs">
+          <span class="glass-pill spec-chip">Btrfs + Snapper + GRUB</span>
+          <span class="glass-pill spec-chip">SELinux Enforcing</span>
+          <span class="glass-pill spec-chip">ZRAM zstd 100%</span>
+          <span class="glass-pill spec-chip">PipeWire + RPM Fusion + Flathub</span>
+        </div>
+      </div>
+
+      <aside class="hero-aside">
+        <img src="volyaos-emblem.svg" alt="VolyaOS 1.3 Emblem">
+        <strong>VolyaOS 1.3 (GNOME Edition)</strong>
+        <p class="greeting-sub" data-i18n="hero.aside.sub">100% вільне ПЗ без прихованої телеметрії та хмарних привʼязок.</p>
+        <div class="hero-meta-list">
+          <div class="meta-box"><span>Реліз</span><strong>1.3-2 / x86_64</strong></div>
+          <div class="meta-box"><span>Ліцензія</span><strong>GNU GPL-3.0</strong></div>
+          <div class="meta-box"><span>Типографіка</span><strong>Plus Jakarta Sans</strong></div>
+          <div class="meta-box"><span>Автор</span><strong>Barton Miller</strong></div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Interactive Volya Prism Desktop Preview -->
+    <section id="preview-section" class="glass-card" style="padding: 24px;">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="preview.title">Інтерактивний превʼю-стенд Volya Prism</h2>
+          <p class="section-sub" data-i18n="preview.sub">Перемикайте світлу й темну теми зверху — оцініть тришарове скло (бічна панель 0.50/0.46, робоча область 0.80/0.76, френель 135° та кути 16px).</p>
+        </div>
+      </div>
+
+      <div class="desktop-mockup">
+        <div class="gnome-panel">
+          <span>Огляд · VolyaOS 1.3</span>
+          <span>14:35 · uk / us</span>
+          <span>Volya Quick Panel · Wi-Fi · Звук</span>
+        </div>
+
+        <div class="prism-window-demo">
+          <div class="demo-sidebar">
+            <div class="demo-traffic">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <div class="demo-nav-item active">Панель стану</div>
+            <div class="demo-nav-item">Volya Prism</div>
+            <div class="demo-nav-item">Живлення та ігри</div>
+            <div class="demo-nav-item">Volya Guardian</div>
+            <div class="demo-nav-item">VolyaSoft</div>
+          </div>
+          <div class="demo-content">
+            <strong>Volya Control Center · org.volyaos.System1</strong>
+            <div class="demo-metrics">
+              <div class="demo-metric"><span>Btrfs / Snapper</span><strong>42 знімки · GRUB</strong></div>
+              <div class="demo-metric"><span>SELinux</span><strong>Enforcing</strong></div>
+              <div class="demo-metric"><span>ZRAM (zstd)</span><strong>Активний · 100%</strong></div>
+            </div>
+            <p class="section-sub">Атомарні оновлення через Volya Updater (volya-pre-upgrade), швидкий аналіз диска у Volya Cleaner, нотатник Super+N та бездротова синхронізація Volya Connect.</p>
+          </div>
+        </div>
+
+        <div class="gnome-dock">
+          <span class="dock-dot" title="Firefox VolyaOS">FF</span>
+          <span class="dock-dot" title="Volya Control Center">CC</span>
+          <span class="dock-dot" title="Volya Updater">UP</span>
+          <span class="dock-dot" title="Volya Cleaner">CL</span>
+          <span class="dock-dot" title="Volya Snapshots">SN</span>
+          <span class="dock-dot" title="Volya Notes">NT</span>
+          <span class="dock-dot" title="Volya Store">ST</span>
+          <span class="dock-dot" title="VDM">DM</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why VolyaOS Section -->
+    <section id="why-volyaos">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="why.title">Чому VolyaOS 1.3 замість базової Fedora чи Ubuntu?</h2>
+          <p class="section-sub" data-i18n="why.sub">Готова до щоденної праці система без тижневого доналаштування після встановлення.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="glass-card feature-card">
+          <h3>Тришарове скло Volya Prism</h3>
+          <p>Живе Dual Kawase розмиття (sigma=28, brightness=0.88), розділена прозорість бічної та контентної панелей, діагональний френель 135° та апаратні кути 16px у Wayland.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <h3>Відкат системи на рівні Btrfs + GRUB</h3>
+          <p>Окремі підтоми @, @home, @snapshots і @var_log із примусовими знімками перед оновленнями (libdnf5 + volya-pre-upgrade) та вибором точки відновлення в меню GRUB.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <h3>Жива українська мова та шрифти</h3>
+          <p>Природна термінологія (uk_UA.UTF-8), гарнітури Plus Jakarta Sans та JetBrains Mono, 8 мов (uk, en, pl, de, fr, es, it, cs) і нуль навʼязливих пропрієтарних сервісів.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <h3>Кодеки, ігри та смартфон із коробки</h3>
+          <p>Попередньо увімкнені RPM Fusion Free/Nonfree, Flathub, PipeWire, ZRAM zstd, GameMode/MangoHud і стилізована бездротова синхронізація Volya Connect (GSConnect).</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 8 VolyaSoft Ecosystem Cards -->
+    <section id="features">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="features.title">Екосистема VolyaSoft (GTK4 / libadwaita + org.volyaos.System1)</h2>
+          <p class="section-sub" data-i18n="features.sub">Вісім нативних інструментів, обʼєднаних асинхронною службою volyad та Polkit.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid">
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Control Center</h3></div>
+          <span class="app-id-code">ua.volyaos.Control</span>
+          <p>Панель стану, студія Volya Prism, SMART-діагностика накопичувачів, профілі живлення, геймінг-режим та швидка перевірка оновлень.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Quick Panel</h3></div>
+          <span class="app-id-code">volya-quick-panel@volyaos</span>
+          <p>Швидка скляна панель у GNOME 51.1 з плитками утиліт VolyaSoft, перемикачем теми, індикатором Volya Connect та перевіркою оновлень.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Snapshots + GRUB</h3></div>
+          <span class="app-id-code">ua.volyaos.Snapshots</span>
+          <p>Миттєві точки відновлення Btrfs Snapper (`Super+Ctrl+S`), аудит змінених файлів і автоматичні пункти завантаження у GRUB.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Guardian</h3></div>
+          <span class="app-id-code">org.volyaos.guardian</span>
+          <p>Контроль зон брандмауера, відкритих портів, автозапуску сесії, SELinux Enforcing та гігієни системи без консольної рутини.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Updater</h3></div>
+          <span class="app-id-code">ua.volyaos.Updater</span>
+          <p>Атомарне оновлення VolyaOS, Fedora DNF5 і Flatpak з обовʼязковим створенням знімка `volya-pre-upgrade` та синхронізацією GRUB.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Cleaner</h3></div>
+          <span class="app-id-code">ua.volyaos.Cleaner</span>
+          <p>Асинхронний Btrfs-аналізатор (`@`, `@home`, `@snapshots`) із підрахунком місця до очищення, обрізкою старих знімків і `--batch`.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>VDM (Download Manager)</h3></div>
+          <span class="app-id-code">ua.volyaos.DownloadManager</span>
+          <p>Багатопотоковий HTTP Range прискорювач завантажень із графіком швидкості та перевіркою контрольних сум SHA256/SHA512.</p>
+        </article>
+        <article class="glass-card feature-card">
+          <div class="feature-head"><h3>Volya Notes (Super+N)</h3></div>
+          <span class="app-id-code">ua.volyaos.Notes</span>
+          <p>Швидкий нотатник у Markdown із живим рендерингом, миттєвим пошуком, автозбереженням і копіюванням блоків коду в 1 клік.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Comparison Matrix -->
+    <section id="comparison">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="compare.title">Порівняння з базовою Fedora Workstation та Ubuntu LTS</h2>
+          <p class="section-sub" data-i18n="compare.sub">Ключові інженерні й візуальні можливості прямо з коробки.</p>
+        </div>
+      </div>
+
+      <div class="glass-card table-wrap">
+        <table class="compare-table">
+          <thead>
+            <tr>
+              <th>Можливість / Feature</th>
+              <th>VolyaOS 1.3 (GNOME)</th>
+              <th>Fedora Workstation 45</th>
+              <th>Ubuntu LTS</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Оптичне скло (Blur + Fresnel + 16px)</td>
+              <td class="badge-ok">✓ Volya Prism (Wayland)</td>
+              <td class="badge-warn">Стандартна тема Adwaita</td>
+              <td class="badge-warn">Yaru без розмиття вікон</td>
+            </tr>
+            <tr>
+              <td>Атомарні Btrfs pre-upgrade знімки + GRUB</td>
+              <td class="badge-ok">✓ Snapper + DNF5 + GRUB</td>
+              <td class="badge-warn">Потрібне ручне налаштування</td>
+              <td class="badge-warn">Ext4 за замовчуванням</td>
+            </tr>
+            <tr>
+              <td>Централізовані GTK4 утиліти (Updater, Cleaner, Notes, VDM)</td>
+              <td class="badge-ok">✓ 8 утиліт VolyaSoft</td>
+              <td class="badge-warn">Лише базові утиліти GNOME</td>
+              <td class="badge-warn">Без Btrfs/Cleaner/Notes/VDM</td>
+            </tr>
+            <tr>
+              <td>Примусова реклама чи пропрієтарний Snap Store</td>
+              <td class="badge-ok">✓ Відсутні (DNF5 + Flathub)</td>
+              <td class="badge-ok">✓ Відсутні</td>
+              <td class="badge-warn">Snap-екосистема за замовчуванням</td>
+            </tr>
+            <tr>
+              <td>Кодеки, RPM Fusion, Flathub та GSConnect</td>
+              <td class="badge-ok">✓ Готово одразу</td>
+              <td class="badge-warn">Потрібне підключення після встановлення</td>
+              <td class="badge-warn">Потрібен Flathub та GSConnect вручну</td>
+            </tr>
+            <tr>
+              <td>Українська локаль, Plus Jakarta Sans, браузер без заглушок Fedora</td>
+              <td class="badge-ok">✓ 100% нативна українська</td>
+              <td class="badge-warn">Частковий переклад + start.fedoraproject.org</td>
+              <td class="badge-warn">Базова локаль</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Download & Verification Section -->
+    <section id="download">
+      <div class="section-head">
+        <div>
+          <h2 class="section-title" data-i18n="dl.title">Завантаження VolyaOS 1.3 та перевірка SHA256</h2>
+          <p class="section-sub" data-i18n="dl.sub">Відтворюваний гібридний UEFI + BIOS Live ISO, зібраний у чистому mock-середовищі з SELinux Enforcing.</p>
+        </div>
+      </div>
+
+      <div class="download-grid">
+        <article class="glass-card download-card">
+          <h3>VolyaOS-1.3-GNOME-x86_64.iso</h3>
+          <p class="section-sub">
+            Образ для чистого встановлення або Live-запуску (UEFI / Legacy BIOS, Btrfs + LUKS2 в інсталяторі Anaconda WebUI).
+            Розмір: <strong id="iso-size">3.00 GiB (3,220,867,072 bytes)</strong>.
+          </p>
+          <p class="section-sub">Контрольна сума SHA256:</p>
+          <pre id="iso-sha256" class="code-block">62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0</pre>
+          <div class="copy-row">
+            <a class="btn-primary" href="https://github.com/bartonmiller/VolyaOS/releases" target="_blank" rel="noopener noreferrer">GitHub Releases</a>
+            <button id="copy-sha-btn" type="button" class="btn-secondary glass-pill" data-i18n="dl.copy_sha">Копіювати команду SHA256</button>
+            <a class="btn-secondary glass-pill" href="https://bartonmiller.github.io/VolyaOS/repo/" target="_blank" rel="noopener noreferrer">RPM Mirror</a>
+            <a class="btn-secondary glass-pill" href="https://t.me/bartonmiller" target="_blank" rel="noopener noreferrer">Підтримка: @bartonmiller</a>
+          </div>
+        </article>
+
+        <article class="glass-card download-card">
+          <h3>Перевірка цілісності та запис Live USB</h3>
+          <p class="section-sub">1. Перевірте контрольну суму перед записом флешки (або через <strong>VDM</strong>):</p>
+          <pre id="sha-verify-cmd" class="code-block">cd ~/Downloads &amp;&amp; sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256</pre>
+          <p class="section-sub">2. Запишіть через Fedora Media Writer, GNOME Disks або <code>dd</code>:</p>
+          <pre class="code-block">sudo dd if=VolyaOS-1.3-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync</pre>
+        </article>
+      </div>
+    </section>
+
+    <footer class="glass-card site-footer">
+      <span data-i18n="footer.license">VolyaOS 1.3 • Вільне ПЗ (GPL-3.0) • Автор і розробник: Нанко Тарас (Barton Miller)</span>
+      <span>
+        <a href="https://bartonmiller.github.io/VolyaOS/" target="_blank" rel="noopener noreferrer">bartonmiller.github.io/VolyaOS</a> ·
+        <a href="https://github.com/bartonmiller/VolyaOS" target="_blank" rel="noopener noreferrer">GitHub</a> ·
+        <a href="https://t.me/bartonmiller" target="_blank" rel="noopener noreferrer">Telegram @bartonmiller</a>
+      </span>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

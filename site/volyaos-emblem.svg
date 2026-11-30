@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256" role="img" aria-label="VolyaOS Prism Emblem">
+  <defs>
+    <linearGradient id="volyaMedallion" x1="15%" y1="10%" x2="85%" y2="95%">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="48%" stop-color="#2563eb"/>
+      <stop offset="100%" stop-color="#1e1b4b"/>
+    </linearGradient>
+    <linearGradient id="volyaRim" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.72"/>
+      <stop offset="40%" stop-color="#93c5fd" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0.30"/>
+    </linearGradient>
+    <linearGradient id="volyaCrestFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#ffffff"/>
+      <stop offset="100%" stop-color="#dbeafe"/>
+    </linearGradient>
+    <radialGradient id="volyaSheen" cx="35%" cy="22%" r="60%">
+      <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34"/>
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <circle cx="128" cy="128" r="114" fill="url(#volyaMedallion)"/>
+  <circle cx="128" cy="128" r="114" fill="url(#volyaSheen)"/>
+  <circle cx="128" cy="128" r="112" fill="none" stroke="url(#volyaRim)" stroke-width="4"/>
+  <g fill="url(#volyaCrestFill)">
+    <path d="M 71 84 C 80 84, 87 89.5, 91.6 100 L 116.4 158.4 C 119 164.4, 122 168.8, 125.2 171.6 C 113.6 172.4, 104 166.4, 98 154.4 L 66.8 92.8 C 64.2 87.6, 66.4 84, 71 84 Z"/>
+    <path d="M 185 84 C 176 84, 169 89.5, 164.4 100 L 139.6 158.4 C 137 164.4, 134 168.8, 130.8 171.6 C 142.4 172.4, 152 166.4, 158 154.4 L 189.2 92.8 C 191.8 87.6, 189.6 84, 185 84 Z"/>
+    <path d="M 128 62 L 141.2 93.4 L 131.8 162 C 130.6 170.6, 125.4 170.6, 124.2 162 L 114.8 93.4 Z"/>
+  </g>
+</svg>
