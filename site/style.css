@@ -168,13 +168,85 @@ body {
   box-shadow: var(--specular-catch);
 }
 
+/* Top Solidarity Announcement Bar */
+.ua-solidarity-wrap {
+  max-width: 1220px;
+  margin: 10px auto 0;
+  padding: 0 20px;
+}
+
+.ua-solidarity-bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  padding: 7px 16px;
+  border-radius: 14px;
+  border: 1px solid transparent;
+  background-origin: padding-box, border-box;
+  background-clip: padding-box, border-box;
+  background-image:
+    var(--glass-sidebar-bg),
+    linear-gradient(90deg, rgba(0, 87, 183, 0.48) 0%, rgba(255, 215, 0, 0.56) 100%);
+  box-shadow: var(--specular-catch), 0 6px 18px rgba(15, 23, 42, 0.08);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  font-size: 0.84rem;
+  line-height: 1.35;
+  text-align: center;
+}
+
+.ua-flag-badge {
+  width: 18px;
+  height: 12px;
+  border-radius: 3px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, #0057b7 0%, #0057b7 50%, #ffd700 50%, #ffd700 100%);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.ua-solidarity-text {
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.ua-solidarity-link {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  color: #1d4ed8;
+  background: rgba(37, 99, 235, 0.12);
+  border: 1px solid rgba(37, 99, 235, 0.24);
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+[data-theme="dark"] .ua-solidarity-link {
+  color: #fde047;
+  background: rgba(250, 204, 21, 0.14);
+  border-color: rgba(250, 204, 21, 0.30);
+}
+
+.ua-solidarity-link:hover {
+  transform: translateY(-1px);
+  background: rgba(37, 99, 235, 0.18);
+}
+
+[data-theme="dark"] .ua-solidarity-link:hover {
+  background: rgba(250, 204, 21, 0.22);
+}
+
 /* Top Glass Bar */
 .topbar-wrap {
   position: sticky;
   top: 12px;
   z-index: 40;
   max-width: 1220px;
-  margin: 12px auto 0;
+  margin: 8px auto 0;
   padding: 0 20px;
 }
 
@@ -911,6 +983,17 @@ table.compare-table {
 }
 
 @media (max-width: 640px) {
+  .ua-solidarity-wrap {
+    padding: 0 12px;
+  }
+  .ua-solidarity-bar {
+    padding: 7px 12px;
+    gap: 6px 8px;
+    font-size: 0.80rem;
+  }
+  .topbar-wrap {
+    padding: 0 12px;
+  }
   .topbar-nav {
     display: none;
   }

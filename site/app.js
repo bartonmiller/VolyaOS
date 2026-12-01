@@ -16,6 +16,9 @@
     uk: {
       "meta.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
       "meta.description": "VolyaOS 1.3 (GNOME Edition) — українська вільна операційна система на Fedora Workstation 45 з оптичним склом Volya Prism, Btrfs Snapper + GRUB та нативною екосистемою VolyaSoft.",
+      "banner.ua.aria": "Солідарність з Україною",
+      "banner.ua.text": "Підтримайте Україну — Росія має зупинити війну",
+      "banner.ua.cta": "Допомогти Україні →",
       "brand.alt": "VolyaOS",
       "brand.tag": "1.3 GNOME",
       "nav.aria": "Головна навігація",
@@ -183,6 +186,9 @@
     en: {
       "meta.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
       "meta.description": "VolyaOS 1.3 (GNOME Edition) — free and open-source desktop OS built on Fedora Workstation 45 with Volya Prism optical glass, Btrfs Snapper + GRUB recovery, and the native VolyaSoft suite.",
+      "banner.ua.aria": "Stand with Ukraine",
+      "banner.ua.text": "Stand with Ukraine — Russia must stop the war",
+      "banner.ua.cta": "Support Ukraine →",
       "brand.alt": "VolyaOS",
       "brand.tag": "1.3 GNOME",
       "nav.aria": "Primary navigation",
@@ -375,7 +381,25 @@
     } catch (_e) {
       /* ignore URLSearchParams errors */
     }
-    return safeGet(LANG_KEY, "uk");
+    var stored = safeGet(LANG_KEY, "");
+    if (stored === "en" || stored === "uk") {
+      return stored;
+    }
+    var candidates = [];
+    if (Array.isArray(navigator.languages) && navigator.languages.length) {
+      candidates = navigator.languages;
+    } else if (navigator.language) {
+      candidates = [navigator.language];
+    }
+    for (var i = 0; i < candidates.length; i++) {
+      var raw = String(candidates[i] || "").trim().toLowerCase();
+      if (!raw) continue;
+      var base = raw.split(/[-_@.]/)[0];
+      if (base === "uk" || base === "ru") return "uk";
+      if (base === "en") return "en";
+      return "en";
+    }
+    return "en";
   }
 
   var state = {
@@ -418,10 +442,12 @@
     });
   }
 
-  function applyLang(lang) {
+  function applyLang(lang, persist) {
     state.lang = lang === "en" ? "en" : "uk";
     document.documentElement.setAttribute("lang", state.lang);
-    safeSet(LANG_KEY, state.lang);
+    if (persist) {
+      safeSet(LANG_KEY, state.lang);
+    }
     var dict = I18N[state.lang];
     if (dict["meta.title"]) {
       document.title = dict["meta.title"];
@@ -476,7 +502,7 @@
 
     document.querySelectorAll("[data-lang-btn]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        applyLang(btn.getAttribute("data-lang-btn"));
+        applyLang(btn.getAttribute("data-lang-btn"), true);
       });
     });
 
@@ -550,7 +576,7 @@
 
   applyTheme(state.theme);
   applyView(state.view);
-  applyLang(state.lang);
+  applyLang(state.lang, false);
   bindControls();
   updateClock();
   setInterval(updateClock, 15000);
