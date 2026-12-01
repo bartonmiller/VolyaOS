@@ -1,4 +1,4 @@
-/* VolyaOS 1.3 — Volya Prism Start Page & Landing Site Controller (Zero external dependencies) */
+/* VolyaOS 1.3 — Volya Prism Multi-Page Controller, Start Hub & Interactive UI Playground */
 (function () {
   "use strict";
 
@@ -12,20 +12,32 @@
     google: { name: "Google", url: "https://www.google.com/search?q=" }
   };
 
+  var POWER_PROFILES = {
+    saver: { cpu: "22%", watts: "8 W", meter: "0.24" },
+    balanced: { cpu: "44%", watts: "18 W", meter: "0.52" },
+    performance: { cpu: "86%", watts: "42 W", meter: "0.88" }
+  };
+
   var I18N = {
     uk: {
-      "meta.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
-      "meta.description": "VolyaOS 1.3 (GNOME Edition) — українська вільна операційна система на Fedora Workstation 45 з оптичним склом Volya Prism, Btrfs Snapper + GRUB та нативною екосистемою VolyaSoft.",
+      "meta.home.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
+      "meta.home.desc": "VolyaOS 1.3 (GNOME Edition) — вільна настільна ОС на Fedora Workstation 45 з оптичним склом Volya Prism, відновленням Btrfs + Snapper + GRUB та нативними GTK4-утилітами VolyaSoft.",
+      "meta.features.title": "Основа системи — VolyaOS 1.3 (GNOME Edition)",
+      "meta.features.desc": "Архітектура VolyaOS 1.3: Fedora Workstation 45, GNOME Shell 51.1 Wayland, Volya Prism, Btrfs + Snapper + GRUB, ZRAM zstd, SELinux Enforcing та локалізація.",
+      "meta.ecosystem.title": "Екосистема VolyaSoft — VolyaOS 1.3 (GNOME Edition)",
+      "meta.ecosystem.desc": "Нативні GTK4/libadwaita застосунки та розширення GNOME 51.1: Volya Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian та Volya Connect.",
+      "meta.download.title": "Завантаження та SHA256 — VolyaOS 1.3 (GNOME Edition)",
+      "meta.download.desc": "Завантаження VolyaOS-1.3-GNOME-x86_64.iso з Hugging Face, перевірка SHA256, підписаний RPM-репозиторій та документація проєкту.",
+
       "banner.ua.aria": "Солідарність з Україною",
       "banner.ua.text": "Підтримайте Україну — Росія має зупинити війну",
       "banner.ua.cta": "Допомогти Україні →",
       "brand.alt": "VolyaOS",
       "brand.tag": "1.3 GNOME",
       "nav.aria": "Головна навігація",
-      "nav.start": "Стартова",
-      "nav.why": "Чому VolyaOS",
-      "nav.features": "Екосистема",
-      "nav.compare": "Порівняння",
+      "nav.home": "Огляд і стенд",
+      "nav.features": "Система",
+      "nav.ecosystem": "Екосистема",
       "nav.download": "Завантаження",
       "ctrl.view.aria": "Режим перегляду",
       "view.start": "Стартова панель",
@@ -36,6 +48,7 @@
       "ctrl.lang.aria": "Мова інтерфейсу",
       "lang.uk.title": "Перемкнути на українську (UA)",
       "lang.en.title": "Перемкнути на англійську (EN)",
+
       "start.aria": "Стартова панель",
       "start.crest_alt": "Емблема VolyaOS",
       "start.greeting": "Вітаємо у VolyaOS 1.3",
@@ -44,12 +57,12 @@
       "search.input_aria": "Пошуковий запит",
       "search.placeholder": "Пошук у мережі або введіть URL… (натисніть /)",
       "search.btn": "Знайти",
-      "tile.why.title": "Чому VolyaOS",
-      "tile.why.sub": "Філософія, Btrfs і відмінності",
-      "tile.features.title": "Можливості 1.3",
-      "tile.features.sub": "8 застосунків VolyaSoft + Prism",
+      "tile.why.title": "Основа системи",
+      "tile.why.sub": "Fedora 45, Btrfs + GRUB, безпека",
+      "tile.features.title": "Екосистема VolyaSoft",
+      "tile.features.sub": "8 утиліт GTK4 та Quick Panel",
       "tile.download.title": "ISO та SHA256",
-      "tile.download.sub": "Завантаження та перевірка образу",
+      "tile.download.sub": "Завантаження й підписаний RPM-репозиторій",
       "tile.flathub.href": "https://flathub.org/uk",
       "tile.flathub.title": "Flathub",
       "tile.flathub.sub": "Каталог програм Flatpak",
@@ -61,41 +74,95 @@
       "tile.itc.sub": "Технологічні новини України",
       "tile.tg.title": "Telegram розробника",
       "tile.tg.sub": "Зворотний звʼязок @bartonmiller",
+
       "hero.kicker": "Fedora Workstation 45 · GNOME Shell 51.1 · Wayland",
-      "hero.title": "Українська настільна ОС із живим оптичним склом Volya Prism",
-      "hero.lead": "VolyaOS 1.3 (GNOME Edition) поєднує інженерну базу Fedora 45, тришарову оптику Liquid Glass, захист оновлень на рівні Btrfs + Snapper + GRUB і власну GTK4-екосистему VolyaSoft під вільною ліцензією GNU GPL-3.0.",
-      "hero.cta.download": "Отримати VolyaOS 1.3 ISO",
-      "hero.cta.sha": "SHA256 та інструкція",
-      "hero.cta.why": "Дізнатися переваги",
+      "hero.title": "Настільна ОС на базі Fedora 45 з інтерфейсом Volya Prism і відкатом Btrfs",
+      "hero.lead": "VolyaOS 1.3 (GNOME Edition) поєднує Fedora Workstation 45, тришарове оформлення Volya Prism на Wayland, атомарне відновлення Btrfs + Snapper + GRUB та нативні GTK4-утиліти VolyaSoft під ліцензією GNU GPL-3.0.",
+      "hero.cta.download": "Завантажити VolyaOS 1.3",
+      "hero.cta.playground": "Інтерактивний стенд",
+      "hero.cta.features": "Архітектура системи",
       "hero.spec.btrfs": "Btrfs + Snapper + GRUB",
       "hero.spec.selinux": "SELinux Enforcing",
       "hero.spec.zram": "ZRAM zstd 100%",
       "hero.spec.media": "PipeWire + RPM Fusion + Flathub",
       "hero.emblem_alt": "Емблема VolyaOS 1.3",
       "hero.aside.heading": "VolyaOS 1.3 (GNOME Edition)",
-      "hero.aside.sub": "100% вільне ПЗ без прихованої телеметрії та хмарних привʼязок.",
+      "hero.aside.sub": "100% відкритий код, без прихованої телеметрії та примусових хмарних сервісів.",
       "hero.meta.release": "Реліз",
       "hero.meta.license": "Ліцензія",
       "hero.meta.font": "Типографіка",
       "hero.meta.author": "Автор",
-      "preview.title": "Інтерактивний превʼю-стенд Volya Prism",
-      "preview.sub": "Перемикайте світлу й темну теми зверху — оцініть тришарове скло (бічна панель 0.50/0.46, робоча область 0.80/0.76, френель 135° та кути 16px).",
+
+      "preview.title": "Інтерактивний стенд Volya Prism",
+      "preview.sub": "Клікайте перемикачі Quick Panel, обирайте профіль живлення та запускайте Btrfs-знімки або Volya Cleaner у реальному часі.",
       "preview.panel.left": "Огляд · VolyaOS 1.3",
-      "preview.panel.center": "14:35 · uk / us",
-      "preview.panel.right": "Volya Quick Panel · Wi-Fi · Звук",
       "preview.nav.status": "Панель стану",
-      "preview.nav.prism": "Volya Prism",
-      "preview.nav.power": "Живлення та ігри",
+      "preview.nav.power": "Живлення та ЦП",
+      "preview.nav.storage": "Btrfs та Cleaner",
       "preview.nav.guardian": "Volya Guardian",
-      "preview.nav.suite": "VolyaSoft",
       "preview.win.heading": "Volya Control Center · org.volyaos.System1",
-      "preview.metric.btrfs_lbl": "Btrfs / Snapper",
-      "preview.metric.btrfs_val": "42 знімки · GRUB",
-      "preview.metric.selinux_lbl": "SELinux",
-      "preview.metric.selinux_val": "Enforcing",
-      "preview.metric.zram_lbl": "ZRAM (zstd)",
-      "preview.metric.zram_val": "Активний · 100%",
-      "preview.win.summary": "Атомарні оновлення через Volya Updater (volya-pre-upgrade), швидкий аналіз диска у Volya Cleaner, нотатник Super+N та бездротова синхронізація Volya Connect.",
+      "preview.win.badge": "Wayland",
+      "pg.power.label": "Профіль живлення",
+      "pg.power.saver": "Економія",
+      "pg.power.balanced": "Збалансований",
+      "pg.power.performance": "Продуктивний",
+      "pg.power.gov.saver": "powersave",
+      "pg.power.gov.balanced": "schedutil",
+      "pg.power.gov.performance": "performance",
+      "pg.metric.btrfs_lbl": "Btrfs / Snapper",
+      "pg.metric.btrfs_val": "{snap} знімки · GRUB",
+      "pg.metric.cleaner_lbl": "Volya Cleaner",
+      "pg.metric.cleaner_dirty": "1.8 GiB кешу",
+      "pg.metric.cleaner_clean": "0 B · Очищено",
+      "pg.metric.guardian_lbl": "Volya Guardian",
+      "pg.metric.guardian_on": "Enforcing · Порти OK",
+      "pg.metric.guardian_off": "Тимчас. послаблено",
+      "pg.btn.snapshot": "+ Створити знімок Btrfs",
+      "pg.btn.cleaner": "Очистити кеш (Volya Cleaner)",
+      "pg.qp.title": "Volya Quick Panel",
+      "pg.qp.sub": "Системні перемикачі",
+      "pg.toggle.wifi": "Wi-Fi",
+      "pg.toggle.wifi_on": "5 ГГц · 866 Мбіт/с",
+      "pg.toggle.wifi_off": "Вимкнено",
+      "pg.toggle.night": "Нічне світло",
+      "pg.toggle.night_on": "4200K · Теплий фільтр",
+      "pg.toggle.night_off": "6500K · Денний",
+      "pg.toggle.dnd": "Не турбувати",
+      "pg.toggle.dnd_on": "Сповіщення приглушено",
+      "pg.toggle.dnd_off": "Сповіщення активні",
+      "pg.toggle.guardian": "Volya Guardian",
+      "pg.toggle.guardian_on": "SELinux + Firewall",
+      "pg.toggle.guardian_off": "Спостереження",
+      "pg.storage.title": "Зайнятість підтомів Btrfs (@, @home, @snapshots)",
+      "pg.storage.dirty": "58% використано (1.8 GiB можна звільнити)",
+      "pg.storage.clean": "48% використано (кеш очищено)",
+      "pg.state.on": "УВІМК",
+      "pg.state.off": "ВИМК",
+      "pg.top.wifi_on": "Wi-Fi",
+      "pg.top.wifi_off": "Офлайн",
+      "pg.top.dnd_on": "Тиша",
+      "pg.top.dnd_off": "Сповіщення",
+      "pg.top.guard_on": "Захист ON",
+      "pg.top.guard_off": "Захист OFF",
+      "pg.log.ready": "volyad готовий · Знімків Btrfs: {snap} · Перевірено org.volyaos.System1",
+      "pg.log.wifi_on": "Мережа: Wi-Fi підʼєднано (5 ГГц, NetworkManager)",
+      "pg.log.wifi_off": "Мережа: інтерфейс Wi-Fi вимкнено",
+      "pg.log.night_on": "Mutter: увімкнено Нічне світло (4200K фільтр поверх стільниці)",
+      "pg.log.night_off": "Mutter: відновлено денну колірну температуру (6500K)",
+      "pg.log.dnd_on": "Оболонка GNOME: режим «Не турбувати» активний",
+      "pg.log.dnd_off": "Оболонка GNOME: сповіщення знову відображаються",
+      "pg.log.guardian_on": "Volya Guardian: SELinux Enforcing та firewalld-зони активні",
+      "pg.log.guardian_off": "Volya Guardian: увімкнено аудит без блокування",
+      "pg.log.power_saver": "power-profiles-daemon: режим Економія (ЦП 22% · 8 W · powersave)",
+      "pg.log.power_balanced": "power-profiles-daemon: режим Збалансований (ЦП 44% · 18 W · schedutil)",
+      "pg.log.power_performance": "power-profiles-daemon: режим Продуктивний (ЦП 86% · 42 W · performance)",
+      "pg.log.snapshot_created": "snapper create: створено точку відновлення #{snap} і оновлено GRUB",
+      "pg.log.cleaner_done": "volya-cleaner --batch: очищено 1.8 GiB (кеш DNF5, журнали, мініатюри)",
+      "pg.log.cleaner_already_clean": "volya-cleaner: дисковий кеш уже чистий, дія не потрібна",
+      "pg.log.nav_status": "Модуль «Панель стану»: активні служби, ядро та локаль системи",
+      "pg.log.nav_power": "Модуль «Живлення та ЦП»: керування частотами та теплопакетом",
+      "pg.log.nav_storage": "Модуль «Btrfs та Cleaner»: аналіз підтомів @, @home, @snapshots",
+      "pg.log.nav_guardian": "Модуль «Volya Guardian»: правила firewalld, SELinux і автозапуск",
       "dock.ff": "Firefox VolyaOS",
       "dock.cc": "Volya Control Center",
       "dock.up": "Volya Updater",
@@ -104,34 +171,37 @@
       "dock.nt": "Volya Notes",
       "dock.st": "Volya Store",
       "dock.dm": "VDM — Менеджер завантажень",
-      "why.title": "Чому VolyaOS 1.3 замість базової Fedora чи Ubuntu?",
-      "why.sub": "Готова до щоденної праці система без тижневого доналаштування після встановлення.",
-      "why.card1.title": "Тришарове скло Volya Prism",
-      "why.card1.desc": "Живе Dual Kawase розмиття (sigma=28, brightness=0.88), розділена прозорість бічної та контентної панелей, діагональний френель 135° та апаратні кути 16px у Wayland.",
-      "why.card2.title": "Відкат системи на рівні Btrfs + GRUB",
-      "why.card2.desc": "Окремі підтоми @, @home, @snapshots і @var_log із примусовими знімками перед оновленнями (libdnf5 + volya-pre-upgrade) та вибором точки відновлення в меню GRUB.",
-      "why.card3.title": "Жива українська мова та шрифти",
-      "why.card3.desc": "Природна термінологія (uk_UA.UTF-8), гарнітури Plus Jakarta Sans та JetBrains Mono, 8 мов (uk, en, pl, de, fr, es, it, cs) і нуль навʼязливих пропрієтарних сервісів.",
-      "why.card4.title": "Кодеки, ігри та смартфон із коробки",
-      "why.card4.desc": "Попередньо увімкнені RPM Fusion Free/Nonfree, Flathub, PipeWire, ZRAM zstd, GameMode/MangoHud і стилізована бездротова синхронізація Volya Connect (GSConnect).",
-      "features.title": "Екосистема VolyaSoft (GTK4 / libadwaita + org.volyaos.System1)",
-      "features.sub": "Вісім нативних інструментів, обʼєднаних асинхронною службою volyad та Polkit.",
-      "app.control.title": "Volya Control Center",
-      "app.control.desc": "Панель стану, студія Volya Prism, SMART-діагностика накопичувачів, профілі живлення, геймінг-режим та швидка перевірка оновлень.",
-      "app.qpanel.title": "Volya Quick Panel",
-      "app.qpanel.desc": "Швидка скляна панель у GNOME 51.1 з плитками утиліт VolyaSoft, перемикачем теми, індикатором Volya Connect та перевіркою оновлень.",
-      "app.snapshots.title": "Volya Snapshots + GRUB",
-      "app.snapshots.desc": "Миттєві точки відновлення Btrfs Snapper (`Super+Ctrl+S`), аудит змінених файлів і автоматичні пункти завантаження у GRUB.",
-      "app.guardian.title": "Volya Guardian",
-      "app.guardian.desc": "Контроль зон брандмауера, відкритих портів, автозапуску сесії, SELinux Enforcing та гігієни системи без консольної рутини.",
-      "app.updater.title": "Volya Updater",
-      "app.updater.desc": "Атомарне оновлення VolyaOS, Fedora DNF5 і Flatpak з обовʼязковим створенням знімка `volya-pre-upgrade` та синхронізацією GRUB.",
-      "app.cleaner.title": "Volya Cleaner",
-      "app.cleaner.desc": "Асинхронний Btrfs-аналізатор (`@`, `@home`, `@snapshots`) із підрахунком місця до очищення, обрізкою старих знімків і `--batch`.",
-      "app.vdm.title": "VDM (Download Manager)",
-      "app.vdm.desc": "Багатопотоковий HTTP Range прискорювач завантажень із графіком швидкості та перевіркою контрольних сум SHA256/SHA512.",
-      "app.notes.title": "Volya Notes (Super+N)",
-      "app.notes.desc": "Швидкий нотатник у Markdown із живим рендерингом, миттєвим пошуком, автозбереженням і копіюванням блоків коду в 1 клік.",
+
+      "home.sections.title": "Ключові розділи документації та релізу",
+      "home.sections.sub": "Кожна сторінка завантажує лише потрібний контент для мінімального навантаження на мобільні й енергоощадні пристрої.",
+      "home.card1.title": "Основа системи та Btrfs",
+      "home.card1.desc": "Детальний розбір Fedora Workstation 45, оптичних шарів Volya Prism у Wayland, розмітки Btrfs + GRUB, безпеки SELinux Enforcing та локалізації.",
+      "home.card1.cta": "Перейти до архітектури →",
+      "home.card2.title": "8 застосунків VolyaSoft",
+      "home.card2.desc": "Огляд Volya Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian і Volya Connect над системною шиною volyad.",
+      "home.card2.cta": "Відкрити екосистему →",
+      "home.card3.title": "ISO, SHA256 та RPM-репозиторій",
+      "home.card3.desc": "Пряме завантаження образу 3.00 GiB з Hugging Face, перевірка SHA256, підписаний RPM-репозиторій і інструкція запису USB.",
+      "home.card3.cta": "Перейти до завантаження →",
+
+      "feat.hero.kicker": "Системна архітектура VolyaOS 1.3",
+      "feat.hero.title": "Fedora Workstation 45, GNOME 51.1 Wayland, Btrfs та безпека",
+      "feat.hero.lead": "Кожен системний рівень налаштовано на рівні RPM-пакетів, Kickstart і systemd-сервісів без ручних скриптів після встановлення.",
+      "feat.hero.cta": "Переглянути VolyaSoft →",
+      "feat.grid.title": "Інженерні підсистеми",
+      "feat.grid.sub": "Графіка, файлова система, безпека, швидкодія та локалізація.",
+      "feat.c1.title": "Тришарове скло Volya Prism у Wayland",
+      "feat.c1.desc": "Dual Kawase розмиття в Blur my Shell (sigma=28, brightness=0.88), окремі альфа-шари бічної (0.46/0.50) і контентної панелей (0.76/0.80), френель 135° та апаратні кути 16px у Rounded Window Corners Reborn.",
+      "feat.c2.title": "Файлова система Btrfs + Snapper + GRUB",
+      "feat.c2.desc": "Розділені підтоми @, @home, @snapshots і @var_log. Хуки libdnf5 і помічник volya-pre-upgrade автоматично фіксують знімок до змін і додають завантажувальний запис у GRUB.",
+      "feat.c3.title": "Модель безпеки SELinux та Polkit",
+      "feat.c3.desc": "Профіль SELinux Enforcing без вимкнень, firewalld з виділеним профілем для Volya Connect (GSConnect) і розмежування привілеїв між GTK4-клієнтами та volyad через Polkit.",
+      "feat.c4.title": "ZRAM, аудіо PipeWire та мультимедіа",
+      "feat.c4.desc": "Стиснутий swap у памʼяті ZRAM (zstd, 100% RAM, vm.swappiness=180), стек PipeWire + WirePlumber, ігрові профілі GameMode/MangoHud, підключені RPM Fusion Free/Nonfree та Flathub.",
+      "feat.c5.title": "Чесна локалізація та langtable",
+      "feat.c5.desc": "Українська мова (uk_UA.UTF-8) і шрифти Plus Jakarta Sans + JetBrains Mono стоять першими у виборі; під час вибору іншої мови в Anaconda система не залишає змішаних локалей. Live ISO підбирає мову через volya-live-geolocale.",
+      "feat.c6.title": "Політики Firefox без телеметрії та заглушок",
+      "feat.c6.desc": "Замість start.fedoraproject.org і fedora-bookmarks використовується локальна сторінка старту з автовизначенням мови ОС, керовані закладки та відсутність примусового Snap Store.",
       "compare.title": "Порівняння з базовою Fedora Workstation та Ubuntu LTS",
       "compare.sub": "Ключові інженерні й візуальні можливості прямо з коробки.",
       "cmp.th.feature": "Можливість",
@@ -139,31 +209,70 @@
       "cmp.th.fedora": "Fedora Workstation 45",
       "cmp.th.ubuntu": "Ubuntu LTS",
       "cmp.r1.f": "Оптичне скло (Blur + Fresnel + 16px)",
-      "cmp.r1.v": "✓ Volya Prism (Wayland)",
+      "cmp.r1.v": "Volya Prism (Wayland)",
       "cmp.r1.fed": "Стандартна тема Adwaita",
       "cmp.r1.ubu": "Yaru без розмиття вікон",
       "cmp.r2.f": "Атомарні Btrfs pre-upgrade знімки + GRUB",
-      "cmp.r2.v": "✓ Snapper + DNF5 + GRUB",
+      "cmp.r2.v": "Snapper + DNF5 + GRUB",
       "cmp.r2.fed": "Потрібне ручне налаштування",
       "cmp.r2.ubu": "Ext4 за замовчуванням",
       "cmp.r3.f": "Централізовані GTK4 утиліти (Updater, Cleaner, Notes, VDM)",
-      "cmp.r3.v": "✓ 8 утиліт VolyaSoft",
+      "cmp.r3.v": "8 утиліт VolyaSoft",
       "cmp.r3.fed": "Лише базові утиліти GNOME",
       "cmp.r3.ubu": "Без Btrfs/Cleaner/Notes/VDM",
       "cmp.r4.f": "Примусова реклама чи пропрієтарний Snap Store",
-      "cmp.r4.v": "✓ Відсутні (DNF5 + Flathub)",
-      "cmp.r4.fed": "✓ Відсутні",
+      "cmp.r4.v": "Відсутні (DNF5 + Flathub)",
+      "cmp.r4.fed": "Відсутні",
       "cmp.r4.ubu": "Snap-екосистема за замовчуванням",
       "cmp.r5.f": "Кодеки, RPM Fusion, Flathub та GSConnect",
-      "cmp.r5.v": "✓ Готово одразу",
+      "cmp.r5.v": "Готово одразу",
       "cmp.r5.fed": "Потрібне підключення після встановлення",
       "cmp.r5.ubu": "Потрібен Flathub та GSConnect вручну",
-      "cmp.r6.f": "Українська локаль, Plus Jakarta Sans, браузер без заглушок Fedora",
-      "cmp.r6.v": "✓ 100% нативна українська",
+      "cmp.r6.f": "Українська локаль, Plus Jakarta Sans, чистий старт браузера",
+      "cmp.r6.v": "Нативна + локальний старт VolyaOS",
       "cmp.r6.fed": "Частковий переклад + start.fedoraproject.org",
       "cmp.r6.ubu": "Базова локаль",
-      "dl.title": "Завантаження VolyaOS 1.3 та перевірка SHA256",
-      "dl.sub": "Відтворюваний гібридний UEFI + BIOS Live ISO, зібраний у чистому mock-середовищі з SELinux Enforcing.",
+      "feat.next.title": "Далі: застосунки та розширення VolyaSoft",
+      "feat.next.sub": "Усі власні утиліти побудовано на Python 3, PyGObject (GTK4 / libadwaita) і спільній системній шині D-Bus.",
+      "feat.next.btn": "Відкрити екосистему →",
+
+      "eco.hero.kicker": "VolyaSoft · GTK4 / libadwaita · GNOME Shell 51.1",
+      "eco.hero.title": "Нативна екосистема утиліт і розширень VolyaSoft",
+      "eco.hero.lead": "Вісім спеціалізованих інструментів без Electron та дублювання функцій, обʼєднаних системною службою volyad (org.volyaos.System1) і захистом Polkit.",
+      "eco.hero.cta": "Завантажити ISO →",
+      "eco.grid.title": "Застосунки та розширення робочого простору",
+      "eco.grid.sub": "Кожен інструмент відповідає за чітко окреслену підсистему.",
+      "app.control.title": "Volya Control Center",
+      "app.control.desc": "Панель стану системи, налаштування Volya Prism, SMART-діагностика дисків, профілі живлення, геймінг-режим та швидкий статус оновлень.",
+      "app.qpanel.title": "Volya Quick Panel",
+      "app.qpanel.desc": "Скляна панель швидких дій у верхній стрічці GNOME 51.1: перемикач світлої/темної теми, швидкий запуск утиліт VolyaSoft, стан Volya Connect і оновлень.",
+      "app.updater.title": "Volya Updater",
+      "app.updater.desc": "Атомарне оновлення пакетів VolyaOS, DNF5 і Flatpak через volyad із примусовим створенням знімка volya-pre-upgrade та оновленням GRUB перед записом змін.",
+      "app.cleaner.title": "Volya Cleaner",
+      "app.cleaner.desc": "Асинхронний аналізатор підтомів Btrfs (@, @home, @snapshots) із підрахунком звільнюваного місця, обрізкою старих знімків і автоматичним режимом --batch.",
+      "app.notes.title": "Volya Notes (Super+N)",
+      "app.notes.desc": "Швидкий нотатник у Markdown із напівпрозорою бічною панеллю, миттєвим пошуком, автозбереженням та копіюванням блоків коду в 1 клік.",
+      "app.vdm.title": "VDM (Download Manager)",
+      "app.vdm.desc": "Багатопотоковий HTTP Range менеджер завантажень із графіком швидкості та вбудованою перевіркою контрольних сум SHA256 і SHA512.",
+      "app.guardian.title": "Volya Guardian",
+      "app.guardian.desc": "Центр контролю мережевої безпеки: зони firewalld, активні порти, аудит автозапуску сесії та моніторинг статусу SELinux Enforcing.",
+      "app.connect.title": "Volya Connect",
+      "app.connect.desc": "Бездротова інтеграція смартфонів Android і ноутбука на базі GSConnect у стилі Volya Prism із попередньо налаштованими правилами firewalld.",
+      "eco.bus.title": "Архітектура міжпроцесної взаємодії та відновлення",
+      "eco.bus.sub": "Додаткові утиліти та системна інтеграція поверх єдиного бекенду.",
+      "eco.bus.c1.title": "Служба volyad (org.volyaos.System1)",
+      "eco.bus.c1.desc": "Єдиний привілейований D-Bus демон для методів CheckSystemUpdates, RunSystemUpgrade, AnalyzeStorage, RunCleanup і керування профілями системи без блокування GTK4 UI.",
+      "eco.bus.c2.title": "Volya Snapshots (Super+Ctrl+S)",
+      "eco.bus.c2.desc": "Окремий графічний інтерфейс (ua.volyaos.Snapshots) для створення ручних точок відновлення Snapper, порівняння змінених файлів і синхронізації записів GRUB.",
+      "eco.bus.c3.title": "Volya Store та Volya Welcome",
+      "eco.bus.c3.desc": "Майстер першого запуску (ua.volyaos.Welcome) та кураторський каталог нативного ПЗ і Flatpak-застосунків (ua.volyaos.Store) з природною двомовною локалізацією.",
+      "eco.next.title": "Готові встановити або протестувати у Live-режимі?",
+      "eco.next.sub": "Перейдіть на сторінку завантаження, щоб отримати ISO-образ, SHA256 та конфігурацію RPM-репозиторію.",
+      "eco.next.btn": "До завантаження →",
+
+      "dl.hero.kicker": "Випуск VolyaOS 1.3 · x86_64 · UEFI + Legacy BIOS",
+      "dl.hero.title": "Завантаження образу, перевірка SHA256 і RPM-репозиторій",
+      "dl.hero.lead": "Гібридний Live ISO зібраний у чистому mock-середовищі зі збереженням host SELinux Enforcing. Підтримує Live-запуск і чисте встановлення на Btrfs + LUKS2.",
       "dl.iso.heading": "VolyaOS-1.3-GNOME-x86_64.iso",
       "dl.iso.desc": "Образ для чистого встановлення або Live-запуску (UEFI / Legacy BIOS, Btrfs + LUKS2 в інсталяторі Anaconda WebUI).",
       "dl.iso.size_label": "Розмір:",
@@ -181,21 +290,41 @@
       "dl.step1.pre": "1. Перевірте контрольну суму перед записом флешки (або через",
       "dl.step1.post": "):",
       "dl.step2.pre": "2. Запишіть через Fedora Media Writer, GNOME Disks або",
+      "dl.reqs.note": "Мінімальні вимоги: x86_64 CPU, 4 ГБ ОЗП (рекомендовано 8 ГБ+), 25 ГБ на диску або Btrfs-розділ, UEFI чи Legacy BIOS.",
+      "dl.repo.heading": "Підписаний RPM-репозиторій VolyaOS (repo/)",
+      "dl.repo.desc": "Усі пакунки volyaos-release, volyaos-apps, volyaos-theme-prism та volyaos-gnome-extensions підписані ключем GPG проєкту.",
+      "dl.repo.key_btn": "Завантажити RPM-GPG-KEY-VolyaOS",
+      "dl.repo.browse_btn": "Відкрити індекс repo/",
+      "dl.repo.copy_btn": "Копіювати конфіг .repo",
+      "dl.docs.heading": "Документація та примітки до релізу",
+      "dl.docs.desc": "Технічні матеріали у репозиторії GitHub та статичному дзеркалі docs/.",
+      "dl.docs.readme": "Огляд репозиторію, архітектура та інструкція встановлення",
+      "dl.docs.why": "Порівняння рішень та інженерні компроміси платформи",
+      "dl.docs.features": "Повний технічний опис стеків і утиліт VolyaSoft",
+      "dl.docs.relnotes": "Детальний журнал змін між версіями 1.0 та 1.3",
+      "dl.docs.announce": "Технічне зведення публічного випуску 1.3",
+
       "footer.license": "VolyaOS 1.3 • Вільне ПЗ (GPL-3.0) • Автор і розробник: Нанко Тарас (Barton Miller)"
     },
     en: {
-      "meta.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
-      "meta.description": "VolyaOS 1.3 (GNOME Edition) — free and open-source desktop OS built on Fedora Workstation 45 with Volya Prism optical glass, Btrfs Snapper + GRUB recovery, and the native VolyaSoft suite.",
+      "meta.home.title": "VolyaOS 1.3 (GNOME Edition) — Volya Prism",
+      "meta.home.desc": "VolyaOS 1.3 (GNOME Edition) — free and open-source desktop OS built on Fedora Workstation 45 with Volya Prism optical glass, Btrfs + Snapper + GRUB recovery, and the native GTK4 VolyaSoft suite.",
+      "meta.features.title": "System Foundation — VolyaOS 1.3 (GNOME Edition)",
+      "meta.features.desc": "VolyaOS 1.3 architecture: Fedora Workstation 45, GNOME Shell 51.1 Wayland, Volya Prism glass, Btrfs + Snapper + GRUB, ZRAM zstd, SELinux Enforcing, and clean localization.",
+      "meta.ecosystem.title": "VolyaSoft Ecosystem — VolyaOS 1.3 (GNOME Edition)",
+      "meta.ecosystem.desc": "Native GTK4/libadwaita utilities and GNOME 51.1 extensions: Volya Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian, and Volya Connect.",
+      "meta.download.title": "Download & SHA256 — VolyaOS 1.3 (GNOME Edition)",
+      "meta.download.desc": "Download VolyaOS-1.3-GNOME-x86_64.iso from Hugging Face, verify SHA256 checksums, inspect the signed RPM repository, and read technical docs.",
+
       "banner.ua.aria": "Stand with Ukraine",
       "banner.ua.text": "Stand with Ukraine — Russia must stop the war",
       "banner.ua.cta": "Support Ukraine →",
       "brand.alt": "VolyaOS",
       "brand.tag": "1.3 GNOME",
       "nav.aria": "Primary navigation",
-      "nav.start": "Start Page",
-      "nav.why": "Why VolyaOS",
-      "nav.features": "Ecosystem",
-      "nav.compare": "Comparison",
+      "nav.home": "Overview",
+      "nav.features": "Foundation",
+      "nav.ecosystem": "Ecosystem",
       "nav.download": "Download",
       "ctrl.view.aria": "View switcher",
       "view.start": "Start Hub",
@@ -206,6 +335,7 @@
       "ctrl.lang.aria": "Interface language",
       "lang.uk.title": "Switch to Ukrainian (UA)",
       "lang.en.title": "Switch to English (EN)",
+
       "start.aria": "Start hub",
       "start.crest_alt": "VolyaOS emblem",
       "start.greeting": "Welcome to VolyaOS 1.3",
@@ -214,12 +344,12 @@
       "search.input_aria": "Search query or URL",
       "search.placeholder": "Search the web or enter URL… (press /)",
       "search.btn": "Search",
-      "tile.why.title": "Why VolyaOS",
-      "tile.why.sub": "Architecture, Btrfs & advantages",
-      "tile.features.title": "Features 1.3",
-      "tile.features.sub": "8 VolyaSoft apps + Volya Prism",
+      "tile.why.title": "System Foundation",
+      "tile.why.sub": "Fedora 45, Btrfs + GRUB, security",
+      "tile.features.title": "VolyaSoft Suite",
+      "tile.features.sub": "8 native GTK4 tools + Quick Panel",
       "tile.download.title": "ISO & SHA256",
-      "tile.download.sub": "Download & checksum verification",
+      "tile.download.sub": "Download & signed RPM repository",
       "tile.flathub.href": "https://flathub.org/en",
       "tile.flathub.title": "Flathub",
       "tile.flathub.sub": "Linux Flatpak app directory",
@@ -231,41 +361,95 @@
       "tile.itc.sub": "Ukrainian tech news & reviews",
       "tile.tg.title": "Developer Telegram",
       "tile.tg.sub": "Contact @bartonmiller",
+
       "hero.kicker": "Fedora Workstation 45 · GNOME Shell 51.1 · Wayland",
-      "hero.title": "Ukrainian-First Desktop OS with True Optical Liquid Glass",
-      "hero.lead": "VolyaOS 1.3 (GNOME Edition) unites Fedora Workstation 45 engineering with three-layer Volya Prism glass physics, atomic Btrfs + Snapper + GRUB recovery, and the native GTK4/libadwaita VolyaSoft suite under GNU GPL-3.0.",
+      "hero.title": "Fedora 45 Desktop OS with Volya Prism Glass & Btrfs Rollback",
+      "hero.lead": "VolyaOS 1.3 (GNOME Edition) integrates Fedora Workstation 45, three-layer Volya Prism Wayland styling, atomic Btrfs + Snapper + GRUB recovery, and the native GTK4 VolyaSoft suite under GNU GPL-3.0.",
       "hero.cta.download": "Get VolyaOS 1.3 ISO",
-      "hero.cta.sha": "SHA256 & USB Guide",
-      "hero.cta.why": "Explore Advantages",
+      "hero.cta.playground": "Interactive UI Playground",
+      "hero.cta.features": "System Foundation",
       "hero.spec.btrfs": "Btrfs + Snapper + GRUB",
       "hero.spec.selinux": "SELinux Enforcing",
       "hero.spec.zram": "ZRAM zstd 100%",
       "hero.spec.media": "PipeWire + RPM Fusion + Flathub",
       "hero.emblem_alt": "VolyaOS 1.3 emblem",
       "hero.aside.heading": "VolyaOS 1.3 (GNOME Edition)",
-      "hero.aside.sub": "100% Free & Open-Source Software with zero telemetry or vendor lock-in.",
+      "hero.aside.sub": "100% Free & Open-Source Software with zero telemetry or cloud lock-in.",
       "hero.meta.release": "Release",
       "hero.meta.license": "License",
       "hero.meta.font": "Typography",
       "hero.meta.author": "Author",
-      "preview.title": "Interactive Volya Prism Preview",
-      "preview.sub": "Toggle Light and Dark modes above to inspect layered optical glass (sidebar 0.50/0.46, content 0.80/0.76, 135deg Fresnel rims, 16px corners).",
+
+      "preview.title": "Interactive Volya Prism UI Playground",
+      "preview.sub": "Toggle Quick Panel controls, switch power profiles, and trigger Btrfs snapshots or Volya Cleaner actions directly inside the preview.",
       "preview.panel.left": "Overview · VolyaOS 1.3",
-      "preview.panel.center": "14:35 · uk / us",
-      "preview.panel.right": "Volya Quick Panel · Wi-Fi · Audio",
       "preview.nav.status": "System Status",
-      "preview.nav.prism": "Volya Prism",
-      "preview.nav.power": "Power & Gaming",
+      "preview.nav.power": "Power & CPU",
+      "preview.nav.storage": "Btrfs & Cleaner",
       "preview.nav.guardian": "Volya Guardian",
-      "preview.nav.suite": "VolyaSoft",
       "preview.win.heading": "Volya Control Center · org.volyaos.System1",
-      "preview.metric.btrfs_lbl": "Btrfs / Snapper",
-      "preview.metric.btrfs_val": "42 snapshots · GRUB",
-      "preview.metric.selinux_lbl": "SELinux",
-      "preview.metric.selinux_val": "Enforcing",
-      "preview.metric.zram_lbl": "ZRAM (zstd)",
-      "preview.metric.zram_val": "Active · 100%",
-      "preview.win.summary": "Atomic updates via Volya Updater (volya-pre-upgrade), async disk analysis in Volya Cleaner, Super+N quick notes, and wireless sync with Volya Connect.",
+      "preview.win.badge": "Wayland",
+      "pg.power.label": "Power Profile",
+      "pg.power.saver": "Battery Saver",
+      "pg.power.balanced": "Balanced",
+      "pg.power.performance": "Performance",
+      "pg.power.gov.saver": "powersave",
+      "pg.power.gov.balanced": "schedutil",
+      "pg.power.gov.performance": "performance",
+      "pg.metric.btrfs_lbl": "Btrfs / Snapper",
+      "pg.metric.btrfs_val": "{snap} snapshots · GRUB",
+      "pg.metric.cleaner_lbl": "Volya Cleaner",
+      "pg.metric.cleaner_dirty": "1.8 GiB cache",
+      "pg.metric.cleaner_clean": "0 B · Reclaimed",
+      "pg.metric.guardian_lbl": "Volya Guardian",
+      "pg.metric.guardian_on": "Enforcing · Ports OK",
+      "pg.metric.guardian_off": "Permissive audit",
+      "pg.btn.snapshot": "+ Create Btrfs Snapshot",
+      "pg.btn.cleaner": "Run Volya Cleaner",
+      "pg.qp.title": "Volya Quick Panel",
+      "pg.qp.sub": "Quick system toggles",
+      "pg.toggle.wifi": "Wi-Fi",
+      "pg.toggle.wifi_on": "5 GHz · 866 Mbps",
+      "pg.toggle.wifi_off": "Disconnected",
+      "pg.toggle.night": "Night Light",
+      "pg.toggle.night_on": "4200K · Warm filter",
+      "pg.toggle.night_off": "6500K · Daylight",
+      "pg.toggle.dnd": "Do Not Disturb",
+      "pg.toggle.dnd_on": "Alerts muted",
+      "pg.toggle.dnd_off": "Alerts active",
+      "pg.toggle.guardian": "Volya Guardian",
+      "pg.toggle.guardian_on": "SELinux + Firewall",
+      "pg.toggle.guardian_off": "Audit mode",
+      "pg.storage.title": "Btrfs subvolume usage (@, @home, @snapshots)",
+      "pg.storage.dirty": "58% used (1.8 GiB reclaimable)",
+      "pg.storage.clean": "48% used (cache pruned)",
+      "pg.state.on": "ON",
+      "pg.state.off": "OFF",
+      "pg.top.wifi_on": "Wi-Fi",
+      "pg.top.wifi_off": "Offline",
+      "pg.top.dnd_on": "Muted",
+      "pg.top.dnd_off": "Alerts",
+      "pg.top.guard_on": "Guardian ON",
+      "pg.top.guard_off": "Guardian OFF",
+      "pg.log.ready": "volyad ready · Btrfs snapshots: {snap} · Verified org.volyaos.System1",
+      "pg.log.wifi_on": "Network: Wi-Fi connected (5 GHz via NetworkManager)",
+      "pg.log.wifi_off": "Network: Wi-Fi radio disabled",
+      "pg.log.night_on": "Mutter: Night Light enabled (4200K warm overlay active)",
+      "pg.log.night_off": "Mutter: restored neutral daylight temperature (6500K)",
+      "pg.log.dnd_on": "GNOME Shell: Do Not Disturb enabled",
+      "pg.log.dnd_off": "GNOME Shell: notifications resumed",
+      "pg.log.guardian_on": "Volya Guardian: SELinux Enforcing and firewalld zones active",
+      "pg.log.guardian_off": "Volya Guardian: passive audit mode active",
+      "pg.log.power_saver": "power-profiles-daemon: Battery Saver (CPU 22% · 8 W · powersave)",
+      "pg.log.power_balanced": "power-profiles-daemon: Balanced (CPU 44% · 18 W · schedutil)",
+      "pg.log.power_performance": "power-profiles-daemon: Performance (CPU 86% · 42 W · performance)",
+      "pg.log.snapshot_created": "snapper create: snapshot #{snap} recorded and GRUB menu updated",
+      "pg.log.cleaner_done": "volya-cleaner --batch: reclaimed 1.8 GiB (DNF5 cache, journals, thumbnails)",
+      "pg.log.cleaner_already_clean": "volya-cleaner: disk caches already clean, nothing to prune",
+      "pg.log.nav_status": "Module System Status: active services, kernel, and system locale",
+      "pg.log.nav_power": "Module Power & CPU: scaling governor and thermal envelope controls",
+      "pg.log.nav_storage": "Module Btrfs & Cleaner: @, @home, @snapshots subvolume accounting",
+      "pg.log.nav_guardian": "Module Volya Guardian: firewalld zones, SELinux, and autostart audit",
       "dock.ff": "Firefox VolyaOS",
       "dock.cc": "Volya Control Center",
       "dock.up": "Volya Updater",
@@ -274,34 +458,37 @@
       "dock.nt": "Volya Notes",
       "dock.st": "Volya Store",
       "dock.dm": "VDM — Volya Download Manager",
-      "why.title": "Why Choose VolyaOS 1.3 Over Stock Fedora or Ubuntu?",
-      "why.sub": "Turnkey engineering, atomic safety, and cohesive design out of the box.",
-      "why.card1.title": "Three-Layer Volya Prism Optical Glass",
-      "why.card1.desc": "Live Dual Kawase blur (sigma=28, brightness=0.88), distinct sidebar vs. content translucency, diagonal 135deg Fresnel specular rims, and hardware 16px Wayland corners.",
-      "why.card2.title": "Btrfs + GRUB System Rollback",
-      "why.card2.desc": "Dedicated @, @home, @snapshots, and @var_log subvolumes with mandatory pre-upgrade snapshots (libdnf5 + volya-pre-upgrade) and bootable GRUB recovery entries.",
-      "why.card3.title": "Natural Ukrainian Localization & Typography",
-      "why.card3.desc": "Authentic terminology (uk_UA.UTF-8), Plus Jakarta Sans and JetBrains Mono fonts, 8 system languages (uk, en, pl, de, fr, es, it, cs), and zero intrusive proprietary services.",
-      "why.card4.title": "Codecs, Gaming & Phone Sync Ready",
-      "why.card4.desc": "Preconfigured RPM Fusion Free/Nonfree, Flathub, PipeWire low-latency audio, ZRAM zstd, GameMode/MangoHud, and styled wireless phone integration via Volya Connect (GSConnect).",
-      "features.title": "VolyaSoft Ecosystem (GTK4 / libadwaita + org.volyaos.System1)",
-      "features.sub": "Eight first-party native applications powered by the asynchronous volyad D-Bus daemon.",
-      "app.control.title": "Volya Control Center",
-      "app.control.desc": "Live system overview, Volya Prism appearance studio, drive SMART health checks, power and gaming profiles, and quick update status.",
-      "app.qpanel.title": "Volya Quick Panel",
-      "app.qpanel.desc": "Glass GNOME 51.1 quick settings panel with VolyaSoft tool tiles, instant theme toggle, Volya Connect status, and live update badge.",
-      "app.snapshots.title": "Volya Snapshots + GRUB",
-      "app.snapshots.desc": "Instant Btrfs Snapper restore points (Super+Ctrl+S), file diff auditing, and automatic bootable recovery entries in GRUB.",
-      "app.guardian.title": "Volya Guardian",
-      "app.guardian.desc": "Firewall zone control, open socket monitor, session autostart manager, SELinux Enforcing guard, and system hygiene without terminal boilerplate.",
-      "app.updater.title": "Volya Updater",
-      "app.updater.desc": "Atomic updates across VolyaOS, Fedora DNF5, and Flatpak with a mandatory `volya-pre-upgrade` snapshot and GRUB sync before changes.",
-      "app.cleaner.title": "Volya Cleaner",
-      "app.cleaner.desc": "Asynchronous Btrfs storage analyzer (`@`, `@home`, `@snapshots`) with reclaimable size estimates, snapshot pruning, and `--batch` cleanup.",
-      "app.vdm.title": "VDM (Download Manager)",
-      "app.vdm.desc": "Multi-threaded HTTP Range download accelerator featuring a live speed graph and built-in SHA256/SHA512 checksum verification.",
-      "app.notes.title": "Volya Notes (Super+N)",
-      "app.notes.desc": "Instant Markdown scratchpad with live preview, full-text search, autosave, and one-click code block copy.",
+
+      "home.sections.title": "Focused Technical Pages",
+      "home.sections.sub": "Each route serves only its own static HTML document to keep memory usage and paint times minimal on low-power and mobile devices.",
+      "home.card1.title": "System Foundation & Btrfs",
+      "home.card1.desc": "Deep dive into Fedora Workstation 45, Volya Prism Wayland glass layers, Btrfs + GRUB subvolumes, SELinux Enforcing, and clean locale setup.",
+      "home.card1.cta": "Explore foundation →",
+      "home.card2.title": "8 VolyaSoft Applications",
+      "home.card2.desc": "Architecture of Volya Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian, and Volya Connect backed by volyad.",
+      "home.card2.cta": "Open ecosystem →",
+      "home.card3.title": "ISO, SHA256 & RPM Repository",
+      "home.card3.desc": "Direct 3.00 GiB ISO download on Hugging Face, SHA256 verification commands, GPG-signed RPM repository config, and USB flashing steps.",
+      "home.card3.cta": "Go to downloads →",
+
+      "feat.hero.kicker": "VolyaOS 1.3 System Architecture",
+      "feat.hero.title": "Fedora Workstation 45, GNOME 51.1 Wayland, Btrfs & Security",
+      "feat.hero.lead": "Every subsystem is configured cleanly via RPM packaging, Kickstart, and systemd units without fragile post-install scripts.",
+      "feat.hero.cta": "Browse VolyaSoft →",
+      "feat.grid.title": "Core Engineering Subsystems",
+      "feat.grid.sub": "Compositor optics, filesystem snapshots, security enforcement, performance tuning, and localization.",
+      "feat.c1.title": "Three-Layer Volya Prism on Wayland",
+      "feat.c1.desc": "Dual Kawase blur via Blur my Shell (sigma=28, brightness=0.88), distinct sidebar (0.46/0.50) and pane (0.76/0.80) translucency, 135deg Fresnel rims, and hardware 16px corners via Rounded Window Corners Reborn.",
+      "feat.c2.title": "Btrfs + Snapper + Bootable GRUB Recovery",
+      "feat.c2.desc": "Dedicated @, @home, @snapshots, and @var_log subvolumes. libdnf5 actions and volya-pre-upgrade take pre-change snapshots and expose bootable recovery entries directly in GRUB.",
+      "feat.c3.title": "SELinux Enforcing & Polkit Privilege Separation",
+      "feat.c3.desc": "Strict SELinux Enforcing policy throughout, preconfigured firewalld service rules for Volya Connect (GSConnect), and unprivileged GTK4 frontends delegating root actions through volyad + Polkit.",
+      "feat.c4.title": "ZRAM Swap, PipeWire Audio & Multimedia Stack",
+      "feat.c4.desc": "In-memory zstd ZRAM swap (100% RAM capacity, vm.swappiness=180), low-latency PipeWire + WirePlumber audio, GameMode/MangoHud, and RPM Fusion Free/Nonfree + Flathub enabled out of the box.",
+      "feat.c5.title": "Clean Localization & langtable Ordering",
+      "feat.c5.desc": "Ukrainian (uk_UA.UTF-8) with Plus Jakarta Sans and JetBrains Mono ranks first in langtable, while English or other Anaconda choices never suffer mixed-locale leftovers. Live ISO detects country via volya-live-geolocale.",
+      "feat.c6.title": "Telemetry-Free Firefox Defaults",
+      "feat.c6.desc": "Replaces start.fedoraproject.org and fedora-bookmarks with an offline OS-locale start page, managed bookmarks in policies.json, and zero forced Snap Store integrations.",
       "compare.title": "Comparison vs. Stock Fedora Workstation & Ubuntu LTS",
       "compare.sub": "Architectural and visual capabilities available immediately after boot.",
       "cmp.th.feature": "Capability",
@@ -309,31 +496,70 @@
       "cmp.th.fedora": "Fedora Workstation 45",
       "cmp.th.ubuntu": "Ubuntu LTS",
       "cmp.r1.f": "Optical Liquid Glass (Blur + Fresnel + 16px corners)",
-      "cmp.r1.v": "✓ Volya Prism (Wayland)",
+      "cmp.r1.v": "Volya Prism (Wayland)",
       "cmp.r1.fed": "Standard Adwaita theme",
       "cmp.r1.ubu": "Yaru without live window blur",
       "cmp.r2.f": "Atomic Btrfs pre-upgrade snapshots + GRUB",
-      "cmp.r2.v": "✓ Snapper + DNF5 + GRUB",
+      "cmp.r2.v": "Snapper + DNF5 + GRUB",
       "cmp.r2.fed": "Manual post-install setup required",
       "cmp.r2.ubu": "Ext4 filesystem by default",
       "cmp.r3.f": "Unified GTK4 utilities (Updater, Cleaner, Notes, VDM)",
-      "cmp.r3.v": "✓ 8 VolyaSoft native apps",
+      "cmp.r3.v": "8 VolyaSoft native apps",
       "cmp.r3.fed": "Basic GNOME utilities only",
       "cmp.r3.ubu": "No Btrfs/Cleaner/Notes/VDM suite",
       "cmp.r4.f": "Forced telemetry, ads, or proprietary Snap Store",
-      "cmp.r4.v": "✓ None (DNF5 + Flathub)",
-      "cmp.r4.fed": "✓ None",
+      "cmp.r4.v": "None (DNF5 + Flathub)",
+      "cmp.r4.fed": "None",
       "cmp.r4.ubu": "Snap ecosystem by default",
       "cmp.r5.f": "Multimedia codecs, RPM Fusion, Flathub & GSConnect",
-      "cmp.r5.v": "✓ Preconfigured out of the box",
+      "cmp.r5.v": "Preconfigured out of the box",
       "cmp.r5.fed": "Manual repo setup needed after install",
       "cmp.r5.ubu": "Manual Flathub & GSConnect setup",
       "cmp.r6.f": "Ukrainian locale, Plus Jakarta Sans & clean browser start page",
-      "cmp.r6.v": "✓ 100% native + Volya Prism Start",
+      "cmp.r6.v": "Native locale + VolyaOS Start",
       "cmp.r6.fed": "Partial defaults + start.fedoraproject.org",
       "cmp.r6.ubu": "Basic locale defaults",
-      "dl.title": "Download VolyaOS 1.3 & Verify SHA256",
-      "dl.sub": "Reproducible hybrid UEFI + BIOS Live ISO built in isolated mock with host SELinux Enforcing.",
+      "feat.next.title": "Next: VolyaSoft Applications & Extensions",
+      "feat.next.sub": "All first-party utilities are built with Python 3, PyGObject (GTK4 / libadwaita), and the volyad D-Bus service.",
+      "feat.next.btn": "Explore ecosystem →",
+
+      "eco.hero.kicker": "VolyaSoft · GTK4 / libadwaita · GNOME Shell 51.1",
+      "eco.hero.title": "Native VolyaSoft Utilities & Shell Extensions",
+      "eco.hero.lead": "Eight purpose-built utilities free of Electron bloat, coordinated through the asynchronous volyad D-Bus daemon (org.volyaos.System1) and Polkit.",
+      "eco.hero.cta": "Go to downloads →",
+      "eco.grid.title": "Desktop Applications & Workspace Extensions",
+      "eco.grid.sub": "Each tool owns a focused administrative or productivity scope.",
+      "app.control.title": "Volya Control Center",
+      "app.control.desc": "System health overview, Volya Prism appearance studio, drive SMART diagnostics, power and gaming profiles, and quick update status.",
+      "app.qpanel.title": "Volya Quick Panel",
+      "app.qpanel.desc": "Glass GNOME 51.1 top-bar popover featuring VolyaSoft tool tiles, instant Light/Dark toggle, Volya Connect status, and live update badge.",
+      "app.updater.title": "Volya Updater",
+      "app.updater.desc": "Atomic updates across VolyaOS packages, Fedora DNF5, and Flatpak via volyad, enforcing a volya-pre-upgrade snapshot and GRUB update before changes.",
+      "app.cleaner.title": "Volya Cleaner",
+      "app.cleaner.desc": "Asynchronous Btrfs subvolume analyzer (@, @home, @snapshots) showing exact reclaimable space, Snapper pruning, and systemd --batch execution.",
+      "app.notes.title": "Volya Notes (Super+N)",
+      "app.notes.desc": "Instant Markdown scratchpad with translucent note list, live search, autosave, and one-click copy on formatted code blocks.",
+      "app.vdm.title": "VDM (Download Manager)",
+      "app.vdm.desc": "Multi-threaded HTTP Range download accelerator with live throughput graphs and built-in SHA256/SHA512 checksum verification.",
+      "app.guardian.title": "Volya Guardian",
+      "app.guardian.desc": "Security posture frontend managing firewalld zones, open network sockets, session autostart entries, and SELinux Enforcing monitoring.",
+      "app.connect.title": "Volya Connect",
+      "app.connect.desc": "Wireless Android and desktop synchronization powered by GSConnect, styled in Volya Prism glass with preconfigured firewalld rules.",
+      "eco.bus.title": "D-Bus Architecture & Recovery Tooling",
+      "eco.bus.sub": "Supporting system services and recovery utilities sharing the same backend.",
+      "eco.bus.c1.title": "volyad Daemon (org.volyaos.System1)",
+      "eco.bus.c1.desc": "Privileged system daemon exposing CheckSystemUpdates, RunSystemUpgrade, AnalyzeStorage, and RunCleanup over D-Bus without blocking GTK4 main loops.",
+      "eco.bus.c2.title": "Volya Snapshots (Super+Ctrl+S)",
+      "eco.bus.c2.desc": "Dedicated GTK4 window (ua.volyaos.Snapshots) for manual Btrfs Snapper restore points, file change diffs, and GRUB boot entry synchronization.",
+      "eco.bus.c3.title": "Volya Store & Volya Welcome",
+      "eco.bus.c3.desc": "First-boot onboarding assistant (ua.volyaos.Welcome) and curated native + Flatpak software catalog (ua.volyaos.Store) with full UK/EN parity.",
+      "eco.next.title": "Ready to install or test in Live mode?",
+      "eco.next.sub": "Head to the Download page for the Hugging Face ISO link, SHA256 verification commands, and signed RPM repository.",
+      "eco.next.btn": "Open download page →",
+
+      "dl.hero.kicker": "VolyaOS 1.3 Release · x86_64 · UEFI + Legacy BIOS",
+      "dl.hero.title": "ISO Download, SHA256 Verification & Signed RPM Repository",
+      "dl.hero.lead": "Reproducible hybrid Live ISO built inside clean mock chroots with host SELinux Enforcing. Supports Live evaluation and clean Btrfs + LUKS2 installation.",
       "dl.iso.heading": "VolyaOS-1.3-GNOME-x86_64.iso",
       "dl.iso.desc": "Clean install and Live boot image (UEFI / Legacy BIOS, Btrfs + LUKS2 in the Anaconda WebUI installer).",
       "dl.iso.size_label": "Size:",
@@ -351,6 +577,20 @@
       "dl.step1.pre": "1. Verify image integrity before flashing your USB drive (or verify inside",
       "dl.step1.post": "):",
       "dl.step2.pre": "2. Write to USB using Fedora Media Writer, GNOME Disks, or",
+      "dl.reqs.note": "Minimum requirements: x86_64 CPU, 4 GB RAM (8 GB+ recommended), 25 GB disk space, UEFI or Legacy BIOS.",
+      "dl.repo.heading": "Signed VolyaOS RPM Repository (repo/)",
+      "dl.repo.desc": "All volyaos-release, volyaos-apps, volyaos-theme-prism, and volyaos-gnome-extensions packages are GPG-signed.",
+      "dl.repo.key_btn": "Download RPM-GPG-KEY-VolyaOS",
+      "dl.repo.browse_btn": "Browse repo/ Index",
+      "dl.repo.copy_btn": "Copy .repo Snippet",
+      "dl.docs.heading": "Documentation & Release Notes",
+      "dl.docs.desc": "Technical documentation hosted in the GitHub repository and static docs/ mirror.",
+      "dl.docs.readme": "Repository overview, architecture summary, and install steps",
+      "dl.docs.why": "Architectural rationale and comparisons",
+      "dl.docs.features": "Full technical reference for VolyaSoft and system stacks",
+      "dl.docs.relnotes": "Changelog from VolyaOS 1.0 through 1.3",
+      "dl.docs.announce": "Concise release summary for VolyaOS 1.3",
+
       "footer.license": "VolyaOS 1.3 • Free Software (GPL-3.0) • Author & Developer: Nanko Taras (Barton Miller)"
     }
   };
@@ -412,6 +652,30 @@
     engine: safeGet(ENGINE_KEY, "ddg")
   };
 
+  var pgState = {
+    wifi: true,
+    night: false,
+    dnd: false,
+    guardian: true,
+    power: "balanced",
+    snapshots: 42,
+    cacheCleaned: false,
+    activeNav: "status",
+    statusKey: "pg.log.ready",
+    statusVars: { snap: 42 }
+  };
+
+  function tr(key, vars) {
+    var dict = I18N[state.lang] || I18N.en;
+    var text = Object.prototype.hasOwnProperty.call(dict, key) ? dict[key] : (I18N.en[key] || key);
+    if (vars) {
+      Object.keys(vars).forEach(function (k) {
+        text = text.replace(new RegExp("\\{" + k + "\\}", "g"), String(vars[k]));
+      });
+    }
+    return text;
+  }
+
   function applyTheme(theme) {
     state.theme = theme === "dark" ? "dark" : "light";
     document.documentElement.setAttribute("data-theme", state.theme);
@@ -442,6 +706,93 @@
     });
   }
 
+  function setText(id, text) {
+    var el = document.getElementById(id);
+    if (el) el.textContent = text;
+  }
+
+  function renderPlayground() {
+    var mockup = document.getElementById("prism-playground-mockup");
+    if (!mockup) return;
+
+    mockup.setAttribute("data-night-light", pgState.night ? "true" : "false");
+
+    var toggles = {
+      wifi: { on: pgState.wifi, subOn: "pg.toggle.wifi_on", subOff: "pg.toggle.wifi_off" },
+      night: { on: pgState.night, subOn: "pg.toggle.night_on", subOff: "pg.toggle.night_off" },
+      dnd: { on: pgState.dnd, subOn: "pg.toggle.dnd_on", subOff: "pg.toggle.dnd_off" },
+      guardian: { on: pgState.guardian, subOn: "pg.toggle.guardian_on", subOff: "pg.toggle.guardian_off" }
+    };
+
+    Object.keys(toggles).forEach(function (name) {
+      var spec = toggles[name];
+      var btn = mockup.querySelector('[data-pg-toggle="' + name + '"]');
+      if (!btn) return;
+      btn.classList.toggle("is-on", spec.on);
+      btn.setAttribute("aria-checked", String(spec.on));
+      var badge = btn.querySelector("[data-pg-toggle-state]");
+      if (badge) badge.textContent = tr(spec.on ? "pg.state.on" : "pg.state.off");
+      var sub = btn.querySelector("[data-pg-toggle-sub]");
+      if (sub) sub.textContent = tr(spec.on ? spec.subOn : spec.subOff);
+    });
+
+    var topWifi = document.getElementById("pg-top-wifi");
+    if (topWifi) {
+      topWifi.textContent = tr(pgState.wifi ? "pg.top.wifi_on" : "pg.top.wifi_off");
+      topWifi.classList.toggle("is-on", pgState.wifi);
+      topWifi.classList.toggle("is-warn", !pgState.wifi);
+    }
+
+    var topDnd = document.getElementById("pg-top-dnd");
+    if (topDnd) {
+      topDnd.textContent = tr(pgState.dnd ? "pg.top.dnd_on" : "pg.top.dnd_off");
+      topDnd.classList.toggle("is-warn", pgState.dnd);
+    }
+
+    var topGuard = document.getElementById("pg-top-guardian");
+    if (topGuard) {
+      topGuard.textContent = tr(pgState.guardian ? "pg.top.guard_on" : "pg.top.guard_off");
+      topGuard.classList.toggle("is-on", pgState.guardian);
+      topGuard.classList.toggle("is-warn", !pgState.guardian);
+    }
+
+    var prof = POWER_PROFILES[pgState.power] || POWER_PROFILES.balanced;
+    var gov = tr("pg.power.gov." + pgState.power);
+    var modeLabel = tr("pg.power." + pgState.power);
+
+    setText("pg-power-readout", "CPU " + prof.cpu + " · " + prof.watts + " · " + gov);
+    setText("pg-top-power", modeLabel);
+
+    var cpuMeter = document.getElementById("pg-cpu-meter");
+    if (cpuMeter) {
+      cpuMeter.style.setProperty("--meter", prof.meter);
+    }
+
+    mockup.querySelectorAll("[data-pg-power]").forEach(function (btn) {
+      var active = btn.getAttribute("data-pg-power") === pgState.power;
+      btn.classList.toggle("is-active", active);
+      btn.setAttribute("aria-pressed", String(active));
+    });
+
+    mockup.querySelectorAll("[data-pg-nav]").forEach(function (btn) {
+      var active = btn.getAttribute("data-pg-nav") === pgState.activeNav;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-current", active ? "true" : "false");
+    });
+
+    setText("pg-snap-val", tr("pg.metric.btrfs_val", { snap: pgState.snapshots }));
+    setText("pg-cleaner-val", tr(pgState.cacheCleaned ? "pg.metric.cleaner_clean" : "pg.metric.cleaner_dirty"));
+    setText("pg-guardian-val", tr(pgState.guardian ? "pg.metric.guardian_on" : "pg.metric.guardian_off"));
+    setText("pg-storage-val", tr(pgState.cacheCleaned ? "pg.storage.clean" : "pg.storage.dirty"));
+
+    var storageMeter = document.getElementById("pg-storage-meter");
+    if (storageMeter) {
+      storageMeter.style.setProperty("--meter", pgState.cacheCleaned ? "0.48" : "0.64");
+    }
+
+    setText("pg-status-line", tr(pgState.statusKey, pgState.statusVars));
+  }
+
   function applyLang(lang, persist) {
     state.lang = lang === "en" ? "en" : "uk";
     document.documentElement.setAttribute("lang", state.lang);
@@ -449,8 +800,12 @@
       safeSet(LANG_KEY, state.lang);
     }
     var dict = I18N[state.lang];
-    if (dict["meta.title"]) {
-      document.title = dict["meta.title"];
+    var titleEl = document.querySelector("title[data-i18n]");
+    if (titleEl) {
+      var titleKey = titleEl.getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(dict, titleKey)) {
+        document.title = dict[titleKey];
+      }
     }
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var key = el.getAttribute("data-i18n");
@@ -470,27 +825,118 @@
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-pressed", String(active));
     });
+
+    if (pgState.statusKey === "pg.log.ready" || pgState.statusKey === "pg.log.snapshot_created") {
+      pgState.statusVars = { snap: pgState.snapshots };
+    }
+    renderPlayground();
     updateClock();
   }
 
   function updateClock() {
     var timeEl = document.getElementById("live-clock-time");
     var dateEl = document.getElementById("live-clock-date");
-    if (!timeEl || !dateEl) return;
+    var pgClock = document.getElementById("pg-clock");
+    if (!timeEl && !dateEl && !pgClock) return;
+
     var now = new Date();
     var locale = state.lang === "en" ? "en-US" : "uk-UA";
+    var timeStr;
+    var dateStr;
     try {
-      timeEl.textContent = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
-      dateEl.textContent = now.toLocaleDateString(locale, {
+      timeStr = now.toLocaleTimeString(locale, { hour: "2-digit", minute: "2-digit" });
+      dateStr = now.toLocaleDateString(locale, {
         weekday: "long",
         day: "numeric",
         month: "long",
         year: "numeric"
       });
     } catch (_e) {
-      timeEl.textContent = now.toTimeString().slice(0, 5);
-      dateEl.textContent = now.toDateString();
+      timeStr = now.toTimeString().slice(0, 5);
+      dateStr = now.toDateString();
     }
+    if (timeEl) timeEl.textContent = timeStr;
+    if (dateEl) dateEl.textContent = dateStr;
+    if (pgClock) pgClock.textContent = timeStr + " · uk / us";
+  }
+
+  function initPlayground() {
+    var mockup = document.getElementById("prism-playground-mockup");
+    if (!mockup) return;
+
+    mockup.querySelectorAll("[data-pg-toggle]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var name = btn.getAttribute("data-pg-toggle");
+        if (!Object.prototype.hasOwnProperty.call(pgState, name)) return;
+        pgState[name] = !pgState[name];
+        pgState.statusKey = "pg.log." + name + (pgState[name] ? "_on" : "_off");
+        pgState.statusVars = null;
+        renderPlayground();
+      });
+    });
+
+    mockup.querySelectorAll("[data-pg-power]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var mode = btn.getAttribute("data-pg-power");
+        if (!Object.prototype.hasOwnProperty.call(POWER_PROFILES, mode)) return;
+        pgState.power = mode;
+        pgState.statusKey = "pg.log.power_" + mode;
+        pgState.statusVars = null;
+        renderPlayground();
+      });
+    });
+
+    mockup.querySelectorAll("[data-pg-nav]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sec = btn.getAttribute("data-pg-nav");
+        pgState.activeNav = sec;
+        pgState.statusKey = "pg.log.nav_" + sec;
+        pgState.statusVars = null;
+        renderPlayground();
+      });
+    });
+
+    var snapBtn = document.getElementById("pg-btn-snapshot");
+    if (snapBtn) {
+      snapBtn.addEventListener("click", function () {
+        pgState.snapshots += 1;
+        pgState.statusKey = "pg.log.snapshot_created";
+        pgState.statusVars = { snap: pgState.snapshots };
+        renderPlayground();
+      });
+    }
+
+    var cleanerBtn = document.getElementById("pg-btn-cleaner");
+    if (cleanerBtn) {
+      cleanerBtn.addEventListener("click", function () {
+        if (!pgState.cacheCleaned) {
+          pgState.cacheCleaned = true;
+          pgState.statusKey = "pg.log.cleaner_done";
+        } else {
+          pgState.statusKey = "pg.log.cleaner_already_clean";
+        }
+        pgState.statusVars = null;
+        renderPlayground();
+      });
+    }
+  }
+
+  function bindCopyButton(btnId, targetId, labelKey) {
+    var btn = document.getElementById(btnId);
+    var target = document.getElementById(targetId);
+    if (!btn || !target) return;
+    btn.addEventListener("click", function () {
+      var txt = target.textContent.trim();
+      var onDone = function () {
+        btn.textContent = tr("dl.copied");
+        setTimeout(function () {
+          btn.textContent = tr(labelKey);
+        }, 1800);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(onDone, function () {});
+      }
+    });
   }
 
   function bindControls() {
@@ -555,29 +1001,20 @@
       });
     }
 
-    var copyBtn = document.getElementById("copy-sha-btn");
-    var shaCmd = document.getElementById("sha-verify-cmd");
-    if (copyBtn && shaCmd) {
-      copyBtn.addEventListener("click", function () {
-        var txt = shaCmd.textContent.trim();
-        var done = function () {
-          var prev = copyBtn.textContent;
-          copyBtn.textContent = I18N[state.lang]["dl.copied"];
-          setTimeout(function () {
-            copyBtn.textContent = I18N[state.lang]["dl.copy_sha"] || prev;
-          }, 1800);
-        };
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(txt).then(done, function () {});
-        }
-      });
-    }
+    bindCopyButton("copy-sha-btn", "sha-verify-cmd", "dl.copy_sha");
+    bindCopyButton("copy-repo-btn", "repo-config-snippet", "dl.repo.copy_btn");
   }
 
+  initPlayground();
   applyTheme(state.theme);
   applyView(state.view);
   applyLang(state.lang, false);
   bindControls();
-  updateClock();
-  setInterval(updateClock, 15000);
+
+  if (document.getElementById("live-clock-time") || document.getElementById("pg-clock")) {
+    updateClock();
+    setInterval(function () {
+      if (!document.hidden) updateClock();
+    }, 30000);
+  }
 })();
