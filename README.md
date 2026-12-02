@@ -1,14 +1,14 @@
-# VolyaOS 1.3 (GNOME Edition)
+# VolyaOS 1.3-4 (GNOME Edition)
 
 Настільний дистрибутив Linux на базі **Fedora Workstation 45** та **GNOME Shell 51.1 (Wayland)** для `x86_64` (гібридний UEFI + Legacy BIOS Live ISO).
 
 - **Сайт:** https://bartonmiller.github.io/VolyaOS/
 - **Репозиторій GitHub:** https://github.com/bartonmiller/VolyaOS
-- **Реліз v1.3:** https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3
+- **Реліз v1.3-4:** https://github.com/bartonmiller/VolyaOS/releases/tag/v1.3-4
 - **RPM-дзеркало:** https://bartonmiller.github.io/VolyaOS/repo/
 - **Датасет Hugging Face:** https://huggingface.co/datasets/bartonmiller/VolyaOS
-- **Сторінка файлу ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-GNOME-x86_64.iso
-- **Пряме завантаження ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
+- **Сторінка файлу ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/blob/main/VolyaOS-1.3-4-GNOME-x86_64.iso
+- **Пряме завантаження ISO:** https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-4-GNOME-x86_64.iso
 - **Ліцензія:** [GNU GPL-3.0](LICENSE)
 - **Автор і мейнтейнер:** Нанко Тарас (Barton Miller), Telegram: [`@bartonmiller`](https://t.me/bartonmiller)
 
@@ -16,7 +16,14 @@
 
 ## Огляд (Українська)
 
-VolyaOS 1.3 (GNOME Edition) збирається з чистого середовища `mock` на базі пакунків Fedora Workstation 45 з українською локаллю за замовчуванням (`uk_UA.UTF-8`), оформленням Volya Prism, системою знімків Btrfs і набором власних утиліт на GTK4 / libadwaita.
+VolyaOS 1.3-4 (GNOME Edition) збирається з чистого середовища `mock` на базі пакунків Fedora Workstation 45 з українською локаллю за замовчуванням (`uk_UA.UTF-8`), оформленням Volya Prism, системою знімків Btrfs і набором власних утиліт на GTK4 / libadwaita (`1.3-4.fc45`).
+
+### Що оновлено у ревізії 1.3-4
+
+- **Чиста багатомовність та `langtable`:** прибрано жорсткі українські перевизначення в `dconf`, політиках Firefox і базових полях `.desktop`, щоб встановлення англійською (`en_US.UTF-8`) або іншою мовою не змішувало локалі; українську (`uk`) зафіксовано на позиції №1 у рекомендованих мовах інсталятора Anaconda (`ru_UA.UTF-8` збережено з вагою `1`).
+- **Live-визначення мови (`volya-live-geolocale`):** додано `volya-live-geolocale.service`, диспетчер NetworkManager `90-volya-live-geolocale` та 21 пакунок `glibc-langpack-*` для автоматичного підбору локалі в Live-сесії без втручання у встановлену систему.
+- **Перевірка відсутності порожніх рядків i18n (`EMPTY_STRINGS=0`):** оновлено словники `volya_i18n`, діалоги GTK4/libadwaita, `.desktop`-файли та розширення GNOME Shell (590 ключів перевірено під `en_US.UTF-8` і `uk_UA.UTF-8`).
+- **Оновлений сайт і стартова сторінка Firefox:** багатосторінковий інтерфейс Volya Prism (`index.html`, `features.html`, `ecosystem.html`, `download.html`) із верхнім банером підтримки України, автовизначенням мови ОС та трироздільним інтерактивним стендом інтерфейсу.
 
 ### Основні компоненти
 
@@ -35,15 +42,15 @@ VolyaOS 1.3 (GNOME Edition) збирається з чистого середо�
 
 ### Завантаження та перевірка контрольної суми SHA256
 
-- **Файл:** `VolyaOS-1.3-GNOME-x86_64.iso`
-- **Розмір:** `3,220,867,072` байтів (`3.00 GiB`)
-- **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
+- **Файл:** `VolyaOS-1.3-4-GNOME-x86_64.iso`
+- **Розмір:** `3,224,379,392` байтів (`3.00 GiB`)
+- **SHA256:** `3aea47c540595897b83baa99102c157a87723b94a547156c0ba12ca582ddd8d4`
 
 ```bash
 mkdir -p ~/Downloads && cd ~/Downloads
-curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
-curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
-sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-4-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-4-GNOME-x86_64.iso.sha256
+sha256sum -c VolyaOS-1.3-4-GNOME-x86_64.iso.sha256
 ```
 
 ### Запис на USB-накопичувач
@@ -52,14 +59,21 @@ sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
 2. Через консоль (після перевірки імені пристрою через `lsblk`):
 
 ```bash
-sudo dd if=VolyaOS-1.3-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
+sudo dd if=VolyaOS-1.3-4-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=sync
 ```
 
 ---
 
 ## Overview (English)
 
-VolyaOS 1.3 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME Shell 51.1 on Wayland (`x86_64`, hybrid UEFI + Legacy BIOS Live ISO), configured for Ukrainian (`uk_UA.UTF-8`) by default with the Volya Prism theme, Btrfs rollback integration, and native GTK4 / libadwaita management utilities.
+VolyaOS 1.3-4 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME Shell 51.1 on Wayland (`x86_64`, hybrid UEFI + Legacy BIOS Live ISO), configured with Ukrainian (`uk_UA.UTF-8`) ranked first by default alongside clean multi-language support, the Volya Prism theme, Btrfs rollback integration, and native GTK4 / libadwaita management utilities (`1.3-4.fc45`).
+
+### Changes in Revision 1.3-4
+
+- **Clean Multi-Language Installs & `langtable`:** Removed hardcoded Ukrainian overrides in `dconf`, Firefox policies, and `.desktop` base `Name=`/`Comment=` fields so non-Ukrainian installs (`en_US.UTF-8`, etc.) render without mixed locales; configured `langtable` with `uk` #1 in Anaconda Primary/Recommended languages and `uk_UA.UTF-8` first for `UA` while retaining `ru_UA.UTF-8` at weight `1`.
+- **Live-Only GeoIP Locale Selection (`volya-live-geolocale`):** Added `volya-live-geolocale.service`, NetworkManager dispatcher `90-volya-live-geolocale`, and 21 `glibc-langpack-*` packages for automatic Live session locale selection without affecting installed systems.
+- **Zero Empty UI Strings (`EMPTY_STRINGS=0`):** Audited `volya_i18n`, GTK4/Adwaita markup rendering, `.desktop` files, and GNOME Shell extensions under both `en_US.UTF-8` and `uk_UA.UTF-8`.
+- **Multi-Page Site & Firefox Start Hub:** Updated to the 4-page Volya Prism interface (`index.html`, `features.html`, `ecosystem.html`, `download.html`) with OS-locale auto-detection, top Ukraine solidarity bar, and three-view interactive desktop preview.
 
 ### Included Components
 
@@ -78,25 +92,25 @@ VolyaOS 1.3 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME 
 
 ### Download and SHA256 Verification
 
-- **ISO Filename:** `VolyaOS-1.3-GNOME-x86_64.iso`
-- **Size:** `3,220,867,072` bytes (`3.00 GiB`)
-- **SHA256:** `62265e1aa553dbc78996bedc3628b2ab20e64451f7edb7ebfcebc26fe1dff2d0`
+- **ISO Filename:** `VolyaOS-1.3-4-GNOME-x86_64.iso`
+- **Size:** `3,224,379,392` bytes (`3.00 GiB`)
+- **SHA256:** `3aea47c540595897b83baa99102c157a87723b94a547156c0ba12ca582ddd8d4`
 
 ```bash
 mkdir -p ~/Downloads && cd ~/Downloads
-curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-GNOME-x86_64.iso
-curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-GNOME-x86_64.iso.sha256
-sha256sum -c VolyaOS-1.3-GNOME-x86_64.iso.sha256
+curl -fLO https://huggingface.co/datasets/bartonmiller/VolyaOS/resolve/main/VolyaOS-1.3-4-GNOME-x86_64.iso
+curl -fLO https://bartonmiller.github.io/VolyaOS/VolyaOS-1.3-4-GNOME-x86_64.iso.sha256
+sha256sum -c VolyaOS-1.3-4-GNOME-x86_64.iso.sha256
 ```
 
 ### Build Pipeline (Fedora 45 Host)
 
 ```bash
 # Run syntax, CSS, UI layout, Firefox policy, and live D-Bus checks
-sudo /usr/local/sbin/volya-release-pipeline --verify-only --version 1.3
+sudo /usr/local/sbin/volya-release-pipeline --verify-only --version 1.3-4
 
 # Rebuild GPG-signed RPM packages, stage overlay, and build mock Live ISO
-sudo /usr/local/sbin/volya-release-pipeline --build-iso --version 1.3
+sudo /usr/local/sbin/volya-release-pipeline --build-iso --version 1.3-4
 ```
 
 ### License and Maintainer

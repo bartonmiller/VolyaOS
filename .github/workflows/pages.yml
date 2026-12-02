@@ -30,7 +30,7 @@ jobs:
           cp -a site/. _pages/
           cp -a repo/. _pages/repo/
           cp -a docs/. _pages/docs/
-          cp -a VolyaOS-1.3-GNOME-x86_64.iso.sha256 _pages/
+          cp -a *.sha256 _pages/
           touch _pages/.nojekyll
 
       - name: Setup GitHub Pages

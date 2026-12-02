@@ -1,68 +1,67 @@
-# Чому VolyaOS 1.3 (GNOME Edition)? / Why VolyaOS 1.3 (GNOME Edition)?
+# Чому VolyaOS 1.3-4 (GNOME Edition)? / Why VolyaOS 1.3-4 (GNOME Edition)?
 
 > **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: `@bartonmiller`  
-> **Ліцензія / License:** GNU GPL-3.0 (100% вільне програмне забезпечення з відкритим вихідним кодом / 100% Free & Open-Source Software)  
-> **Платформа / Base:** Fedora Workstation 45 · GNOME Shell 51.1 (Wayland)
+> **Ліцензія / License:** GNU GPL-3.0 (GPL-3.0-or-later)  
+> **Платформа / Base:** Fedora Workstation 45 · GNOME Shell 51.1 (Wayland) · Build `1.3-4`
 
 ---
 
-## 🇺🇦 Українська
+## Українська
 
-**VolyaOS 1.3 (GNOME Edition)** — це цілісна українська операційна система на базі **Fedora Workstation 45**, створена для щоденної роботи, розробки та творчості без прихованих компромісів. Система поєднує передову інженерну базу Fedora, фізично достовірне оптичне скло **Volya Prism** на нативному GNOME Wayland, надійну систему відновлення на **Btrfs + Snapper + GRUB**, а також власну екосистему застосунків **VolyaSoft** на GTK4 / libadwaita.
+**VolyaOS 1.3-4 (GNOME Edition)** — настільна операційна система на базі **Fedora Workstation 45**, орієнтована на стабільну щоденну роботу, розробку та передбачуване оновлення системи. Дистрибутив поєднує актуальне ядро та пакетну базу Fedora, оформлення **Volya Prism** на нативному GNOME Wayland, відновлення через **Btrfs + Snapper + GRUB**, а також нативні утиліти **VolyaSoft** на GTK4 / libadwaita.
 
-### Ключові відмінності від базової Fedora Workstation, Ubuntu та звичайних Spin-збірок
+### Основні технічні відмінності від базової Fedora Workstation та Ubuntu LTS
 
-1. **Екосистема власних нативних інструментів VolyaSoft (GTK4 / libadwaita):**
-   - Замість розрізнених скриптів у терміналі VolyaOS надає єдину графічну екосистему, керовану фоновою службою `volyad` (`org.volyaos.System1`):
-     - **Volya Control Center** (`ua.volyaos.Control`) — єдиний центр стану, апаратної діагностики, SMART-моніторингу, безпеки **Volya Guardian** і швидкої перевірки оновлень.
-     - **Volya Updater** (`ua.volyaos.Updater`) — атомарне оновлення пакетів `VolyaOS`, `Fedora DNF5` та `Flatpak` із переглядом змін («Що нового в VolyaOS») та обовʼязковим автоматичним знімком Btrfs (`volya-pre-upgrade`) перед початком оновлення.
-     - **Volya Cleaner & Btrfs Disk Analyzer** (`ua.volyaos.Cleaner`) — візуалізація простору підтомів Btrfs (`@`, `@home`, `@snapshots`), кешу DNF5, невикористаних Flatpak runtime, журналів `systemd` та кешів браузерів і мініатюр із прозорим розрахунком місця до очищення.
-     - **Volya Snapshots** (`ua.volyaos.Snapshots`) — керування точками відновлення Snapper і завантажувального меню GRUB (`42_volya_snapshots`).
-     - **Volya Notes** (`ua.volyaos.Notes`, комбінація `Super+N`) — швидкий скляний нотатник у Markdown із живим переглядом, миттєвим пошуком, автозбереженням та копіюванням блоків коду в один клік.
-     - **Volya Store** (`ua.volyaos.Store`) та **Volya Download Manager** (`ua.volyaos.DownloadManager`) — крамниця програм з акцентом на вільне ПЗ та багатопотоковий завантажувач із перевіркою контрольних сум SHA256/SHA512.
-     - **Volya Welcome** (`ua.volyaos.Welcome`) — привітальний майстер першого запуску та довідник можливостей системи.
+1. **Екосистема власних утиліт VolyaSoft (GTK4 / libadwaita):**
+   - Уся системна логіка працює через асинхронну службу D-Bus `volyad` (`org.volyaos.System1`) з авторизацією Polkit:
+     - **Volya Control Center** (`ua.volyaos.Control`) — моніторинг стану системи, налаштування Volya Prism, SMART-стан накопичувачів, профілі живлення, модуль **Volya Guardian** і швидка перевірка оновлень.
+     - **Volya Updater** (`ua.volyaos.Updater`) — оновлення пакунків `VolyaOS`, `Fedora DNF5` і `Flatpak` із переглядом приміток до релізу та обовʼязковим знімком Btrfs (`volya-pre-upgrade`) і оновленням GRUB перед записом змін.
+     - **Volya Cleaner & Btrfs Disk Analyzer** (`ua.volyaos.Cleaner`) — розрахунок простору підтомів Btrfs (`@`, `@home`, `@snapshots`), кешу `DNF5`, невикористаних Flatpak runtime, журналів `systemd` і кешів браузерів із попереднім підрахунком звільнюваного місця.
+     - **Volya Snapshots** (`ua.volyaos.Snapshots`) — керування точками відновлення Snapper і завантажувальним меню GRUB (`42_volya_snapshots`).
+     - **Volya Notes** (`ua.volyaos.Notes`, `Super+N`) — локальний нотатник у Markdown із пошуком, автозбереженням і копіюванням блоків коду.
+     - **Volya Store** (`ua.volyaos.Store`) і **VDM** (`ua.volyaos.DownloadManager`) — каталог застосунків та багатопотоковий завантажувач із перевіркою SHA256/SHA512.
+     - **Volya Welcome** (`ua.volyaos.Welcome`) — помічник першого запуску та налаштування вигляду системи.
 
-2. **Справжнє оптичне скло Volya Prism замість пласкої напівпрозорості:**
-   - Кожне вікно, бічна панель, картка, верхня панель, док і Quick Settings побудовані за принципами тришарової оптики **Volya Prism**:
-     - живе розмиття фону через **Blur my Shell** (Dual Kawase, `sigma=28`, `brightness=0.88` для вікон і меню);
-     - розділена оптична щільність бічних панелей (`alpha ~0.46`/`0.50`) і контентної області (`alpha ~0.76`/`0.80`) із безшовним прозорим `headerbar`;
-     - діагональне френелівське підсвічування граней (`135deg` `border-box` градієнт) та заокруглення кутів **`16px`** (Rounded Window Corners Reborn).
+2. **Оптичне скло Volya Prism на GNOME Wayland:**
+   - Реалізовано через нативні розширення GNOME Shell та CSS-шари GTK4/GTK3 без X11-костилів:
+     - розмиття фону через **Blur my Shell** (Dual Kawase, `sigma=28`, `brightness=0.88` для вікон і меню);
+     - розділена прозорість бічних панелей (`0.46`/`0.50`) і контентної області (`0.76`/`0.80`) з прозорим `headerbar`;
+     - діагональні межі Френеля (`135deg` `border-box`) і апаратні заокруглення кутів **`16px`** (Rounded Window Corners Reborn).
 
-3. **Захист від збоїв оновлень на рівні файлової системи (Btrfs + Snapper + GRUB):**
-   - Розмітка підтомів Btrfs (`@`, `@home`, `@snapshots`, `@var_log`) з автоматичними pre/post знімками `libdnf5-plugin-actions` і `volya-pre-upgrade` у **Volya Updater**, а також інтеграцією з меню завантаження GRUB для миттєвого відкоту системи.
+3. **Захист від збоїв оновлень (Btrfs + Snapper + GRUB):**
+   - Розмітка підтомів Btrfs (`@`, `@home`, `@snapshots`, `@var_log`) із `libdnf5-plugin-actions`, обовʼязковим `volya-pre-upgrade` у **Volya Updater** та автоматичними пунктами відкату в меню GRUB.
 
-4. **Бездротова синхронізація зі смартфоном — Volya Connect (`GSConnect`):**
-   - Вбудована підтримка **GSConnect / KDE Connect**, стилізована в єдиному скляному інтерфейсі **Volya Prism**, із прямим індикатором статусу підключеного телефону та швидким сполученням у **Volya Quick Panel**.
+4. **Інтеграція смартфона (`Volya Connect` / `GSConnect`):**
+   - Попередньо налаштований **GSConnect** в оформленні Volya Prism з відкритим правилом `firewalld` і керуванням із **Volya Quick Panel**.
 
-5. **Жива українська локалізація та прозорий відкритий код:**
-   - Природна сучасна українська мова (`uk_UA.UTF-8`, шрифти **Plus Jakarta Sans** і **JetBrains Mono**) як основна мова системи з повною 8-мовною підтримкою (`uk, en, pl, de, fr, es, it, cs`) та автоматичним перенаправленням `ru* → uk`.
-   - Жодної телеметрії, привʼязки до хмарних облікових записів чи закритого пропрієтарного коду — усі компоненти VolyaOS ліцензовано під **GNU GPL-3.0**.
+5. **Чиста багатомовна локалізація, типографіка та відтворювана збірка:**
+   - Українська локаль (`uk_UA.UTF-8`, шрифти **Plus Jakarta Sans** і **JetBrains Mono**) стоїть першою у `langtable` (`ru_UA.UTF-8` збережено з вагою `1`), а 21 мовний пакунок `glibc-langpack-*` і відсутність жорстких `dconf`/Firefox-перевизначень забезпечують чисте встановлення `en_US.UTF-8` чи інших мов без змішаних інтерфейсів.
+   - У Live ISO працює служба `volya-live-geolocale` (через NetworkManager GeoIP без втручання у встановлену систему). Усі компоненти мають ліцензію **GNU GPL-3.0** та працюють з **SELinux `Enforcing`**.
 
 ---
 
-## 🇬🇧 English
+## English
 
-**VolyaOS 1.3 (GNOME Edition)** is a cohesive, Ukrainian-first desktop operating system built upon **Fedora Workstation 45 (GNOME Shell 51.1, Wayland)**. Licensed 100% under **GNU GPL-3.0**, it combines Fedora's upstream engineering foundation with the **Volya Prism** optical Liquid Glass visual architecture, resilient **Btrfs + Snapper + GRUB** system recovery, and the native GTK4 / libadwaita **VolyaSoft** application suite.
+**VolyaOS 1.3-4 (GNOME Edition)** is a **Fedora Workstation 45** (`GNOME Shell 51.1`, Wayland) desktop distribution designed for daily development and predictable maintenance. Licensed under **GNU GPL-3.0**, it combines Fedora's upstream base with the **Volya Prism** Wayland glass theme, **Btrfs + Snapper + GRUB** rollback integration, and native GTK4 / libadwaita utilities (**VolyaSoft**).
 
-### How VolyaOS 1.3 Stands Out from Vanilla Fedora Workstation, Ubuntu, and Typical Spins
+### Key Differences vs. Stock Fedora Workstation and Ubuntu LTS
 
-1. **Native GTK4 / libadwaita VolyaSoft Application Suite (backed by `org.volyaos.System1`):**
-   - **Volya Control Center** (`ua.volyaos.Control`): unified system status, adaptive hardware & SMART telemetry, **Volya Guardian** security/hygiene checks, and one-click update verification.
-   - **Volya Updater** (`ua.volyaos.Updater`): atomic updater spanning `volyaos-local`/remote VolyaOS repos, Fedora `DNF5`, and `Flatpak`, featuring a changelog preview and a **mandatory `volya-pre-upgrade` Btrfs Snapper snapshot + GRUB sync** before applying upgrades.
-   - **Volya Cleaner & Btrfs Disk Analyzer** (`ua.volyaos.Cleaner`): non-blocking Btrfs subvolume (`@`, `@home`, `@snapshots`) and cache analyzer (DNF5, unused Flatpak runtimes, systemd journal, browser/thumbnail caches) with upfront reclaimable size calculation and snapshot retention pruning.
-   - **Volya Snapshots** (`ua.volyaos.Snapshots`): Snapper restoration point & GRUB boot entry manager (`42_volya_snapshots`).
-   - **Volya Notes** (`ua.volyaos.Notes`, global `Super+N`): lightweight glass Markdown & snippet pad with live preview, instant search, auto-save on keystroke, and 1-click code block copy.
-   - **Volya Store** & **Volya Download Manager (VDM)**: curated FOSS/native catalog and multi-segment Range accelerator with SHA256/512 verification.
-   - **Volya Welcome**: first-run onboarding wizard and interactive feature guide.
+1. **Native GTK4 / libadwaita VolyaSoft Utilities (via `org.volyaos.System1`):**
+   - **Volya Control Center** (`ua.volyaos.Control`): system status, Volya Prism theme controls, SMART drive diagnostics, power profiles, **Volya Guardian** security checks, and update status.
+   - **Volya Updater** (`ua.volyaos.Updater`): unified updater for VolyaOS RPMs (`1.3-4.fc45`), Fedora `DNF5`, and `Flatpak`, enforcing a `volya-pre-upgrade` Btrfs Snapper snapshot and GRUB update before changes are applied.
+   - **Volya Cleaner & Btrfs Disk Analyzer** (`ua.volyaos.Cleaner`): non-blocking subvolume usage breakdown (`@`, `@home`, `@snapshots`) and reclaimable cache pruning (`DNF5`, unused Flatpak runtimes, systemd journal, browser caches, old snapshots).
+   - **Volya Snapshots** (`ua.volyaos.Snapshots`): Snapper snapshot and GRUB boot menu (`42_volya_snapshots`) manager.
+   - **Volya Notes** (`ua.volyaos.Notes`, `Super+N`): lightweight Markdown and snippet pad with search, autosave, and one-click code copy.
+   - **Volya Store** (`ua.volyaos.Store`), **VDM** (`ua.volyaos.DownloadManager`), and **Volya Welcome** (`ua.volyaos.Welcome`): software catalog, multi-connection HTTP Range downloader with SHA256/512 verification, and first-boot assistant.
 
-2. **True Three-Layer Optical Liquid Glass (`Volya Prism`):**
-   - Built natively on Wayland/Mutter shaders and GTK4/GTK3 CSS — never flat matte transparency: live Dual Kawase background refraction (`sigma=28`, `brightness=0.88`), layered sidebar/content optical density (`0.46`/`0.50` vs `0.76`/`0.80`), `135deg` Fresnel specular borders, and `16px` rounded window corners.
+2. **Three-Layer Volya Prism Glass on Wayland:**
+   - Native Mutter Dual Kawase blur via `Blur my Shell` (`sigma=28`, `brightness=0.88`), layered sidebar/content translucency (`0.46`/`0.50` vs `0.76`/`0.80`), `135deg` Fresnel rim gradients, and `16px` rounded window corners via Rounded Window Corners Reborn.
 
-3. **Bulletproof Btrfs Recovery Out of the Box:**
-   - Dedicated `@`, `@home`, `@snapshots`, and `@var_log` subvolumes, automatic `DNF5` and `Volya Updater` snapshots, and GRUB boot menu recovery entries out of the box.
+3. **Transactional Rollback by Default (Btrfs + Snapper + GRUB):**
+   - Separate `@`, `@home`, `@snapshots`, and `@var_log` subvolumes, `libdnf5` pre/post snapshot hooks, pre-upgrade safety snapshots, and automatic GRUB recovery menu entries.
 
-4. **Built-in Phone Integration (`Volya Connect` / `GSConnect`):**
-   - Pre-configured **GSConnect** styled in **Volya Prism** with paired device status and quick pairing shortcuts directly inside **Volya Quick Panel**.
+4. **Phone Integration (`Volya Connect` / `GSConnect`):**
+   - Pre-configured **GSConnect** styled in Volya Prism with firewall rules enabled and status integration inside **Volya Quick Panel**.
 
-5. **Authentic Localization, Zero Telemetry, Zero Lock-In:**
-   - Warm, modern Ukrainian (`uk_UA.UTF-8`, `Plus Jakarta Sans` + `JetBrains Mono`) alongside an 8-language `volya_i18n` layer (`uk, en, pl, de, fr, es, it, cs` with `ru* → uk` redirect) and clean **SELinux Enforcing** security without proprietary telemetry.
+5. **Clean Multi-Language Support, Typography & SELinux Enforcing:**
+   - Ukrainian (`uk_UA.UTF-8`) with `Plus Jakarta Sans` and `JetBrains Mono` ranks #1 in `langtable` (`ru_UA.UTF-8` retained at weight `1`). Removed hardcoded UI/Firefox locale overrides and audited all i18n keys (`EMPTY_STRINGS=0`) so `en_US.UTF-8` and other Anaconda installs remain language-consistent, while Live sessions configure locale automatically via `volya-live-geolocale` and 21 `glibc-langpack-*` packages under **SELinux Enforcing**.
