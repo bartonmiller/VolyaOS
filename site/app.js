@@ -94,14 +94,18 @@
       "hero.meta.author": "Автор",
 
       "preview.title": "Інтерактивний стенд Volya Prism",
-      "preview.sub": "Клікайте перемикачі Quick Panel, обирайте профіль живлення та запускайте Btrfs-знімки або Volya Cleaner у реальному часі.",
+      "preview.sub": "Перемикайте категорії зліва, щоб побачити окремі інтерактивні екрани: швидкі перемикачі, знімки Btrfs і обслуговування системи.",
       "preview.panel.left": "Огляд · VolyaOS 1.3",
-      "preview.nav.status": "Панель стану",
-      "preview.nav.power": "Живлення та ЦП",
-      "preview.nav.storage": "Btrfs та Cleaner",
-      "preview.nav.guardian": "Volya Guardian",
-      "preview.win.heading": "Volya Control Center · org.volyaos.System1",
-      "preview.win.badge": "Wayland",
+      "pg.tabs.aria": "Розділи системи",
+      "pg.nav.overview": "Головне меню",
+      "pg.nav.snapshots": "Знімки системи",
+      "pg.nav.maintenance": "Оновлення та очищення",
+      "pg.head.overview": "Головне меню · Volya Quick Panel",
+      "pg.head.snapshots": "Знімки системи · ua.volyaos.Snapshots",
+      "pg.head.maintenance": "Оновлення та очищення · org.volyaos.System1",
+      "pg.badge.overview": "Wayland · GNOME 51.1",
+      "pg.badge.snapshots": "Btrfs · GRUB",
+      "pg.badge.maintenance": "DNF5 · Polkit",
       "pg.power.label": "Профіль живлення",
       "pg.power.saver": "Економія",
       "pg.power.balanced": "Збалансований",
@@ -109,18 +113,35 @@
       "pg.power.gov.saver": "powersave",
       "pg.power.gov.balanced": "schedutil",
       "pg.power.gov.performance": "performance",
-      "pg.metric.btrfs_lbl": "Btrfs / Snapper",
-      "pg.metric.btrfs_val": "{snap} знімки · GRUB",
-      "pg.metric.cleaner_lbl": "Volya Cleaner",
-      "pg.metric.cleaner_dirty": "1.8 GiB кешу",
-      "pg.metric.cleaner_clean": "0 B · Очищено",
-      "pg.metric.guardian_lbl": "Volya Guardian",
-      "pg.metric.guardian_on": "Enforcing · Порти OK",
-      "pg.metric.guardian_off": "Режим аудиту",
-      "pg.btn.snapshot": "+ Створити знімок Btrfs",
-      "pg.btn.cleaner": "Очистити кеш (Volya Cleaner)",
-      "pg.qp.title": "Volya Quick Panel",
-      "pg.qp.sub": "Системні перемикачі",
+      "pg.snap.summary": "@ · @home · @snapshots — {snap} у меню GRUB",
+      "pg.snap.kind.manual": "Знімок #{id} · Ручна точка відновлення",
+      "pg.snap.kind.pre": "Знімок #{id} · Перед оновленням (volya-pre-upgrade)",
+      "pg.snap.kind.timeline": "Знімок #{id} · Погодинний таймер Snapper",
+      "pg.snap.kind.base": "Знімок #{id} · Базовий стан VolyaOS 1.3",
+      "pg.snap.meta": "Створено {time} · Підтоми @, @home · GRUB2",
+      "pg.snap.badge.new": "Щойно",
+      "pg.snap.badge.active": "Активний",
+      "pg.snap.badge.grub": "GRUB",
+      "pg.maint.upd.title": "Volya Updater · DNF5 + Flatpak",
+      "pg.maint.upd.sub_pending": "Доступно 4 оновлення (знімок volya-pre-upgrade перед записом)",
+      "pg.maint.upd.sub_done": "Усі пакети актуальні · знімок перед оновленням #{snap} записано",
+      "pg.maint.upd.badge_pending": "4 пакунки",
+      "pg.maint.upd.badge_done": "Актуально",
+      "pg.maint.cln.title": "Volya Cleaner · @, @home, @snapshots",
+      "pg.maint.cln.sub_dirty": "58% зайнято · 1.8 GiB кешу DNF5 та журналів до очищення",
+      "pg.maint.cln.sub_clean": "48% зайнято · 1.8 GiB звільнено, старі журнали обрізано",
+      "pg.maint.cln.badge_dirty": "1.8 GiB",
+      "pg.maint.cln.badge_clean": "0 B",
+      "pg.maint.grd.title": "Volya Guardian · SELinux & Firewalld",
+      "pg.maint.grd.sub_on": "SELinux Enforcing активний · відкриті порти перевірено",
+      "pg.maint.grd.sub_off": "Режим пасивного аудиту · блокування портів призупинено",
+      "pg.maint.grd.badge_on": "Захист ON",
+      "pg.maint.grd.badge_off": "Аудит",
+      "pg.btn.snapshot": "+ Створити знімок",
+      "pg.btn.updater": "Перевірити та оновити",
+      "pg.btn.updater_done": "Оновлення встановлено",
+      "pg.btn.cleaner": "Очистити кеш (1.8 GiB)",
+      "pg.btn.cleaner_done": "Кеш очищено (0 B)",
       "pg.toggle.wifi": "Wi-Fi",
       "pg.toggle.wifi_on": "5 ГГц · 866 Мбіт/с",
       "pg.toggle.wifi_off": "Вимкнено",
@@ -133,9 +154,6 @@
       "pg.toggle.guardian": "Volya Guardian",
       "pg.toggle.guardian_on": "SELinux + Firewall",
       "pg.toggle.guardian_off": "Спостереження",
-      "pg.storage.title": "Зайнятість підтомів Btrfs (@, @home, @snapshots)",
-      "pg.storage.dirty": "58% використано (1.8 GiB можна звільнити)",
-      "pg.storage.clean": "48% використано (кеш очищено)",
       "pg.state.on": "УВІМК",
       "pg.state.off": "ВИМК",
       "pg.top.wifi_on": "Wi-Fi",
@@ -157,12 +175,13 @@
       "pg.log.power_balanced": "power-profiles-daemon: режим Збалансований (ЦП 44% · 18 W · schedutil)",
       "pg.log.power_performance": "power-profiles-daemon: режим Продуктивний (ЦП 86% · 42 W · performance)",
       "pg.log.snapshot_created": "snapper create: створено точку відновлення #{snap} і оновлено GRUB",
+      "pg.log.updater_done": "volya-pre-upgrade #{snap} + dnf5 upgrade: 4 пакети оновлено",
+      "pg.log.updater_clean": "Перевірка завершена: нових оновлень немає",
       "pg.log.cleaner_done": "volya-cleaner --batch: очищено 1.8 GiB (кеш DNF5, журнали, мініатюри)",
       "pg.log.cleaner_already_clean": "volya-cleaner: дисковий кеш уже чистий, дія не потрібна",
-      "pg.log.nav_status": "Модуль «Панель стану»: активні служби, ядро та локаль системи",
-      "pg.log.nav_power": "Модуль «Живлення та ЦП»: керування частотами та теплопакетом",
-      "pg.log.nav_storage": "Модуль «Btrfs та Cleaner»: аналіз підтомів @, @home, @snapshots",
-      "pg.log.nav_guardian": "Модуль «Volya Guardian»: правила firewalld, SELinux і автозапуск",
+      "pg.log.nav_overview": "Розділ «Головне меню»: перемикачі Quick Panel та профілі живлення",
+      "pg.log.nav_snapshots": "Розділ «Знімки системи»: журнал Btrfs Snapper та пункти GRUB",
+      "pg.log.nav_maintenance": "Розділ «Оновлення та очищення»: Volya Updater, Cleaner і Guardian",
       "dock.ff": "Firefox VolyaOS",
       "dock.cc": "Volya Control Center",
       "dock.up": "Volya Updater",
@@ -381,14 +400,18 @@
       "hero.meta.author": "Author",
 
       "preview.title": "Interactive Volya Prism UI Playground",
-      "preview.sub": "Toggle Quick Panel controls, switch power profiles, and trigger Btrfs snapshots or Volya Cleaner actions directly inside the preview.",
+      "preview.sub": "Switch sidebar categories to explore dedicated interactive panels: Quick Panel toggles, Btrfs snapshots, and system maintenance.",
       "preview.panel.left": "Overview · VolyaOS 1.3",
-      "preview.nav.status": "System Status",
-      "preview.nav.power": "Power & CPU",
-      "preview.nav.storage": "Btrfs & Cleaner",
-      "preview.nav.guardian": "Volya Guardian",
-      "preview.win.heading": "Volya Control Center · org.volyaos.System1",
-      "preview.win.badge": "Wayland",
+      "pg.tabs.aria": "System categories",
+      "pg.nav.overview": "Overview",
+      "pg.nav.snapshots": "Btrfs & Snapper",
+      "pg.nav.maintenance": "Updater & Cleaner",
+      "pg.head.overview": "Overview · Volya Quick Panel",
+      "pg.head.snapshots": "System Snapshots · ua.volyaos.Snapshots",
+      "pg.head.maintenance": "Updater & Cleaner · org.volyaos.System1",
+      "pg.badge.overview": "Wayland · GNOME 51.1",
+      "pg.badge.snapshots": "Btrfs · GRUB",
+      "pg.badge.maintenance": "DNF5 · Polkit",
       "pg.power.label": "Power Profile",
       "pg.power.saver": "Battery Saver",
       "pg.power.balanced": "Balanced",
@@ -396,18 +419,35 @@
       "pg.power.gov.saver": "powersave",
       "pg.power.gov.balanced": "schedutil",
       "pg.power.gov.performance": "performance",
-      "pg.metric.btrfs_lbl": "Btrfs / Snapper",
-      "pg.metric.btrfs_val": "{snap} snapshots · GRUB",
-      "pg.metric.cleaner_lbl": "Volya Cleaner",
-      "pg.metric.cleaner_dirty": "1.8 GiB cache",
-      "pg.metric.cleaner_clean": "0 B · Reclaimed",
-      "pg.metric.guardian_lbl": "Volya Guardian",
-      "pg.metric.guardian_on": "Enforcing · Ports OK",
-      "pg.metric.guardian_off": "Permissive audit",
-      "pg.btn.snapshot": "+ Create Btrfs Snapshot",
-      "pg.btn.cleaner": "Run Volya Cleaner",
-      "pg.qp.title": "Volya Quick Panel",
-      "pg.qp.sub": "Quick system toggles",
+      "pg.snap.summary": "@ · @home · @snapshots — {snap} in GRUB menu",
+      "pg.snap.kind.manual": "Snapshot #{id} · Manual restore point",
+      "pg.snap.kind.pre": "Snapshot #{id} · Pre-upgrade (volya-pre-upgrade)",
+      "pg.snap.kind.timeline": "Snapshot #{id} · Hourly Snapper timeline",
+      "pg.snap.kind.base": "Snapshot #{id} · VolyaOS 1.3 baseline",
+      "pg.snap.meta": "Created {time} · Subvolumes @, @home · GRUB2",
+      "pg.snap.badge.new": "New",
+      "pg.snap.badge.active": "Active",
+      "pg.snap.badge.grub": "GRUB",
+      "pg.maint.upd.title": "Volya Updater · DNF5 + Flatpak",
+      "pg.maint.upd.sub_pending": "4 updates available (volya-pre-upgrade snapshot created automatically)",
+      "pg.maint.upd.sub_done": "All packages up to date · pre-upgrade snapshot #{snap} recorded",
+      "pg.maint.upd.badge_pending": "4 packages",
+      "pg.maint.upd.badge_done": "Up to date",
+      "pg.maint.cln.title": "Volya Cleaner · @, @home, @snapshots",
+      "pg.maint.cln.sub_dirty": "58% used · 1.8 GiB DNF5 cache & journals reclaimable",
+      "pg.maint.cln.sub_clean": "48% used · 1.8 GiB reclaimed, old journals pruned",
+      "pg.maint.cln.badge_dirty": "1.8 GiB",
+      "pg.maint.cln.badge_clean": "0 B",
+      "pg.maint.grd.title": "Volya Guardian · SELinux & Firewalld",
+      "pg.maint.grd.sub_on": "SELinux Enforcing active · open sockets audited",
+      "pg.maint.grd.sub_off": "Passive audit mode · active blocking paused",
+      "pg.maint.grd.badge_on": "Enforcing",
+      "pg.maint.grd.badge_off": "Audit",
+      "pg.btn.snapshot": "+ Create Snapshot",
+      "pg.btn.updater": "Check & Apply Updates",
+      "pg.btn.updater_done": "System Up to Date",
+      "pg.btn.cleaner": "Clean Cache (1.8 GiB)",
+      "pg.btn.cleaner_done": "Cache Clean (0 B)",
       "pg.toggle.wifi": "Wi-Fi",
       "pg.toggle.wifi_on": "5 GHz · 866 Mbps",
       "pg.toggle.wifi_off": "Disconnected",
@@ -420,9 +460,6 @@
       "pg.toggle.guardian": "Volya Guardian",
       "pg.toggle.guardian_on": "SELinux + Firewall",
       "pg.toggle.guardian_off": "Audit mode",
-      "pg.storage.title": "Btrfs subvolume usage (@, @home, @snapshots)",
-      "pg.storage.dirty": "58% used (1.8 GiB reclaimable)",
-      "pg.storage.clean": "48% used (cache pruned)",
       "pg.state.on": "ON",
       "pg.state.off": "OFF",
       "pg.top.wifi_on": "Wi-Fi",
@@ -444,12 +481,13 @@
       "pg.log.power_balanced": "power-profiles-daemon: Balanced (CPU 44% · 18 W · schedutil)",
       "pg.log.power_performance": "power-profiles-daemon: Performance (CPU 86% · 42 W · performance)",
       "pg.log.snapshot_created": "snapper create: snapshot #{snap} recorded and GRUB menu updated",
+      "pg.log.updater_done": "volya-pre-upgrade #{snap} + dnf5 upgrade: 4 packages updated",
+      "pg.log.updater_clean": "Check complete: system is already up to date",
       "pg.log.cleaner_done": "volya-cleaner --batch: reclaimed 1.8 GiB (DNF5 cache, journals, thumbnails)",
       "pg.log.cleaner_already_clean": "volya-cleaner: disk caches already clean, nothing to prune",
-      "pg.log.nav_status": "Module System Status: active services, kernel, and system locale",
-      "pg.log.nav_power": "Module Power & CPU: scaling governor and thermal envelope controls",
-      "pg.log.nav_storage": "Module Btrfs & Cleaner: @, @home, @snapshots subvolume accounting",
-      "pg.log.nav_guardian": "Module Volya Guardian: firewalld zones, SELinux, and autostart audit",
+      "pg.log.nav_overview": "Overview: Quick Panel toggles and active power profile",
+      "pg.log.nav_snapshots": "Btrfs & Snapper: restore points timeline and GRUB entries",
+      "pg.log.nav_maintenance": "Updater & Cleaner: DNF5 upgrades, Btrfs cleanup, and Guardian posture",
       "dock.ff": "Firefox VolyaOS",
       "dock.cc": "Volya Control Center",
       "dock.up": "Volya Updater",
@@ -659,11 +697,33 @@
     guardian: true,
     power: "balanced",
     snapshots: 42,
+    updateSnapshotId: 42,
+    snapshotItems: [
+      { id: 42, kind: "pre", time: "08:10", badge: "active" },
+      { id: 41, kind: "timeline", time: "06:00", badge: "grub" },
+      { id: 40, kind: "base", time: "01.12", badge: "grub" }
+    ],
+    updatesApplied: false,
     cacheCleaned: false,
-    activeNav: "status",
+    activeNav: "overview",
     statusKey: "pg.log.ready",
     statusVars: { snap: 42 }
   };
+
+  function currentHHMM() {
+    var now = new Date();
+    var h = String(now.getHours()).padStart(2, "0");
+    var m = String(now.getMinutes()).padStart(2, "0");
+    return h + ":" + m;
+  }
+
+  function switchPgTab(tab) {
+    if (tab !== "overview" && tab !== "snapshots" && tab !== "maintenance") return;
+    pgState.activeNav = tab;
+    pgState.statusKey = "pg.log.nav_" + tab;
+    pgState.statusVars = null;
+    renderPlayground();
+  }
 
   function tr(key, vars) {
     var dict = I18N[state.lang] || I18N.en;
@@ -711,11 +771,61 @@
     if (el) el.textContent = text;
   }
 
+  function renderSnapshotList() {
+    var list = document.getElementById("pg-snapshot-list");
+    if (!list) return;
+    while (list.firstChild) {
+      list.removeChild(list.firstChild);
+    }
+    var visible = pgState.snapshotItems.slice(0, 5);
+    visible.forEach(function (item) {
+      var row = document.createElement("div");
+      row.className = "pg-row";
+
+      var main = document.createElement("div");
+      main.className = "pg-row-main";
+
+      var title = document.createElement("strong");
+      title.className = "pg-row-title";
+      title.textContent = tr("pg.snap.kind." + item.kind, { id: item.id });
+
+      var sub = document.createElement("span");
+      sub.className = "pg-row-sub";
+      sub.textContent = tr("pg.snap.meta", { time: item.time });
+
+      main.appendChild(title);
+      main.appendChild(sub);
+
+      var badge = document.createElement("span");
+      badge.className = "pg-badge " + (item.badge === "new" ? "is-ok" : item.badge === "active" ? "is-accent" : "");
+      badge.textContent = tr("pg.snap.badge." + item.badge);
+
+      row.appendChild(main);
+      row.appendChild(badge);
+      list.appendChild(row);
+    });
+  }
+
   function renderPlayground() {
     var mockup = document.getElementById("prism-playground-mockup");
     if (!mockup) return;
 
     mockup.setAttribute("data-night-light", pgState.night ? "true" : "false");
+
+    mockup.querySelectorAll("[data-pg-nav]").forEach(function (btn) {
+      var active = btn.getAttribute("data-pg-nav") === pgState.activeNav;
+      btn.classList.toggle("active", active);
+      btn.setAttribute("aria-selected", String(active));
+    });
+
+    mockup.querySelectorAll("[data-pg-pane]").forEach(function (pane) {
+      var isCurrent = pane.getAttribute("data-pg-pane") === pgState.activeNav;
+      pane.hidden = !isCurrent;
+      pane.classList.toggle("is-active", isCurrent);
+    });
+
+    setText("pg-win-heading", tr("pg.head." + pgState.activeNav));
+    setText("pg-win-badge", tr("pg.badge." + pgState.activeNav));
 
     var toggles = {
       wifi: { on: pgState.wifi, subOn: "pg.toggle.wifi_on", subOff: "pg.toggle.wifi_off" },
@@ -774,21 +884,41 @@
       btn.setAttribute("aria-pressed", String(active));
     });
 
-    mockup.querySelectorAll("[data-pg-nav]").forEach(function (btn) {
-      var active = btn.getAttribute("data-pg-nav") === pgState.activeNav;
-      btn.classList.toggle("active", active);
-      btn.setAttribute("aria-current", active ? "true" : "false");
-    });
+    setText("pg-snap-summary", tr("pg.snap.summary", { snap: pgState.snapshots }));
+    renderSnapshotList();
 
-    setText("pg-snap-val", tr("pg.metric.btrfs_val", { snap: pgState.snapshots }));
-    setText("pg-cleaner-val", tr(pgState.cacheCleaned ? "pg.metric.cleaner_clean" : "pg.metric.cleaner_dirty"));
-    setText("pg-guardian-val", tr(pgState.guardian ? "pg.metric.guardian_on" : "pg.metric.guardian_off"));
-    setText("pg-storage-val", tr(pgState.cacheCleaned ? "pg.storage.clean" : "pg.storage.dirty"));
+    setText(
+      "pg-maint-upd-sub",
+      tr(pgState.updatesApplied ? "pg.maint.upd.sub_done" : "pg.maint.upd.sub_pending", {
+        snap: pgState.updateSnapshotId
+      })
+    );
+    var updBadge = document.getElementById("pg-maint-upd-badge");
+    if (updBadge) {
+      updBadge.textContent = tr(pgState.updatesApplied ? "pg.maint.upd.badge_done" : "pg.maint.upd.badge_pending");
+      updBadge.className = "pg-badge " + (pgState.updatesApplied ? "is-ok" : "is-accent");
+    }
 
+    setText("pg-maint-cln-sub", tr(pgState.cacheCleaned ? "pg.maint.cln.sub_clean" : "pg.maint.cln.sub_dirty"));
+    var clnBadge = document.getElementById("pg-maint-cln-badge");
+    if (clnBadge) {
+      clnBadge.textContent = tr(pgState.cacheCleaned ? "pg.maint.cln.badge_clean" : "pg.maint.cln.badge_dirty");
+      clnBadge.className = "pg-badge " + (pgState.cacheCleaned ? "is-ok" : "is-warn");
+    }
     var storageMeter = document.getElementById("pg-storage-meter");
     if (storageMeter) {
       storageMeter.style.setProperty("--meter", pgState.cacheCleaned ? "0.48" : "0.64");
     }
+
+    setText("pg-maint-grd-sub", tr(pgState.guardian ? "pg.maint.grd.sub_on" : "pg.maint.grd.sub_off"));
+    var grdBadge = document.getElementById("pg-maint-grd-badge");
+    if (grdBadge) {
+      grdBadge.textContent = tr(pgState.guardian ? "pg.maint.grd.badge_on" : "pg.maint.grd.badge_off");
+      grdBadge.className = "pg-badge " + (pgState.guardian ? "is-ok" : "is-warn");
+    }
+
+    setText("pg-btn-updater", tr(pgState.updatesApplied ? "pg.btn.updater_done" : "pg.btn.updater"));
+    setText("pg-btn-cleaner", tr(pgState.cacheCleaned ? "pg.btn.cleaner_done" : "pg.btn.cleaner"));
 
     setText("pg-status-line", tr(pgState.statusKey, pgState.statusVars));
   }
@@ -828,6 +958,8 @@
 
     if (pgState.statusKey === "pg.log.ready" || pgState.statusKey === "pg.log.snapshot_created") {
       pgState.statusVars = { snap: pgState.snapshots };
+    } else if (pgState.statusKey === "pg.log.updater_done") {
+      pgState.statusVars = { snap: pgState.updateSnapshotId };
     }
     renderPlayground();
     updateClock();
@@ -888,11 +1020,13 @@
 
     mockup.querySelectorAll("[data-pg-nav]").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var sec = btn.getAttribute("data-pg-nav");
-        pgState.activeNav = sec;
-        pgState.statusKey = "pg.log.nav_" + sec;
-        pgState.statusVars = null;
-        renderPlayground();
+        switchPgTab(btn.getAttribute("data-pg-nav"));
+      });
+    });
+
+    mockup.querySelectorAll("[data-pg-dock]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        switchPgTab(btn.getAttribute("data-pg-dock"));
       });
     });
 
@@ -900,8 +1034,37 @@
     if (snapBtn) {
       snapBtn.addEventListener("click", function () {
         pgState.snapshots += 1;
+        pgState.snapshotItems.unshift({
+          id: pgState.snapshots,
+          kind: "manual",
+          time: currentHHMM(),
+          badge: "new"
+        });
         pgState.statusKey = "pg.log.snapshot_created";
         pgState.statusVars = { snap: pgState.snapshots };
+        renderPlayground();
+      });
+    }
+
+    var updaterBtn = document.getElementById("pg-btn-updater");
+    if (updaterBtn) {
+      updaterBtn.addEventListener("click", function () {
+        if (!pgState.updatesApplied) {
+          pgState.updatesApplied = true;
+          pgState.snapshots += 1;
+          pgState.updateSnapshotId = pgState.snapshots;
+          pgState.snapshotItems.unshift({
+            id: pgState.snapshots,
+            kind: "pre",
+            time: currentHHMM(),
+            badge: "new"
+          });
+          pgState.statusKey = "pg.log.updater_done";
+          pgState.statusVars = { snap: pgState.updateSnapshotId };
+        } else {
+          pgState.statusKey = "pg.log.updater_clean";
+          pgState.statusVars = null;
+        }
         renderPlayground();
       });
     }

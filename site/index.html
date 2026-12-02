@@ -179,25 +179,58 @@
           </div>
         </div>
 
-        <div class="playground-stage">
-          <!-- Interactive Control Center Window -->
-          <div class="prism-window-demo">
-            <div class="demo-sidebar">
-              <div class="demo-traffic" aria-hidden="true">
-                <span class="dot dot-r"></span>
-                <span class="dot dot-y"></span>
-                <span class="dot dot-g"></span>
-              </div>
-              <button type="button" class="demo-nav-item active" data-pg-nav="status" data-i18n="preview.nav.status">Панель стану</button>
-              <button type="button" class="demo-nav-item" data-pg-nav="power" data-i18n="preview.nav.power">Живлення та ЦП</button>
-              <button type="button" class="demo-nav-item" data-pg-nav="storage" data-i18n="preview.nav.storage">Btrfs та Cleaner</button>
-              <button type="button" class="demo-nav-item" data-pg-nav="guardian" data-i18n="preview.nav.guardian">Volya Guardian</button>
+        <div class="prism-window-demo">
+          <div class="demo-sidebar" role="tablist" aria-label="Розділи системи" data-i18n-aria-label="pg.tabs.aria">
+            <div class="demo-traffic" aria-hidden="true">
+              <span class="dot dot-r"></span>
+              <span class="dot dot-y"></span>
+              <span class="dot dot-g"></span>
+            </div>
+            <button type="button" class="demo-nav-item active" role="tab" aria-selected="true" data-pg-nav="overview" data-i18n="pg.nav.overview">Головне меню</button>
+            <button type="button" class="demo-nav-item" role="tab" aria-selected="false" data-pg-nav="snapshots" data-i18n="pg.nav.snapshots">Знімки системи</button>
+            <button type="button" class="demo-nav-item" role="tab" aria-selected="false" data-pg-nav="maintenance" data-i18n="pg.nav.maintenance">Оновлення та очищення</button>
+          </div>
+
+          <div class="demo-content">
+            <div class="demo-head-row">
+              <span id="pg-win-heading" class="demo-head-title">Головне меню · Volya Quick Panel</span>
+              <span id="pg-win-badge" class="app-id-code">Wayland · GNOME 51.1</span>
             </div>
 
-            <div class="demo-content">
-              <div class="demo-head-row">
-                <span class="demo-head-title" data-i18n="preview.win.heading">Volya Control Center · org.volyaos.System1</span>
-                <span class="app-id-code" data-i18n="preview.win.badge">Wayland</span>
+            <!-- Pane 1: Main Menu / Quick Panel -->
+            <div class="pg-pane is-active" data-pg-pane="overview" role="tabpanel">
+              <div class="qp-grid">
+                <button type="button" class="qp-toggle is-on" data-pg-toggle="wifi" role="switch" aria-checked="true">
+                  <span class="qp-toggle-top">
+                    <span data-i18n="pg.toggle.wifi">Wi-Fi</span>
+                    <span class="qp-state-pill" data-pg-toggle-state>УВІМК</span>
+                  </span>
+                  <span class="qp-toggle-sub" data-pg-toggle-sub>5 ГГц · 866 Мбіт/с</span>
+                </button>
+
+                <button type="button" class="qp-toggle" data-pg-toggle="night" role="switch" aria-checked="false">
+                  <span class="qp-toggle-top">
+                    <span data-i18n="pg.toggle.night">Нічне світло</span>
+                    <span class="qp-state-pill" data-pg-toggle-state>ВИМК</span>
+                  </span>
+                  <span class="qp-toggle-sub" data-pg-toggle-sub>6500K · Денний</span>
+                </button>
+
+                <button type="button" class="qp-toggle" data-pg-toggle="dnd" role="switch" aria-checked="false">
+                  <span class="qp-toggle-top">
+                    <span data-i18n="pg.toggle.dnd">Не турбувати</span>
+                    <span class="qp-state-pill" data-pg-toggle-state>ВИМК</span>
+                  </span>
+                  <span class="qp-toggle-sub" data-pg-toggle-sub>Сповіщення активні</span>
+                </button>
+
+                <button type="button" class="qp-toggle is-on" data-pg-toggle="guardian" role="switch" aria-checked="true">
+                  <span class="qp-toggle-top">
+                    <span data-i18n="pg.toggle.guardian">Volya Guardian</span>
+                    <span class="qp-state-pill" data-pg-toggle-state>УВІМК</span>
+                  </span>
+                  <span class="qp-toggle-sub" data-pg-toggle-sub>SELinux + Firewall</span>
+                </button>
               </div>
 
               <div class="power-block">
@@ -214,90 +247,66 @@
                   <span id="pg-cpu-meter" class="meter-fill" style="--meter: 0.52;"></span>
                 </div>
               </div>
+            </div>
 
-              <div class="demo-metrics">
-                <div class="demo-metric">
-                  <span data-i18n="pg.metric.btrfs_lbl">Btrfs / Snapper</span>
-                  <strong id="pg-snap-val">42 знімки · GRUB</strong>
+            <!-- Pane 2: System Snapshots (Btrfs & Snapper) -->
+            <div class="pg-pane" data-pg-pane="snapshots" role="tabpanel" hidden>
+              <div class="pg-pane-toolbar">
+                <span id="pg-snap-summary" class="pg-row-sub">@ · @home · @snapshots — 42 у меню GRUB</span>
+                <button id="pg-btn-snapshot" type="button" class="pg-action-btn is-accent" data-i18n="pg.btn.snapshot">+ Створити знімок</button>
+              </div>
+              <div id="pg-snapshot-list" class="pg-list"></div>
+            </div>
+
+            <!-- Pane 3: System Maintenance & Security (Updater & Cleaner) -->
+            <div class="pg-pane" data-pg-pane="maintenance" role="tabpanel" hidden>
+              <div class="pg-list">
+                <div class="pg-row">
+                  <div class="pg-row-main">
+                    <strong class="pg-row-title" data-i18n="pg.maint.upd.title">Volya Updater · DNF5 + Flatpak</strong>
+                    <span id="pg-maint-upd-sub" class="pg-row-sub">Доступно 4 оновлення (знімок volya-pre-upgrade перед записом)</span>
+                  </div>
+                  <span id="pg-maint-upd-badge" class="pg-badge is-accent">4 пакунки</span>
                 </div>
-                <div class="demo-metric">
-                  <span data-i18n="pg.metric.cleaner_lbl">Volya Cleaner</span>
-                  <strong id="pg-cleaner-val">1.8 GiB кешу</strong>
+
+                <div class="pg-row pg-row-col">
+                  <div class="pg-row-top">
+                    <div class="pg-row-main">
+                      <strong class="pg-row-title" data-i18n="pg.maint.cln.title">Volya Cleaner · @, @home, @snapshots</strong>
+                      <span id="pg-maint-cln-sub" class="pg-row-sub">58% зайнято · 1.8 GiB кешу DNF5 та журналів до очищення</span>
+                    </div>
+                    <span id="pg-maint-cln-badge" class="pg-badge is-warn">1.8 GiB</span>
+                  </div>
+                  <div class="meter-track" aria-hidden="true">
+                    <span id="pg-storage-meter" class="meter-fill" style="--meter: 0.64;"></span>
+                  </div>
                 </div>
-                <div class="demo-metric">
-                  <span data-i18n="pg.metric.guardian_lbl">Volya Guardian</span>
-                  <strong id="pg-guardian-val">Enforcing · Порти OK</strong>
+
+                <div class="pg-row">
+                  <div class="pg-row-main">
+                    <strong class="pg-row-title" data-i18n="pg.maint.grd.title">Volya Guardian · SELinux &amp; Firewalld</strong>
+                    <span id="pg-maint-grd-sub" class="pg-row-sub">SELinux Enforcing активний · відкриті порти перевірено</span>
+                  </div>
+                  <span id="pg-maint-grd-badge" class="pg-badge is-ok">Захист ON</span>
                 </div>
               </div>
 
               <div class="pg-actions-row">
-                <button id="pg-btn-snapshot" type="button" class="pg-action-btn is-accent" data-i18n="pg.btn.snapshot">+ Створити знімок Btrfs</button>
-                <button id="pg-btn-cleaner" type="button" class="pg-action-btn" data-i18n="pg.btn.cleaner">Очистити кеш (Volya Cleaner)</button>
+                <button id="pg-btn-updater" type="button" class="pg-action-btn is-accent" data-i18n="pg.btn.updater">Перевірити та оновити</button>
+                <button id="pg-btn-cleaner" type="button" class="pg-action-btn" data-i18n="pg.btn.cleaner">Очистити кеш (1.8 GiB)</button>
               </div>
-
-              <div id="pg-status-line" class="pg-status-line" aria-live="polite">volyad готовий · Знімків Btrfs: 42 · Перевірено org.volyaos.System1</div>
-            </div>
-          </div>
-
-          <!-- Interactive Quick Panel Popover -->
-          <div class="quick-panel-demo">
-            <div class="qp-header">
-              <strong class="qp-title" data-i18n="pg.qp.title">Volya Quick Panel</strong>
-              <span class="qp-toggle-sub" data-i18n="pg.qp.sub">Системні перемикачі</span>
             </div>
 
-            <div class="qp-grid">
-              <button type="button" class="qp-toggle is-on" data-pg-toggle="wifi" role="switch" aria-checked="true">
-                <span class="qp-toggle-top">
-                  <span data-i18n="pg.toggle.wifi">Wi-Fi</span>
-                  <span class="qp-state-pill" data-pg-toggle-state>УВІМК</span>
-                </span>
-                <span class="qp-toggle-sub" data-pg-toggle-sub>5 ГГц · 866 Мбіт/с</span>
-              </button>
-
-              <button type="button" class="qp-toggle" data-pg-toggle="night" role="switch" aria-checked="false">
-                <span class="qp-toggle-top">
-                  <span data-i18n="pg.toggle.night">Нічне світло</span>
-                  <span class="qp-state-pill" data-pg-toggle-state>ВИМК</span>
-                </span>
-                <span class="qp-toggle-sub" data-pg-toggle-sub>6500K · Денний</span>
-              </button>
-
-              <button type="button" class="qp-toggle" data-pg-toggle="dnd" role="switch" aria-checked="false">
-                <span class="qp-toggle-top">
-                  <span data-i18n="pg.toggle.dnd">Не турбувати</span>
-                  <span class="qp-state-pill" data-pg-toggle-state>ВИМК</span>
-                </span>
-                <span class="qp-toggle-sub" data-pg-toggle-sub>Сповіщення активні</span>
-              </button>
-
-              <button type="button" class="qp-toggle is-on" data-pg-toggle="guardian" role="switch" aria-checked="true">
-                <span class="qp-toggle-top">
-                  <span data-i18n="pg.toggle.guardian">Volya Guardian</span>
-                  <span class="qp-state-pill" data-pg-toggle-state>УВІМК</span>
-                </span>
-                <span class="qp-toggle-sub" data-pg-toggle-sub>SELinux + Firewall</span>
-              </button>
-            </div>
-
-            <div class="qp-storage-box">
-              <div class="qp-storage-row">
-                <span data-i18n="pg.storage.title">Зайнятість підтомів Btrfs (@, @home, @snapshots)</span>
-              </div>
-              <div class="meter-track" aria-hidden="true">
-                <span id="pg-storage-meter" class="meter-fill" style="--meter: 0.64;"></span>
-              </div>
-              <span id="pg-storage-val" class="qp-toggle-sub">58% використано (1.8 GiB можна звільнити)</span>
-            </div>
+            <div id="pg-status-line" class="pg-status-line" aria-live="polite">volyad готовий · Знімків Btrfs: 42 · Перевірено org.volyaos.System1</div>
           </div>
         </div>
 
         <div class="gnome-dock">
           <span class="dock-dot" title="Firefox VolyaOS" data-i18n-title="dock.ff">FF</span>
-          <span class="dock-dot" title="Volya Control Center" data-i18n-title="dock.cc">CC</span>
-          <span class="dock-dot" title="Volya Updater" data-i18n-title="dock.up">UP</span>
-          <span class="dock-dot" title="Volya Cleaner" data-i18n-title="dock.cl">CL</span>
-          <span class="dock-dot" title="Volya Snapshots" data-i18n-title="dock.sn">SN</span>
+          <button type="button" class="dock-dot dock-btn" data-pg-dock="overview" title="Volya Control Center" data-i18n-title="dock.cc">CC</button>
+          <button type="button" class="dock-dot dock-btn" data-pg-dock="maintenance" title="Volya Updater" data-i18n-title="dock.up">UP</button>
+          <button type="button" class="dock-dot dock-btn" data-pg-dock="maintenance" title="Volya Cleaner" data-i18n-title="dock.cl">CL</button>
+          <button type="button" class="dock-dot dock-btn" data-pg-dock="snapshots" title="Volya Snapshots" data-i18n-title="dock.sn">SN</button>
           <span class="dock-dot" title="Volya Notes" data-i18n-title="dock.nt">NT</span>
           <span class="dock-dot" title="Volya Store" data-i18n-title="dock.st">ST</span>
           <span class="dock-dot" title="VDM — Менеджер завантажень" data-i18n-title="dock.dm">DM</span>

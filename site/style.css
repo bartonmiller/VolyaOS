@@ -813,19 +813,12 @@ body[data-view="showcase"] #start-hub {
   color: var(--warn);
 }
 
-.playground-stage {
+.prism-window-demo {
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: minmax(0, 1.32fr) minmax(305px, 0.92fr);
-  gap: 14px;
-  align-items: stretch;
-}
-
-.prism-window-demo {
-  display: grid;
-  grid-template-columns: 176px minmax(0, 1fr);
-  min-height: 310px;
+  grid-template-columns: 205px minmax(0, 1fr);
+  min-height: 330px;
   border-radius: 16px;
   overflow: hidden;
   border: 1px solid transparent;
@@ -863,9 +856,13 @@ body[data-view="showcase"] #start-hub {
   background: transparent;
   text-align: left;
   font-family: inherit;
-  padding: 8px 10px;
+  min-width: 0;
+  white-space: normal;
+  overflow-wrap: break-word;
+  line-height: 1.3;
+  padding: 9px 11px;
   border-radius: 10px;
-  font-size: 0.84rem;
+  font-size: 0.85rem;
   font-weight: 600;
   color: var(--text-secondary);
   cursor: pointer;
@@ -1050,6 +1047,109 @@ body[data-view="showcase"] #start-hub {
   color: #ffffff;
 }
 
+.pg-pane[hidden] {
+  display: none !important;
+}
+
+.pg-pane {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pg-pane-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+}
+
+.pg-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.pg-row {
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--code-bg);
+  border: 1px solid var(--divider);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+  overflow-wrap: break-word;
+}
+
+.pg-row-col {
+  flex-direction: column;
+  align-items: stretch;
+  gap: 8px;
+}
+
+.pg-row-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  flex-wrap: wrap;
+  min-width: 0;
+}
+
+.pg-row-main {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 200px;
+}
+
+.pg-row-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  overflow-wrap: break-word;
+}
+
+.pg-row-sub {
+  font-size: 0.77rem;
+  line-height: 1.38;
+  color: var(--text-muted);
+  overflow-wrap: break-word;
+}
+
+.pg-badge {
+  flex-shrink: 0;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 700;
+  background: var(--divider);
+  color: var(--text-secondary);
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.pg-badge.is-ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.pg-badge.is-accent {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.pg-badge.is-warn {
+  background: var(--warn-soft);
+  color: var(--warn);
+}
+
 .pg-status-line {
   margin-top: auto;
   padding: 9px 12px;
@@ -1209,6 +1309,20 @@ body[data-view="showcase"] #start-hub {
   font-weight: 700;
   color: #ffffff;
   background: linear-gradient(135deg, #38bdf8, #2563eb);
+}
+
+.dock-btn {
+  appearance: none;
+  border: none;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-snap), opacity 140ms ease;
+}
+
+.dock-btn:hover {
+  transform: translateY(-2px);
+  opacity: 0.94;
 }
 
 /* Overview & Multi-Page Cards Grids */
@@ -1430,13 +1544,7 @@ table.compare-table {
   font-weight: 600;
 }
 
-/* Responsive Breakpoints (1366x768, Tablet <= 1040px/960px, Mobile <= 760px, Compact <= 400px) */
-@media (max-width: 1040px) {
-  .playground-stage {
-    grid-template-columns: 1fr;
-  }
-}
-
+/* Responsive Breakpoints (1366x768, Tablet <= 960px, Mobile <= 760px, Compact <= 540px) */
 @media (max-width: 960px) {
   .hero-card {
     grid-template-columns: 1fr;
