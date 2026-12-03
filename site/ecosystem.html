@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title data-i18n="meta.ecosystem.title">Екосистема VolyaSoft — VolyaOS 1.3-4 (GNOME Edition)</title>
+  <title data-i18n="meta.ecosystem.title">Екосистема VolyaSoft — VolyaOS 1.4 (GNOME Edition)</title>
   <meta name="description" data-i18n-content="meta.ecosystem.desc" content="Нативні GTK4/libadwaita застосунки та розширення GNOME 51.1: Volya Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian та Volya Connect.">
   <link rel="icon" type="image/svg+xml" href="volyaos-emblem.svg">
   <link rel="stylesheet" href="style.css">
@@ -24,7 +24,7 @@
       <a class="brand-link" href="index.html">
         <img src="volyaos-emblem.svg" alt="VolyaOS" data-i18n-alt="brand.alt">
         <span>VolyaOS</span>
-        <span class="brand-tag" data-i18n="brand.tag">1.3-4 GNOME</span>
+        <span class="brand-tag" data-i18n="brand.tag">1.4 GNOME</span>
       </a>
 
       <nav class="topbar-nav" aria-label="Головна навігація" data-i18n-aria-label="nav.aria">
@@ -53,7 +53,7 @@
       <div>
         <div class="glass-pill hero-kicker" data-i18n="eco.hero.kicker">VolyaSoft · GTK4 / libadwaita · GNOME Shell 51.1</div>
         <h1 data-i18n="eco.hero.title">Нативна екосистема утиліт і розширень VolyaSoft</h1>
-        <p data-i18n="eco.hero.lead">Вісім спеціалізованих інструментів без Electron та дублювання функцій, обʼєднаних системною службою volyad (org.volyaos.System1) і захистом Polkit.</p>
+        <p data-i18n="eco.hero.lead">Девʼять спеціалізованих інструментів без Electron та дублювання функцій, обʼєднаних системною службою volyad (org.volyaos.System1) і захистом Polkit.</p>
       </div>
       <a class="btn-primary" href="download.html" data-i18n="eco.hero.cta">Завантажити ISO →</a>
     </section>
@@ -104,7 +104,7 @@
             <h3 data-i18n="app.notes.title">Volya Notes (Super+N)</h3>
             <span class="app-id-code">ua.volyaos.Notes</span>
           </div>
-          <p data-i18n="app.notes.desc">Швидкий нотатник у Markdown із напівпрозорою бічною панеллю, миттєвим пошуком, автозбереженням та копіюванням блоків коду в 1 клік.</p>
+          <p data-i18n="app.notes.desc">Швидкий нотатник у Markdown з асоціацією файлів .md (text/markdown) за замовчуванням, пошуком, автозбереженням та копіюванням блоків коду в 1 клік.</p>
         </article>
 
         <article class="glass-card feature-card">
@@ -118,9 +118,17 @@
         <article class="glass-card feature-card">
           <div class="feature-head">
             <h3 data-i18n="app.guardian.title">Volya Guardian</h3>
-            <span class="app-id-code">org.volyaos.guardian</span>
+            <span class="app-id-code">ua.volyaos.Guardian</span>
           </div>
-          <p data-i18n="app.guardian.desc">Центр контролю мережевої безпеки: зони firewalld, активні порти, аудит автозапуску сесії та моніторинг статусу SELinux Enforcing.</p>
+          <p data-i18n="app.guardian.desc">Окремий центр безпеки на GTK4: контроль SELinux Enforcing, зон firewalld, відкритих сокетів, автозапуску сесії, перевірки цілісності RPM (rpm -Va) і захисних знімків Btrfs.</p>
+        </article>
+
+        <article class="glass-card feature-card">
+          <div class="feature-head">
+            <h3 data-i18n="app.installer.title">Volya Installer</h3>
+            <span class="app-id-code">ua.volyaos.Installer</span>
+          </div>
+          <p data-i18n="app.installer.desc">Покроковий встановлювач GPT + EFI + Btrfs (@, @home, @snapshots) із миттєвою зміною 8 мов на льоту, менеджером розкладок XKB (evdev.xml), захистом активних дисків та підтвердженням PIN.</p>
         </article>
 
         <article class="glass-card feature-card">
@@ -166,7 +174,7 @@
     </section>
 
     <footer class="glass-card site-footer">
-      <span data-i18n="footer.license">VolyaOS 1.3-4 • Вільне ПЗ (GPL-3.0) • Автор і розробник: Нанко Тарас (Barton Miller)</span>
+      <span data-i18n="footer.license">VolyaOS 1.4 • Вільне ПЗ (GPL-3.0) • Автор і розробник: Нанко Тарас (Barton Miller)</span>
       <span>
         <a href="https://bartonmiller.github.io/VolyaOS/" target="_blank" rel="noopener noreferrer">bartonmiller.github.io/VolyaOS</a> ·
         <a href="https://huggingface.co/datasets/bartonmiller/VolyaOS" target="_blank" rel="noopener noreferrer">Hugging Face</a> ·

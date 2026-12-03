@@ -1,6 +1,6 @@
-# Каталог можливостей VolyaOS 1.3-4 (GNOME Edition) / Features Catalog
+# Каталог можливостей VolyaOS 1.4 (GNOME Edition) / Features Catalog
 
-> **Реліз / Release:** VolyaOS 1.3-4 (GNOME Edition) · Fedora Workstation 45 · GNOME Shell 51.1 (Wayland)  
+> **Реліз / Release:** VolyaOS 1.4 (GNOME Edition) · Build `1.4-3` (`1.4-3.fc45`) · Fedora Workstation 45 · GNOME Shell 51.1 (Wayland)  
 > **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: `@bartonmiller`  
 > **Ліцензія / License:** GNU GPL-3.0
 
@@ -22,12 +22,14 @@
 
 | Застосунок / App | ID / CLI | Призначення / Capabilities |
 |---|---|---|
-| **Volya Updater** | `ua.volyaos.Updater`<br>`/usr/local/bin/volya-updater` | Центр оновлень `VolyaOS` (`volyaos-local`/remote), `Fedora DNF5` та `Flatpak`. Показує примітки до релізу й обовʼязково створює знімок Btrfs `volya-pre-upgrade` + оновлює GRUB перед застосуванням оновлень. |
-| **Volya Cleaner & Btrfs Analyzer** | `ua.volyaos.Cleaner`<br>`/usr/local/bin/volya-cleaner` | Асинхронний аналізатор простору Btrfs (`@`, `@home`, `@snapshots`), кешу `DNF5`, невикористаних Flatpak runtime, журналу `systemd` і кешу браузерів/мініатюр. Попередній підрахунок звільнюваного місця, обрізка старих знімків і режим `--batch`. |
-| **Volya Notes** | `ua.volyaos.Notes`<br>`/usr/local/bin/volya-notes` (`Super+N`) | Нотатник у Markdown та бібліотека фрагментів коду (`~/.local/share/volya-notes/`). Пошук, автозбереження при наборі, перегляд Markdown, блоки коду `.volya-code-block` із кнопкою копіювання. |
-| **Volya Control Center** | `ua.volyaos.Control`<br>`/usr/local/bin/volya-control` | Центр керування системою: паспорт пристрою, швидка перевірка оновлень, апаратна діагностика та SMART-моніторинг дисків, профілі живлення, модуль **Volya Guardian**, швидкі переходи до утиліт VolyaSoft. |
+| **Volya Installer** | `ua.volyaos.Installer`<br>`/usr/bin/volya-installer` | Покроковий встановлювач Btrfs (`@`, `@home`, `@snapshots`, GPT + EFI) із миттєвою зміною 8 мов інтерфейсу на льоту, реальним менеджером XKB-розкладок (`evdev.xml`), захистом активних дисків і симуляцією `--dry-run`. |
+| **Volya Guardian** | `ua.volyaos.Guardian`<br>`/usr/bin/volya-guardian` | Окремий центр безпеки: контроль SELinux `Enforcing`, профілі `firewalld`, відкриті сокети, аудит автозапуску, перевірка цілісності RPM (`verify-integrity`) та захисні знімки Btrfs. |
+| **Volya Updater** | `ua.volyaos.Updater`<br>`/usr/local/bin/volya-updater` | Центр оновлень `VolyaOS`, `Fedora DNF5` та `Flatpak`. Показує примітки до релізу й обовʼязково створює знімок Btrfs `volya-pre-upgrade` + оновлює GRUB перед застосуванням оновлень. |
+| **Volya Cleaner & Btrfs Analyzer** | `ua.volyaos.Cleaner`<br>`/usr/local/bin/volya-cleaner` | Асинхронний аналізатор простору Btrfs (`@`, `@home`, `@snapshots`), кешу `DNF5`, невикористаних Flatpak runtime, журналу `systemd` і кешу браузерів/мініатюр із режимом `--batch`. |
+| **Volya Notes** | `ua.volyaos.Notes`<br>`/usr/bin/volya-notes` (`Super+N`) | Нотатник у Markdown та бібліотека фрагментів коду (`~/.local/share/volya-notes/`). Зареєстрований програмою за замовчуванням для `.md`/`.markdown` (`text/markdown`, `text/x-markdown`). |
+| **Volya Control Center** | `ua.volyaos.Control`<br>`/usr/local/bin/volya-control` | Центр керування системою: паспорт пристрою, швидка перевірка оновлень, апаратна діагностика та SMART-моніторинг дисків, профілі живлення, інтеграція з іншими утилітами VolyaSoft. |
 | **Volya Snapshots** | `ua.volyaos.Snapshots`<br>`/usr/local/bin/volya-snapshots` | Нативний менеджер Btrfs Snapper: створення/видалення точок відновлення, перегляд змін файлів, відкат системи та синхронізація завантажувальних записів GRUB. |
-| **Volya Store** | `ua.volyaos.Store`<br>`/usr/local/bin/volya-store` | Крамниця програм із розділом **VolyaSoft** (включно з `Volya Updater`, `Volya Cleaner`, `Volya Notes`), Flathub та RPM-додатками. |
+| **Volya Store** | `ua.volyaos.Store`<br>`/usr/local/bin/volya-store` | Крамниця програм із розділом **VolyaSoft**, каталогом Flathub та RPM-додатками. |
 | **Volya Download Manager** | `ua.volyaos.DownloadManager`<br>`/usr/local/bin/volya-download-manager` | Багатопотоковий HTTP Range завантажувач із перевіркою контрольних сум SHA256/SHA512. |
 | **Volya Welcome** | `ua.volyaos.Welcome`<br>`/usr/local/bin/volya-welcome` | Помічник першого запуску: вибір теми Prism, розкладки клавіатури, налаштування знімків, запуск програм екосистеми та перегляд документації. |
 
@@ -35,7 +37,7 @@
 
 ## 3. Швидка панель, інтеграція смартфона та навігація (GNOME 51.1)
 
-- **Volya Quick Panel (`volya-quick-panel@volyaos`):** панель швидкого доступу шириною `392px` з 8 плитками застосунків (`Control Center`, `Updater`, `Cleaner`, `Notes`, `Snapshots`, `Store`, `VDM` тощо), перемикачем теми, швидкою кнопкою **«Перевірити оновлення»** та індикатором **Volya Connect**.
+- **Volya Quick Panel (`volya-quick-panel@volyaos`):** панель швидкого доступу шириною `392px` з плитками застосунків (`Control Center`, `Updater`, `Cleaner`, `Notes`, `Guardian`, `Snapshots`, `Store`, `VDM`), перемикачем теми, швидкою кнопкою **«Перевірити оновлення»** та індикатором **Volya Connect**.
 - **Volya Connect (`GSConnect` + Volya Prism):** стилізоване у склі Volya Prism розширення `gnome-shell-extension-gsconnect` з відкритим сервісом брандмауера `gsconnect`, відстеженням підключеного телефона через D-Bus/GSettings та переходом до сполучення з Quick Panel.
 - **Глобальні комбінації клавіш (`dconf`):**
   - `Super+N` — відкрити **Volya Notes**;
@@ -45,9 +47,9 @@
 
 ---
 
-## 4. Інженерна база, локалізація та безпека системи (`1.3-4`)
+## 4. Інженерна база, локалізація та безпека системи (`1.4-3`)
 
 - **Файлова система Btrfs + Snapper + GRUB:** окремі підтоми `@` (`/`), `@home` (`/home`), `@snapshots` (`/.snapshots`) і `@var_log` (`/var/log`), автоматичні `pre`/`post` знімки при транзакціях `DNF5` та оновленнях **Volya Updater**, оновлення меню GRUB через `/etc/grub.d/42_volya_snapshots`.
 - **Продуктивність і мультимедіа:** `zram-generator` (`zstd`, 100% RAM, `vm.swappiness=180`), аудіопідсистема **PipeWire + WirePlumber**, підключені **RPM Fusion Free / Nonfree** та **Flathub**.
-- **Безпека:** **SELinux `Enforcing`**, розмежування прав через `Polkit` (`org.volyaos.updater`, `org.volyaos.cleaner`, `org.volyaos.snapshots`, `org.volyaos.guardian`), D-Bus служба `volyad` (`org.volyaos.System1`) та підписаний GPG репозиторій `volyaos-local` (`1.3-4.fc45`).
-- **Локалізація та типографіка:** українська за замовчуванням (`uk_UA.UTF-8`) першою у `langtable` (`ru_UA.UTF-8` збережено з низькою вагою `1`), гарнітури **Plus Jakarta Sans** (`11pt`) і **JetBrains Mono** (`10.5pt`), згладжування `rgba`, 21 мовний пакунок `glibc-langpack-*`, Live-визначення локалі через `volya-live-geolocale`, чисте встановлення `en_US.UTF-8` без змішаних перекладів та інтерфейс `volya_i18n` на 8 мовах (`uk, en, pl, de, fr, es, it, cs`).
+- **Безпека:** **SELinux `Enforcing`**, розмежування прав через `Polkit` (`org.volyaos.updater`, `org.volyaos.cleaner`, `org.volyaos.snapshots`, `org.volyaos.guardian`, `org.volyaos.installer`), D-Bus служба `volyad` (`org.volyaos.System1`) та підписаний GPG репозиторій `volyaos-local` (`1.4-3.fc45`).
+- **Локалізація та типографіка:** українська за замовчуванням (`uk_UA.UTF-8`) першою у `langtable` (`ru_UA.UTF-8` збережено з низькою вагою `1`), гарнітури **Plus Jakarta Sans** (`11pt`) і **JetBrains Mono** (`10.5pt`), згладжування `rgba`, 21 мовний пакунок `glibc-langpack-*`, Live-визначення локалі через `volya-live-geolocale`, чисте встановлення `en_US.UTF-8` без змішаних перекладів та інтерфейс `volya_i18n` на 8 мовах (`uk, en, pl, de, fr, es, it, cs`, 831 ключ, `EMPTY_STRINGS=0`).
