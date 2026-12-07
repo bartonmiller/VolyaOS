@@ -16,21 +16,21 @@
 
 ## Огляд (Українська)
 
-VolyaOS 1.4 (GNOME Edition) збирається з чистого середовища `mock` на базі пакунків Fedora Workstation 45 з українською локаллю за замовчуванням (`uk_UA.UTF-8`), оформленням Volya Prism, системою знімків Btrfs і набором власних утиліт на GTK4 / libadwaita (`1.4-3.fc45`).
+VolyaOS 1.4 (GNOME Edition) збирається з чистого середовища `mock` на базі пакунків Fedora Workstation 45 з українською локаллю за замовчуванням (`uk_UA.UTF-8`), оформленням Volya Prism, системою знімків Btrfs і набором власних утиліт на GTK4 / libadwaita (`1.4-5.fc45`).
 
-### Що нового у VolyaOS 1.4 (`1.4-3.fc45`)
+### Що нового у VolyaOS 1.4 (`1.4-5.fc45`)
 
-- **Volya Installer (`ua.volyaos.Installer`):** нативний 6-етапний встановлювач Btrfs на GTK4 / libadwaita (`@`, `@home`, `@snapshots` із `compress=zstd:1`, GPT + EFI), що миттєво перемикає мову власного інтерфейсу на льоту (8 локалей, `uk_UA.UTF-8` №1), керує розкладками та варіантами XKB із `/usr/share/X11/xkb/rules/evdev.xml` із негайним застосуванням через `org.gnome.desktop.input-sources`, захищає Live-носій і активні диски (`ERR_PROTECTED_DEVICE` код `3`), підтримує `--dry-run` і дозволяє короткі паролі або PIN (`< 8` символів) після підтвердження через `Adw.AlertDialog`.
+- **Volya Installer (`ua.volyaos.Installer`) замість Anaconda:** нативний 6-етапний виробничий встановлювач Btrfs на GTK4 / libadwaita (`@`, `@home`, `@snapshots` із `compress=zstd:1`, GPT + EFI; сумісність `/usr/bin/liveinst`), що миттєво перемикає мову власного інтерфейсу на льоту (8 локалей, `uk_UA.UTF-8` №1), керує розкладками та варіантами XKB із `/usr/share/X11/xkb/rules/evdev.xml` із негайним застосуванням через `org.gnome.desktop.input-sources`, захищає Live-носій і активні диски (`ERR_PROTECTED_DEVICE` код `3`), монтує FAT32 `/boot/efi` після `rsync -aHAX` і дозволяє короткі паролі або PIN (`< 8` символів) після підтвердження через `Adw.AlertDialog`.
 - **Volya Guardian (`ua.volyaos.Guardian`):** окремий нативний застосунок безпеки GTK4 / libadwaita для моніторингу SELinux (`Enforcing`), керування зонами `firewalld`, огляду відкритих мережевих сокетів, аудиту автозапуску сесії, перевірки цілісності RPM (`verify-integrity` / `rpm -Va`) та захисних знімків Btrfs.
 - **Volya Notes — асоціація Markdown за замовчуванням:** `volya-notes.desktop` (`ua.volyaos.Notes`, `Super+N`) призначено типовим обробником `text/markdown` і `text/x-markdown` (`.md`, `.markdown`) у `/etc/xdg/mimeapps.list`, `/etc/xdg/gnome-mimeapps.list` та `/etc/skel/.config/mimeapps.list`.
-- **Локалізація та `langtable`:** українська (`uk`) утримує першу позицію у рекомендованих мовах (`ru_UA.UTF-8` збережено з вагою `1`), у Live ISO діє `volya-live-geolocale` (21 `glibc-langpack-*`), а всі 831 ключ `volya_i18n` перевірено під `en_US.UTF-8` і `uk_UA.UTF-8` (`EMPTY_STRINGS=0`).
+- **Локалізація та `langtable`:** українська (`uk`) утримує першу позицію у рекомендованих мовах (`ru_UA.UTF-8` збережено з вагою `1`), у Live ISO діє `volya-live-geolocale` (21 `glibc-langpack-*`), а всі 828 ключів `volya_i18n` перевірено під `en_US.UTF-8` і `uk_UA.UTF-8` (`EMPTY_STRINGS=0`).
 
 ### Основні компоненти
 
 - **Оформлення Volya Prism:** налаштування GTK4/libadwaita, GTK3 і GNOME Shell (світлий і темний варіанти на базі WhiteSur, іконки Colloid, курсори Bibata-Modern-Ice, шрифти Plus Jakarta Sans і JetBrains Mono), розширення `Blur my Shell` (`sigma=28`, `brightness=0.88`), `Dash to Dock` та `Rounded Window Corners Reborn` (радіус кутів `16px`).
 - **Схема Btrfs + Snapper + GRUB:** окремі підтоми `@`, `@home`, `@snapshots` та `@var_log` (`compress=zstd:1`), автоматичні pre/post-знімки під час транзакцій `dnf5`, примусовий знімок `volya-pre-upgrade` перед оновленнями та пункти відкату в меню GRUB (`42_volya_snapshots`).
 - **Набір утиліт VolyaSoft (GTK4 / libadwaita, служба `volyad` на D-Bus `org.volyaos.System1`):**
-  - `Volya Installer` (`ua.volyaos.Installer`) — покроковий встановлювач Btrfs (`@`, `@home`, `@snapshots`), миттєве перемикання мов, XKB `evdev.xml` і симуляція `--dry-run`.
+  - `Volya Installer` (`ua.volyaos.Installer`) — виробничий встановлювач Btrfs (`@`, `@home`, `@snapshots`) замість Anaconda з миттєвим перемиканням мов і XKB `evdev.xml`.
   - `Volya Guardian` (`ua.volyaos.Guardian`) — зони `firewalld`, відкриті сокети, автозапуск сесії, аудит RPM (`rpm -Va`), статус SELinux `Enforcing` і захисні знімки.
   - `Volya Control Center` (`ua.volyaos.Control`) — стан системи, налаштування Volya Prism, SMART-стан накопичувачів, профілі живлення та ігрових параметрів.
   - `Volya Quick Panel` (`volya-quick-panel@volyaos`) — розширення верхньої панелі GNOME Shell з ярликами утиліт, перемикачем теми, індикатором оновлень і статусом Volya Connect.
@@ -44,8 +44,8 @@ VolyaOS 1.4 (GNOME Edition) збирається з чистого середо�
 ### Завантаження та перевірка контрольної суми SHA256
 
 - **Файл:** `VolyaOS-1.4-GNOME-x86_64.iso`
-- **Розмір:** `3,224,854,528` байтів (`3.00 GiB`)
-- **SHA256:** `b682419850f765b6a99c06c246d1e0b50f7009f19a7eeb2427b91e6e75cee54f`
+- **Розмір:** `3,199,102,976` байтів (`2.98 GiB`)
+- **SHA256:** `9815981521a8fd458e9a2abce9f7e585fe610dab49d1ba1b6782912b9f57c01d`
 
 ```bash
 mkdir -p ~/Downloads && cd ~/Downloads
@@ -67,21 +67,21 @@ sudo dd if=VolyaOS-1.4-GNOME-x86_64.iso of=/dev/sdX bs=4M status=progress oflag=
 
 ## Overview (English)
 
-VolyaOS 1.4 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME Shell 51.1 on Wayland (`x86_64`, hybrid UEFI + Legacy BIOS Live ISO), configured with Ukrainian (`uk_UA.UTF-8`) ranked first by default alongside clean multi-language support, the Volya Prism theme, Btrfs rollback integration, and native GTK4 / libadwaita management utilities (`1.4-3.fc45`).
+VolyaOS 1.4 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME Shell 51.1 on Wayland (`x86_64`, hybrid UEFI + Legacy BIOS Live ISO), configured with Ukrainian (`uk_UA.UTF-8`) ranked first by default alongside clean multi-language support, the Volya Prism theme, Btrfs rollback integration, and native GTK4 / libadwaita management utilities (`1.4-5.fc45`).
 
-### New in VolyaOS 1.4 (`1.4-3.fc45`)
+### New in VolyaOS 1.4 (`1.4-5.fc45`)
 
-- **Volya Installer (`ua.volyaos.Installer`):** Native 6-step GTK4 / libadwaita Btrfs installer (`@`, `@home`, `@snapshots` with `compress=zstd:1`, GPT + EFI) featuring instant on-the-fly 8-language UI switching (`uk_UA.UTF-8` #1), real `/usr/share/X11/xkb/rules/evdev.xml` layout/variant management with immediate `org.gnome.desktop.input-sources` application, live-media and active-root protection (`ERR_PROTECTED_DEVICE` exit `3`), `--dry-run` simulation, and confirmed short/PIN password support (`< 8` chars) via `Adw.AlertDialog`.
+- **Volya Installer (`ua.volyaos.Installer`) Replacing Anaconda:** Standalone production 6-step GTK4 / libadwaita Btrfs installer (`@`, `@home`, `@snapshots` with `compress=zstd:1`, GPT + EFI; `/usr/bin/liveinst` compatibility wrapper) featuring instant on-the-fly 8-language UI switching (`uk_UA.UTF-8` #1), real `/usr/share/X11/xkb/rules/evdev.xml` layout/variant management with immediate `org.gnome.desktop.input-sources` application, live-media and active-root protection (`ERR_PROTECTED_DEVICE` exit `3`), post-`rsync` FAT32 `/boot/efi` mount ordering (preventing `fsetxattr` `EOPNOTSUPP` errors on vfat), and confirmed short/PIN password support (`< 8` chars) via `Adw.AlertDialog`.
 - **Volya Guardian (`ua.volyaos.Guardian`):** Standalone GTK4 / libadwaita security application for SELinux `Enforcing` verification, `firewalld` zone management, listening socket inspection, autostart review, RPM package integrity checks (`verify-integrity` / `rpm -Va`), and protective Btrfs snapshots.
 - **Volya Notes Default Markdown Binding:** Registered `volya-notes.desktop` (`ua.volyaos.Notes`, `Super+N`) as the default application for `.md` / `.markdown` files (`text/markdown`, `text/x-markdown`) across `/etc/xdg/mimeapps.list`, `/etc/xdg/gnome-mimeapps.list`, and `/etc/skel/.config/mimeapps.list`.
-- **Localization & `langtable` Ordering:** Ukrainian (`uk`) ranks #1 in Anaconda Primary/Recommended languages (`ru_UA.UTF-8` retained at weight `1`), Live sessions include `volya-live-geolocale` and 21 `glibc-langpack-*` packages, and all 831 `volya_i18n` keys pass under `en_US.UTF-8` and `uk_UA.UTF-8` (`EMPTY_STRINGS=0`).
+- **Localization & `langtable` Ordering:** Ukrainian (`uk`) ranks #1 in Primary/Recommended languages (`ru_UA.UTF-8` retained at weight `1`), Live sessions include `volya-live-geolocale` and 21 `glibc-langpack-*` packages, and all 828 `volya_i18n` keys pass under `en_US.UTF-8` and `uk_UA.UTF-8` (`EMPTY_STRINGS=0`).
 
 ### Included Components
 
 - **Volya Prism Theme:** Custom GTK4/libadwaita, GTK3, and GNOME Shell CSS (WhiteSur Dark/Light variants, Colloid icon theme, Bibata-Modern-Ice cursors, Plus Jakarta Sans and JetBrains Mono fonts), `Blur my Shell` (`sigma=28`, `brightness=0.88`), `Dash to Dock`, and `Rounded Window Corners Reborn` (`16px` radius).
 - **Btrfs + Snapper + GRUB Setup:** Subvolumes `@`, `@home`, `@snapshots`, and `@var_log` (`compress=zstd:1`), automatic `libdnf5` pre/post transaction snapshots, mandatory `volya-pre-upgrade` snapshot creation prior to upgrades, and GRUB recovery menu entries (`42_volya_snapshots`).
 - **VolyaSoft Utilities (GTK4 / libadwaita + `volyad` D-Bus service `org.volyaos.System1`):**
-  - `Volya Installer` (`ua.volyaos.Installer`) — guided GPT + EFI + Btrfs installer with live language/XKB switching and `--dry-run`.
+  - `Volya Installer` (`ua.volyaos.Installer`) — standalone production GPT + EFI + Btrfs installer replacing Anaconda, with live language/XKB switching and PIN confirmation.
   - `Volya Guardian` (`ua.volyaos.Guardian`) — SELinux `Enforcing` monitoring, `firewalld` zones, open listening ports, autostart audit, RPM integrity (`rpm -Va`), and Btrfs snapshots.
   - `Volya Control Center` (`ua.volyaos.Control`) — system metrics, Volya Prism configuration, drive SMART status, power profiles, and gaming options.
   - `Volya Quick Panel` (`volya-quick-panel@volyaos`) — GNOME Shell panel extension providing VolyaSoft shortcuts, Light/Dark mode toggle, update status, and Volya Connect controls.
@@ -95,8 +95,8 @@ VolyaOS 1.4 (GNOME Edition) is a Fedora Workstation 45 derivative running GNOME 
 ### Download and SHA256 Verification
 
 - **ISO Filename:** `VolyaOS-1.4-GNOME-x86_64.iso`
-- **Size:** `3,224,854,528` bytes (`3.00 GiB`)
-- **SHA256:** `b682419850f765b6a99c06c246d1e0b50f7009f19a7eeb2427b91e6e75cee54f`
+- **Size:** `3,199,102,976` bytes (`2.98 GiB`)
+- **SHA256:** `9815981521a8fd458e9a2abce9f7e585fe610dab49d1ba1b6782912b9f57c01d`
 
 ```bash
 mkdir -p ~/Downloads && cd ~/Downloads

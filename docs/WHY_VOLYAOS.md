@@ -2,18 +2,18 @@
 
 > **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: `@bartonmiller`  
 > **Ліцензія / License:** GNU GPL-3.0 (GPL-3.0-or-later)  
-> **Платформа / Base:** Fedora Workstation 45 · GNOME Shell 51.1 (Wayland) · Build `1.4-3` (`1.4-3.fc45`)
+> **Платформа / Base:** Fedora Workstation 45 · GNOME Shell 51.1 (Wayland) · Build `1.4-5` (`1.4-5.fc45`)
 
 ---
 
 ## Українська
 
-**VolyaOS 1.4 (GNOME Edition)** — настільна операційна система на базі **Fedora Workstation 45**, орієнтована на щоденну роботу, розробку та передбачуване обслуговування системи. Дистрибутив поєднує пакетну базу Fedora, оформлення **Volya Prism** на нативному GNOME Wayland, відновлення через **Btrfs + Snapper + GRUB**, а також власні утиліти **VolyaSoft** на GTK4 / libadwaita (`1.4-3.fc45`).
+**VolyaOS 1.4 (GNOME Edition)** — настільна операційна система на базі **Fedora Workstation 45**, орієнтована на щоденну роботу, розробку та передбачуване обслуговування системи. Дистрибутив поєднує пакетну базу Fedora, оформлення **Volya Prism** на нативному GNOME Wayland, відновлення через **Btrfs + Snapper + GRUB**, а також власні утиліти **VolyaSoft** на GTK4 / libadwaita (`1.4-5.fc45`).
 
 ### Основні технічні відмінності від базової Fedora Workstation та Ubuntu LTS
 
 1. **Екосистема власних утиліт VolyaSoft (GTK4 / libadwaita):**
-   - **Volya Installer** (`ua.volyaos.Installer`) — покроковий встановлювач на GPT + EFI + Btrfs (`@`, `@home`, `@snapshots`) із миттєвим перемиканням 8 мов на льоту, менеджером XKB-розкладок з `evdev.xml`, захистом активних носіїв, режимом `--dry-run` і підтвердженням коротких паролів/PIN.
+   - **Volya Installer** (`ua.volyaos.Installer`) — покроковий виробничий встановлювач замість Anaconda на GPT + EFI + Btrfs (`@`, `@home`, `@snapshots`) із миттєвим перемиканням 8 мов на льоту, менеджером XKB-розкладок з `evdev.xml`, захистом активних носіїв і підтвердженням коротких паролів/PIN.
    - **Volya Guardian** (`ua.volyaos.Guardian`) — окрема утиліта контролю SELinux (`Enforcing`), зон `firewalld`, відкритих сокетів, автозапуску сесії, перевірки цілісності RPM (`rpm -Va`) і захисних знімків Btrfs.
    - **Volya Control Center** (`ua.volyaos.Control`) — моніторинг стану системи, налаштування Volya Prism, SMART-стан накопичувачів, профілі живлення і швидка перевірка оновлень.
    - **Volya Updater** (`ua.volyaos.Updater`) — оновлення пакунків `VolyaOS`, `Fedora DNF5` і `Flatpak` із переглядом приміток до релізу та обовʼязковим знімком Btrfs (`volya-pre-upgrade`) і оновленням GRUB перед записом змін.
@@ -42,15 +42,15 @@
 
 ## English
 
-**VolyaOS 1.4 (GNOME Edition)** is a **Fedora Workstation 45** (`GNOME Shell 51.1`, Wayland) desktop distribution designed for daily development and predictable maintenance. Licensed under **GNU GPL-3.0**, it combines Fedora's upstream base with the **Volya Prism** Wayland glass theme, **Btrfs + Snapper + GRUB** rollback integration, and native GTK4 / libadwaita utilities (**VolyaSoft**, `1.4-3.fc45`).
+**VolyaOS 1.4 (GNOME Edition)** is a **Fedora Workstation 45** (`GNOME Shell 51.1`, Wayland) desktop distribution designed for daily development and predictable maintenance. Licensed under **GNU GPL-3.0**, it combines Fedora's upstream base with the **Volya Prism** Wayland glass theme, **Btrfs + Snapper + GRUB** rollback integration, and native GTK4 / libadwaita utilities (**VolyaSoft**, `1.4-5.fc45`).
 
 ### Key Differences vs. Stock Fedora Workstation and Ubuntu LTS
 
 1. **Native GTK4 / libadwaita VolyaSoft Utilities (`org.volyaos.System1` + Polkit):**
-   - **Volya Installer** (`ua.volyaos.Installer`): 6-step GPT + EFI + Btrfs (`@`, `@home`, `@snapshots`) installer with instant 8-language UI switching, real `evdev.xml` XKB layout/variant management, protected-device locks, `--dry-run` simulation, and confirmed short/PIN password support.
+   - **Volya Installer** (`ua.volyaos.Installer`): 6-step GPT + EFI + Btrfs (`@`, `@home`, `@snapshots`) standalone production installer replacing Anaconda, featuring instant 8-language UI switching, real `evdev.xml` XKB layout/variant management, active-disk protection locks, and confirmed short/PIN password support.
    - **Volya Guardian** (`ua.volyaos.Guardian`): standalone security utility for SELinux `Enforcing` monitoring, `firewalld` zones, open socket listing, session autostart inspection, RPM integrity verification (`rpm -Va`), and protective Btrfs snapshots.
    - **Volya Control Center** (`ua.volyaos.Control`): system status, Volya Prism theme controls, SMART drive diagnostics, power profiles, and update status.
-   - **Volya Updater** (`ua.volyaos.Updater`): unified updater for VolyaOS RPMs (`1.4-3.fc45`), Fedora `DNF5`, and `Flatpak`, enforcing a `volya-pre-upgrade` Btrfs Snapper snapshot and GRUB update before changes are applied.
+   - **Volya Updater** (`ua.volyaos.Updater`): unified updater for VolyaOS RPMs (`1.4-5.fc45`), Fedora `DNF5`, and `Flatpak`, enforcing a `volya-pre-upgrade` Btrfs Snapper snapshot and GRUB update before changes are applied.
    - **Volya Cleaner & Btrfs Disk Analyzer** (`ua.volyaos.Cleaner`): non-blocking subvolume usage breakdown (`@`, `@home`, `@snapshots`) and reclaimable cache pruning.
    - **Volya Snapshots** (`ua.volyaos.Snapshots`): Snapper snapshot and GRUB boot menu (`42_volya_snapshots`) manager.
    - **Volya Notes** (`ua.volyaos.Notes`, `Super+N`): lightweight Markdown and snippet pad registered as the default handler for `.md`/`.markdown` (`text/markdown`, `text/x-markdown`).
@@ -66,4 +66,4 @@
    - Pre-configured **GSConnect** styled in Volya Prism with firewall rules enabled and status integration inside **Volya Quick Panel**.
 
 5. **Clean Multi-Language Support, Typography & SELinux Enforcing:**
-   - Ukrainian (`uk_UA.UTF-8`) with `Plus Jakarta Sans` and `JetBrains Mono` ranks #1 in `langtable` (`ru_UA.UTF-8` retained at weight `1`). Removed hardcoded UI/Firefox locale overrides and audited all 831 `volya_i18n` keys (`EMPTY_STRINGS=0`), while Live sessions configure locale automatically via `volya-live-geolocale` and 21 `glibc-langpack-*` packages under **SELinux Enforcing**.
+   - Ukrainian (`uk_UA.UTF-8`) with `Plus Jakarta Sans` and `JetBrains Mono` ranks #1 in `langtable` (`ru_UA.UTF-8` retained at weight `1`). Removed hardcoded UI/Firefox locale overrides and audited all 828 `volya_i18n` keys (`EMPTY_STRINGS=0`), while Live sessions configure locale automatically via `volya-live-geolocale` and 21 `glibc-langpack-*` packages under **SELinux Enforcing**.
