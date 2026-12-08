@@ -1,6 +1,6 @@
 # Каталог можливостей VolyaOS 1.4 (GNOME Edition) / Features Catalog
 
-> **Реліз / Release:** VolyaOS 1.4 (GNOME Edition) · Build `1.4-5` (`1.4-5.fc45`) · Fedora Workstation 45 · GNOME Shell 51.1 (Wayland)  
+> **Реліз / Release:** VolyaOS 1.4 (GNOME Edition) · Build `1.4-6` (`1.4-6.fc45`) · Fedora Workstation 45 · GNOME Shell 51.1 (Wayland)  
 > **Автор і розробник / Author & Developer:** Нанко Тарас (Barton Miller) · Telegram: `@bartonmiller`  
 > **Ліцензія / License:** GNU GPL-3.0
 
@@ -47,9 +47,9 @@
 
 ---
 
-## 4. Інженерна база, локалізація та безпека системи (`1.4-5`)
+## 4. Інженерна база, локалізація та безпека системи (`1.4-6`)
 
 - **Файлова система Btrfs + Snapper + GRUB:** окремі підтоми `@` (`/`), `@home` (`/home`), `@snapshots` (`/.snapshots`) і `@var_log` (`/var/log`), автоматичні `pre`/`post` знімки при транзакціях `DNF5` та оновленнях **Volya Updater**, оновлення меню GRUB через `/etc/grub.d/42_volya_snapshots`.
 - **Продуктивність і мультимедіа:** `zram-generator` (`zstd`, 100% RAM, `vm.swappiness=180`), аудіопідсистема **PipeWire + WirePlumber**, підключені **RPM Fusion Free / Nonfree** та **Flathub**.
-- **Безпека:** **SELinux `Enforcing`**, розмежування прав через `Polkit` (`org.volyaos.updater`, `org.volyaos.cleaner`, `org.volyaos.snapshots`, `org.volyaos.guardian`, `org.volyaos.installer`), D-Bus служба `volyad` (`org.volyaos.System1`) та підписаний GPG репозиторій `volyaos-local` (`1.4-5.fc45`).
-- **Локалізація та типографіка:** українська за замовчуванням (`uk_UA.UTF-8`) першою у `langtable` (`ru_UA.UTF-8` збережено з низькою вагою `1`), гарнітури **Plus Jakarta Sans** (`11pt`) і **JetBrains Mono** (`10.5pt`), згладжування `rgba`, 21 мовний пакунок `glibc-langpack-*`, Live-визначення локалі через `volya-live-geolocale`, чисте встановлення `en_US.UTF-8` без змішаних перекладів та інтерфейс `volya_i18n` на 8 мовах (`uk, en, pl, de, fr, es, it, cs`, 828 ключів, `EMPTY_STRINGS=0`).
+- **Безпека:** **SELinux `Enforcing`**, розмежування прав через `Polkit` (`org.volyaos.updater`, `org.volyaos.cleaner`, `org.volyaos.snapshots`, `org.volyaos.guardian`, `org.volyaos.installer`), D-Bus служба `volyad` (`org.volyaos.System1`) та підписаний GPG репозиторій `volyaos-local` (`1.4-6.fc45`).
+- **Локалізація та типографіка:** українська за замовчуванням (`uk_UA.UTF-8`) першою у `langtable` (`ru_UA.UTF-8` збережено з низькою вагою `1`), гарнітури **Plus Jakarta Sans** (`11pt`) і **JetBrains Mono** (`10.5pt`), згладжування `rgba`, 21 мовний пакунок `glibc-langpack-*`, Live-визначення локалі через `volya-live-geolocale`, чисте встановлення `en_US.UTF-8` без змішаних перекладів та інтерфейс `volya_i18n` на 8 мовах (`uk, en, pl, de, fr, es, it, cs`, 832 ключів, `EMPTY_STRINGS=0`).

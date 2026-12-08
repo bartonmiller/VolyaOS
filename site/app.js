@@ -200,7 +200,7 @@
       "home.card2.desc": "Огляд Volya Installer, Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian і Volya Connect над системною шиною volyad.",
       "home.card2.cta": "Відкрити екосистему →",
       "home.card3.title": "ISO, SHA256 та RPM-репозиторій",
-      "home.card3.desc": "Пряме завантаження образу 2.98 GiB (1.4-5) з Hugging Face, перевірка SHA256, підписаний RPM-репозиторій і інструкція запису USB.",
+      "home.card3.desc": "Пряме завантаження образу 2.98 GiB (1.4-6) з Hugging Face, перевірка SHA256, підписаний RPM-репозиторій і інструкція запису USB.",
       "home.card3.cta": "Перейти до завантаження →",
 
       "feat.hero.kicker": "Системна архітектура VolyaOS 1.4",
@@ -508,7 +508,7 @@
       "home.card2.desc": "Architecture of Volya Installer, Control Center, Quick Panel, Updater, Cleaner, Notes, VDM, Guardian, and Volya Connect backed by volyad.",
       "home.card2.cta": "Open ecosystem →",
       "home.card3.title": "ISO, SHA256 & RPM Repository",
-      "home.card3.desc": "Direct 2.98 GiB (1.4-5) ISO download on Hugging Face, SHA256 verification commands, GPG-signed RPM repository config, and USB flashing steps.",
+      "home.card3.desc": "Direct 2.98 GiB (1.4-6) ISO download on Hugging Face, SHA256 verification commands, GPG-signed RPM repository config, and USB flashing steps.",
       "home.card3.cta": "Go to downloads →",
 
       "feat.hero.kicker": "VolyaOS 1.4 System Architecture",
